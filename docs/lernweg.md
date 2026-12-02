@@ -67,17 +67,18 @@ Jede Station auf der Lernseite hat denselben Ablauf:
 
 ---
 
-## Videovorschläge (Kandidaten, Bewertung noch zu prüfen)
-YouTube selbst ist aus meiner Arbeitsumgebung nicht abrufbar, deshalb konnte ich Aufrufzahlen und Likes nicht auslesen. Ausgewählt nach Suche und Thema; vor dem Einbau prüfe ich jedes Video noch einmal oder du wirfst kurz einen Blick darauf.
+## Lernvideos (Stand 2. Dezember 2026)
+Die Videos sind nach Suche und Titel ausgewählt. YouTube und Studyflix sind aus der Arbeitsumgebung von Claude nicht abrufbar, deshalb hat niemand außer der Lehrkraft die Videos angesehen. **Offen:** Jedes Video einmal ansehen und in der Spalte „geprüft“ abhaken.
 
-| Station | Video |
-|---|---|
-| 1 | [Näherungsverfahren von Archimedes zur Bestimmung der Kreiszahl π](https://www.youtube.com/watch?v=4c0s1A7I0pU) |
-| 2 | [Kreisfläche – Herleitung der Formel (einfach)](https://www.youtube.com/watch?v=viyy0vDLJvw) |
-| 3 | [Kreisausschnitt berechnen (Sektor) – Lehrerschmidt](https://www.youtube.com/watch?v=qyAKxCAKNxo) |
-| 4 | [Oberfläche Zylinder – Studyflix](https://studyflix.de/mathematik/oberflaeche-zylinder-2611) |
-| 5 | [Zylinder – Volumen berechnen – Lehrerschmidt](https://www.youtube.com/watch?v=6sf_cvf4xxE) |
-| 6 | [Oberfläche Kegel – Formel Herleitung (Lars Jung)](https://www.youtube.com/watch?v=sfUpOu_VbT0) |
-| 7 | [Volumen Pyramide – Warum durch 3?](https://www.youtube.com/watch?v=1ONm9XBju8Y) |
-| 8 | [Herleitung Volumen Kugel – Prinzip des Cavalieri](https://www.youtube.com/watch?v=XNaTlyl3tNo) |
-| 9 | [Kugeloberfläche: Experiment zur Herleitung](https://www.youtube.com/watch?v=U2J0ICV4Pa8) |
+| Station | Video | geprüft |
+|---|---|---|
+| 1 | [Näherungsverfahren von Archimedes zur Bestimmung der Kreiszahl π](https://www.youtube.com/watch?v=4c0s1A7I0pU) | ☐ |
+| 2 | [Kreisfläche – Herleitung der Formel (einfach)](https://www.youtube.com/watch?v=viyy0vDLJvw) | ☐ |
+| 3 | [Kreisausschnitt berechnen (Sektor) – Lehrerschmidt](https://www.youtube.com/watch?v=qyAKxCAKNxo) | ☐ |
+| 4 | [Oberfläche Zylinder – Studyflix](https://studyflix.de/mathematik/oberflaeche-zylinder-2611) (Teile evtl. nur mit Anmeldung) | ☐ |
+| 5 | [Zylinder – Volumen berechnen – Lehrerschmidt](https://www.youtube.com/watch?v=6sf_cvf4xxE) | ☐ |
+| 6 | [Oberfläche Kegel – Formel Herleitung (Lars Jung)](https://www.youtube.com/watch?v=sfUpOu_VbT0) | ☐ |
+| 7 | [Volumen Pyramide – Warum durch 3?](https://www.youtube.com/watch?v=1ONm9XBju8Y) | ☐ |
+| 8 | [Herleitung Volumen Kugel – Prinzip des Cavalieri](https://www.youtube.com/watch?v=XNaTlyl3tNo) | ☐ |
+| 9 | [Kugeloberfläche: Experiment zur Herleitung](https://www.youtube.com/watch?v=U2J0ICV4Pa8) | ☐ |
+| 10 | [Volumen zusammengesetzter Körper – Lars Jung](https://www.youtube.com/watch?v=pIxv7Ngpcf8) (neu, ersetzt das Video zu Pyramide und Würfel) | ☐ |
