@@ -36,6 +36,15 @@ Die druckfreundliche Lernseite „Körperberechnung“ (Quader und Würfel bis K
 - `index.html` – daraus gebaute Startseite für GitHub Pages; nach Änderungen an `src/lernseite.html` `./build.sh` ausführen
 - `koerperberechnung.html` – eigenständige Lernseite „Körperberechnung“ (wird nicht gebaut, direkt bearbeiten)
 - `docs/lernweg.md` – Stationen, Lernziele und Videovorschläge
+- `fonts/` – lokal eingebundene Schriften (SIL Open Font License, Lizenztexte liegen daneben). Die Seite lädt dadurch nichts von Google Fonts.
+
+## Antwortprüfung im Lernprotokoll
+
+- Richtig ist das korrekt gerundete Ergebnis. Die Toleranz ergibt sich aus der Rundungsvorgabe der Aufgabe (`round`), nicht mehr aus einem eigenen Wert pro Aufgabe.
+- Typische Fehlwerte stehen im Abschnitt `ERRS` in `src/lernseite.html` (Schlüssel „Station-Aufgabe“, z. B. `"4-0"`). Wer eine Aufgabe ändert, passt dort die Fehlwerte mit an.
+- Zusätzlich erkennt die Seite Einheitenfehler (Faktor 10 bis 1 000 000), fehlendes π und Werte, die knapp daneben liegen (π ≈ 3,14, zu frühes Runden).
+- Eingaben mit Komma oder Punkt, Tausenderpunkten und angehängter Einheit werden verstanden. „8π“ oder „1/3“ werden mit einem Hinweis zurückgewiesen.
+- Der Lösungsweg lässt sich erst nach einem eigenen Prüfversuch öffnen. Musterlösungen zu Begründungen erscheinen erst, wenn mindestens 40 Zeichen eigener Text eingegeben sind.
 
 ## Veröffentlichen
 
