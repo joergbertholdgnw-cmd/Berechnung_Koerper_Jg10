@@ -46,6 +46,13 @@ Die druckfreundliche Lernseite „Körperberechnung“ (Quader und Würfel bis K
 - Eingaben mit Komma oder Punkt, Tausenderpunkten und angehängter Einheit werden verstanden. „8π“ oder „1/3“ werden mit einem Hinweis zurückgewiesen.
 - Der Lösungsweg lässt sich erst nach einem eigenen Prüfversuch öffnen. Musterlösungen zu Begründungen erscheinen erst, wenn mindestens 40 Zeichen eigener Text eingegeben sind.
 
+## Lernprotokoll: Aufbau jeder Aufgabe
+
+- **Überschlag:** Vor dem Prüfen tragen die Lernenden eine Schätzung mit gerundeten Zahlen ein. Nach der richtigen Lösung meldet die Seite, wie gut der Überschlag war.
+- **Gestufte Hilfen:** Hilfe 1 Strategie (`s`), Hilfe 2 Ansatz (`hint`), Hilfe 3 Rechenweg (`sol`). Der Rechenweg erscheint erst nach einem eigenen Prüfversuch.
+- **Pflicht und Wahl:** Aufgaben mit `wahl: true` stehen im Wahlteil ★ und zählen nicht für „Station geschafft“. Jede Station hat dort eine Knobelaufgabe auf AFB-III-Niveau.
+- **Station 1:** Die Messreihe nutzt echte Messwerte, die die Klasse an runden Gegenständen erhebt.
+
 ## Veröffentlichen
 
 In den Repository-Einstellungen unter *Pages* den Branch `main` und den Ordner `/ (root)` wählen. Die Seite ist dann unter der oben genannten Adresse erreichbar.

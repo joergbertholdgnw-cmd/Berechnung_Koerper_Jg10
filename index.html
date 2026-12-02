@@ -48,6 +48,7 @@
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 body {
   background-color: var(--paper);
   background-image:
@@ -215,7 +216,17 @@ h4.sub { font-family: var(--font-display); font-size: 1rem; font-weight: 600; ma
 .task-kind { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
 .round { font-weight: 600; color: var(--accent); }
 .answer { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.answer input { font: inherit; font-family: var(--font-mono); width: 9rem; max-width: 100%; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
+.answer input, .meas-form input { font: inherit; font-family: var(--font-mono); width: 9rem; max-width: 100%; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
+.answer + .answer { margin-top: -2px; }
+.answer label.hint { min-width: 5.6em; }
+@media (max-width: 560px) { .answer input { width: 7rem; } }
+.helps { display: grid; gap: 6px; }
+.help { border-left: 4px solid var(--accent); background: var(--accent-soft); padding: 8px 12px; border-radius: 0 8px 8px 0; font-size: 0.95rem; }
+.task.wahl { border-style: dashed; }
+.proto-head { list-style: none; display: grid; gap: 4px; padding-top: 6px; }
+.meas-form label { flex: 0 1 auto; }
+.meas-form input { width: 7rem; }
+.measure .del { border: 0; background: none; color: var(--bad); cursor: pointer; font: inherit; padding: 0 4px; }
 .reflect { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
 .reflect label { display: grid; gap: 6px; font-weight: 600; }
 .reflect textarea { min-height: 80px; font-weight: 400; }
@@ -412,16 +423,18 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
           fb: ["Die Eckenzahl allein sagt nichts über die Länge.", "Genau: u_Sechseck = 3d &lt; u_Kreis, also ist u : d größer als 3.", "Das innere Sechseck liegt ganz im Kreis und ist kleiner."] }
       ],
       protocol: [
-        { kind: "Aufgabe", q: "Ein Kreis hat den Radius r = 4 cm. Berechne seinen Umfang.", round: 2, ans: 25.13, unit: "cm",
+        { s: "Gesucht ist die Länge des Kreisrands. Welche Formel verbindet Umfang und Radius?", kind: "Aufgabe", q: "Ein Kreis hat den Radius r = 4 cm. Berechne seinen Umfang.", round: 2, ans: 25.13, unit: "cm",
           hint: "Nutze u = 2 · π · r.", sol: "u = 2 · π · 4 cm = 8π cm ≈ 25,13 cm" },
-        { kind: "Umkehraufgabe", q: "Ein kreisrundes Beet hat einen Umfang von 15,7 m. Wie groß ist sein Durchmesser?", round: 2, ans: 5.00, unit: "m",
+        { s: "Der Umfang ist gegeben, der Durchmesser gesucht. Starte mit der Umfangsformel und stelle sie um.", kind: "Umkehraufgabe", q: "Ein kreisrundes Beet hat einen Umfang von 15,7 m. Wie groß ist sein Durchmesser?", round: 2, ans: 5.00, unit: "m",
           hint: "Stelle u = π · d nach d um.", sol: "d = u : π = 15,7 m : π ≈ 5,00 m" },
-        { kind: "Vertiefung", q: "Ein Fahrradreifen hat einen Durchmesser von 70 cm. Wie viele volle Umdrehungen macht das Rad auf einer Strecke von 1 km?", round: "volle", ans: 454, unit: "Umdrehungen",
+        { s: "Wie weit kommt das Rad bei einer Umdrehung? Wie oft passt diese Strecke in 1 km?", kind: "Vertiefung", q: "Ein Fahrradreifen hat einen Durchmesser von 70 cm. Wie viele volle Umdrehungen macht das Rad auf einer Strecke von 1 km?", round: "volle", ans: 454, unit: "Umdrehungen",
           hint: "Berechne zuerst den Umfang in cm und rechne 1 km in cm um. Volle Umdrehungen heißt: abrunden.", sol: "u = π · 70 cm ≈ 219,9 cm. 1 km = 100 000 cm. 100 000 : 219,9 ≈ 454,7. Das Rad dreht sich also 454-mal vollständig." },
-        { kind: "Vertiefung", q: "Ein Seil liegt straff um den Äquator der Erde (Umfang etwa 40 000 km). Es wird um 1 m verlängert und rundherum gleichmäßig angehoben. Wie viele Zentimeter steht es dann über dem Boden?", round: 1, ans: 15.9, unit: "cm",
+        { wahl: true, s: "Vergleiche alten und neuen Kreis: Um wie viel wächst der Radius, wenn der Umfang um 1 m wächst?", kind: "Vertiefung", q: "Ein Seil liegt straff um den Äquator der Erde (Umfang etwa 40 000 km). Es wird um 1 m verlängert und rundherum gleichmäßig angehoben. Wie viele Zentimeter steht es dann über dem Boden?", round: 1, ans: 15.9, unit: "cm",
           hint: "Um wie viel wächst der Durchmesser, wenn der Umfang um 1 m wächst? Der Abstand zum Boden ist die Hälfte davon.", sol: "Wegen u = π · d wächst d um 1 m : π ≈ 0,318 m. Der Abstand ist die Hälfte: 0,159 m ≈ 15,9 cm. Erstaunlich: Die Größe der Erde spielt dabei keine Rolle." },
         { kind: "Rückblick", text: true, q: "Begründe oder widerlege: „Verdoppelt man den Durchmesser eines Kreises, so verdoppelt sich auch sein Umfang.“",
-          sol: "Die Aussage stimmt. u = π · d ist eine proportionale Zuordnung mit dem Faktor π. Aus d wird 2d, also u = π · 2d = 2 · (π · d). Der Umfang verdoppelt sich. Im Koordinatensystem liegt der neue Punkt auf derselben Ursprungsgeraden." }
+          sol: "Die Aussage stimmt. u = π · d ist eine proportionale Zuordnung mit dem Faktor π. Aus d wird 2d, also u = π · 2d = 2 · (π · d). Der Umfang verdoppelt sich. Im Koordinatensystem liegt der neue Punkt auf derselben Ursprungsgeraden." },
+        { kind: "Knobelaufgabe", wahl: true, q: "Zwei Personen laufen auf benachbarten kreisförmigen Bahnen. Die äußere Bahn liegt 1,22 m weiter außen. Wie viele Meter läuft die äußere Person auf einer vollen Runde mehr? Der Radius der inneren Bahn ist nicht angegeben.", round: 2, ans: 7.67, unit: "m",
+          s: "Nimm für den inneren Radius eine Variable r. Schreibe beide Umfänge auf und bilde die Differenz.", hint: "u<sub>außen</sub> − u<sub>innen</sub> = 2π · (r + 1,22 m) − 2π · r.", sol: "Differenz = 2π · (r + 1,22 m) − 2π · r = 2π · 1,22 m ≈ 7,67 m. Der Radius kürzt sich heraus: Der Unterschied ist bei jeder Bahngröße gleich." }
       ],
       open: { q: "Begründe oder widerlege: „Wenn man nur genügend viele Ecken nimmt, kann man π mit den Vielecken exakt ausrechnen.“",
               sol: "Die Aussage ist falsch. Jedes Vieleck liefert nur eine untere oder obere Schranke für π. Mit mehr Ecken werden die Schranken enger, aber der Kreis wird nie genau erreicht. π ist irrational: Die Nachkommastellen enden nie und wiederholen sich nicht. Man kann π also beliebig genau annähern, aber nicht exakt als Dezimalzahl oder Bruch angeben." }
@@ -448,16 +461,18 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
           fb: ["Die Rechnung bleibt gleich einfach, nur die Figur wird genauer.", "Richtig. Im Grenzprozess verschwindet der Unterschied zum Rechteck.", "Die Fläche ändert sich beim Umlegen nie, es sind immer dieselben Stücke."] }
       ],
       protocol: [
-        { kind: "Aufgabe", q: "Ein Kreis hat den Radius r = 5 cm. Berechne seinen Flächeninhalt.", round: 2, ans: 78.54, unit: "cm²",
+        { s: "Gesucht ist eine Fläche. Welche Formel gehört zum Flächeninhalt des Kreises?", kind: "Aufgabe", q: "Ein Kreis hat den Radius r = 5 cm. Berechne seinen Flächeninhalt.", round: 2, ans: 78.54, unit: "cm²",
           hint: "Nutze A = π · r². Erst quadrieren, dann mit π multiplizieren.", sol: "A = π · (5 cm)² = 25π cm² ≈ 78,54 cm²" },
-        { kind: "Umkehraufgabe", q: "Ein Kreis hat den Flächeninhalt 50 cm². Berechne seinen Radius.", round: 2, ans: 3.99, unit: "cm",
+        { s: "Die Fläche ist gegeben, der Radius gesucht. Rechne die Formel A = π · r² rückwärts.", kind: "Umkehraufgabe", q: "Ein Kreis hat den Flächeninhalt 50 cm². Berechne seinen Radius.", round: 2, ans: 3.99, unit: "cm",
           hint: "Teile durch π und ziehe dann die Wurzel.", sol: "r² = 50 cm² : π ≈ 15,92 cm², also r ≈ 3,99 cm" },
-        { kind: "Vertiefung", q: "Eine Pizza mit 30 cm Durchmesser oder zwei Pizzen mit je 20 cm Durchmesser: Um wie viel cm² ist die größere Gesamtfläche größer?", round: 1, ans: 78.5, unit: "cm²",
+        { wahl: true, s: "Berechne beide Gesamtflächen einzeln und vergleiche sie dann.", kind: "Vertiefung", q: "Eine Pizza mit 30 cm Durchmesser oder zwei Pizzen mit je 20 cm Durchmesser: Um wie viel cm² ist die größere Gesamtfläche größer?", round: 1, ans: 78.5, unit: "cm²",
           hint: "Achtung: In die Formel gehört der Radius, nicht der Durchmesser.", sol: "Große Pizza: π · 15² ≈ 706,9 cm². Zwei kleine: 2 · π · 10² ≈ 628,3 cm². Die große Pizza hat etwa 78,5 cm² mehr." },
-        { kind: "Vertiefung", q: "Ein Kreisring hat den Außenradius 6 cm und den Innenradius 4 cm. Berechne seinen Flächeninhalt.", round: 2, ans: 62.83, unit: "cm²",
+        { s: "Ein Kreisring ist ein großer Kreis, aus dem ein kleiner Kreis herausgeschnitten ist.", kind: "Vertiefung", q: "Ein Kreisring hat den Außenradius 6 cm und den Innenradius 4 cm. Berechne seinen Flächeninhalt.", round: 2, ans: 62.83, unit: "cm²",
           hint: "Ziehe vom großen Kreis den kleinen Kreis ab.", sol: "A = π · 6² − π · 4² = π · (36 − 16) = 20π ≈ 62,83 cm²" },
         { kind: "Rückblick", text: true, q: "Erkläre in zwei bis drei Sätzen einer Mitschülerin, warum der Flächeninhalt eines Kreises π · r² beträgt.",
-          sol: "Man zerlegt den Kreis in viele schmale Sektoren und legt sie abwechselnd nach oben und unten zusammen. Es entsteht fast ein Rechteck: Die lange Seite ist der halbe Umfang π · r, die kurze Seite der Radius r. Mit immer mehr Sektoren wird daraus ein Rechteck, also A = π · r · r = π · r²." }
+          sol: "Man zerlegt den Kreis in viele schmale Sektoren und legt sie abwechselnd nach oben und unten zusammen. Es entsteht fast ein Rechteck: Die lange Seite ist der halbe Umfang π · r, die kurze Seite der Radius r. Mit immer mehr Sektoren wird daraus ein Rechteck, also A = π · r · r = π · r²." },
+        { kind: "Knobelaufgabe", wahl: true, q: "Aus einer quadratischen Teigplatte wird die größte mögliche runde Pizza ausgestochen. Wie viel Prozent des Teigs bleiben übrig? Überlege auch, warum die Größe der Platte dafür keine Rolle spielt.", round: 1, ans: 21.5, unit: "%",
+          s: "Drücke alles mit dem Pizzaradius r aus: Wie lang ist dann die Quadratseite? Vergleiche die beiden Flächen.", hint: "Die Quadratseite ist 2r. Rest = (4r² − π · r²) : 4r².", sol: "Quadrat: (2r)² = 4r². Pizza: π · r². Rest = (4r² − πr²) : 4r² = 1 − π/4 ≈ 0,2146 ≈ 21,5 %. Weil sich r herauskürzt, gilt das für jede Plattengröße." }
       ],
       open: { q: "Begründe oder widerlege: „Wenn man den Radius eines Kreises verdoppelt, verdoppelt sich auch sein Flächeninhalt.“",
               sol: "Die Aussage ist falsch. Bei doppeltem Radius werden in der umgelegten Figur beide Seiten doppelt so lang: Die Länge π · r wird zu π · 2r und die Höhe r zu 2r. Der Flächeninhalt wird also 2 · 2 = 4-mal so groß: π · (2r)² = 4 · π · r². Der Umfang verdoppelt sich dagegen nur." }
@@ -486,16 +501,18 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
       open: { q: "Begründe oder widerlege: „Halbiert man den Mittelpunktswinkel und verdoppelt den Radius, so bleibt der Flächeninhalt des Ausschnitts gleich.“",
               sol: "Die Aussage ist falsch. Der halbe Winkel halbiert den Anteil, der doppelte Radius vervierfacht aber πr². Insgesamt wird die Fläche ½ · 4 = 2-mal so groß. Gleich bleibt dagegen die Bogenlänge, denn dort steht r nicht im Quadrat: ½ · 2 = 1." },
       protocol: [
-        { kind: "Aufgabe", q: "Ein Kreisausschnitt hat den Radius r = 6 cm und den Mittelpunktswinkel α = 60°. Berechne die Bogenlänge.", round: 2, ans: 6.28, unit: "cm",
+        { s: "Welcher Anteil des ganzen Kreises ist der Ausschnitt? Nimm diesen Anteil vom Umfang.", kind: "Aufgabe", q: "Ein Kreisausschnitt hat den Radius r = 6 cm und den Mittelpunktswinkel α = 60°. Berechne die Bogenlänge.", round: 2, ans: 6.28, unit: "cm",
           hint: "60° sind ein Sechstel des Vollwinkels.", sol: "b = 60°/360° · 2π · 6 cm = ⅙ · 12π cm = 2π cm ≈ 6,28 cm" },
-        { kind: "Aufgabe", q: "Berechne den Flächeninhalt desselben Ausschnitts (r = 6 cm, α = 60°).", round: 2, ans: 18.85, unit: "cm²",
+        { s: "Derselbe Anteil wie eben, diesmal von der Kreisfläche.", kind: "Aufgabe", q: "Berechne den Flächeninhalt desselben Ausschnitts (r = 6 cm, α = 60°).", round: 2, ans: 18.85, unit: "cm²",
           hint: "Nimm ein Sechstel der Kreisfläche π · 6².", sol: "A = ⅙ · π · (6 cm)² = 6π cm² ≈ 18,85 cm²" },
-        { kind: "Umkehraufgabe", q: "Ein Kreisbogen ist 10 cm lang, der Radius beträgt 8 cm. Wie groß ist der Mittelpunktswinkel α?", round: 1, ans: 71.6, unit: "°",
+        { s: "Welcher Anteil des Umfangs ist der Bogen? Derselbe Anteil gehört zum Winkel.", kind: "Umkehraufgabe", q: "Ein Kreisbogen ist 10 cm lang, der Radius beträgt 8 cm. Wie groß ist der Mittelpunktswinkel α?", round: 1, ans: 71.6, unit: "°",
           hint: "Berechne zuerst, welcher Anteil des Umfangs 2π · 8 cm die 10 cm sind.", sol: "Anteil = 10 cm : (2π · 8 cm) ≈ 0,199. α = 0,199 · 360° ≈ 71,6°" },
-        { kind: "Vertiefung", q: "Ein Scheibenwischer dreht sich um 110°. Sein Gummi reicht von 20 cm bis 50 cm Abstand zum Drehpunkt. Wie groß ist die gewischte Fläche?", round: 0, ans: 2016, unit: "cm²",
+        { s: "Skizziere die gewischte Fläche: Sie ist ein Stück eines Kreisrings.", kind: "Vertiefung", q: "Ein Scheibenwischer dreht sich um 110°. Sein Gummi reicht von 20 cm bis 50 cm Abstand zum Drehpunkt. Wie groß ist die gewischte Fläche?", round: 0, ans: 2016, unit: "cm²",
           hint: "Die Fläche ist ein Ausschnitt eines Kreisrings: großer Ausschnitt minus kleiner Ausschnitt.", sol: "A = 110°/360° · π · (50² − 20²) cm² = 110/360 · π · 2100 cm² ≈ 2016 cm²" },
         { kind: "Rückblick", text: true, q: "Erkläre, warum du für α = 360° wieder die Formeln für den ganzen Kreis erhältst.",
-          sol: "Bei α = 360° ist der Anteil 360°/360° = 1. Dann gilt b = 1 · 2πr = 2πr und A = 1 · πr² = πr². Der Ausschnitt ist der ganze Kreis." }
+          sol: "Bei α = 360° ist der Anteil 360°/360° = 1. Dann gilt b = 1 · 2πr = 2πr und A = 1 · πr² = πr². Der Ausschnitt ist der ganze Kreis." },
+        { kind: "Knobelaufgabe", wahl: true, q: "Der Minutenzeiger einer Turmuhr ist 1,5 m lang. Welche Fläche überstreicht er zwischen 10:10 Uhr und 10:35 Uhr?", round: 2, ans: 2.95, unit: "m²",
+          s: "Um welchen Winkel dreht sich der Minutenzeiger in einer Minute? Daraus bekommst du den Mittelpunktswinkel.", hint: "In 60 Minuten dreht er sich um 360°, also um 6° pro Minute. Dann A = α/360° · π · r².", sol: "25 Minuten · 6° = 150°. A = 150°/360° · π · (1,5 m)² ≈ 2,95 m²" }
       ]
     },
     4: {
@@ -522,16 +539,18 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
       open: { q: "Begründe oder widerlege: „Das Netz eines Zylinders besteht aus zwei Kreisen und einem Rechteck, dessen eine Seite so lang ist wie der Durchmesser der Kreise.“",
               sol: "Die Aussage ist falsch. Die Rechteckseite ist so lang wie der Umfang des Kreises, also π · d. Sie ist damit etwa 3,14-mal so lang wie der Durchmesser. Nur so passt der Mantel einmal ganz um den Kreis herum." },
       protocol: [
-        { kind: "Aufgabe", q: "Ein Zylinder hat den Radius r = 3 cm und die Höhe h = 10 cm. Berechne seinen Oberflächeninhalt.", round: 2, ans: 245.04, unit: "cm²",
+        { s: "Stell dir das Netz vor: Welche Flächen gehören dazu? Berechne jede einzeln.", kind: "Aufgabe", q: "Ein Zylinder hat den Radius r = 3 cm und die Höhe h = 10 cm. Berechne seinen Oberflächeninhalt.", round: 2, ans: 245.04, unit: "cm²",
           hint: "O = 2πr² + 2πr · h. Berechne beide Teile einzeln.", sol: "O = 2π · 3² + 2π · 3 · 10 = 18π + 60π = 78π ≈ 245,04 cm²" },
-        { kind: "Umkehraufgabe", q: "Die Mantelfläche eines Zylinders beträgt 200 cm², sein Radius 4 cm. Wie hoch ist der Zylinder?", round: 2, ans: 7.96, unit: "cm",
+        { s: "Welche Formel enthält Mantelfläche, Radius und Höhe? Stelle sie nach h um.", kind: "Umkehraufgabe", q: "Die Mantelfläche eines Zylinders beträgt 200 cm², sein Radius 4 cm. Wie hoch ist der Zylinder?", round: 2, ans: 7.96, unit: "cm",
           hint: "Stelle M = 2πr · h nach h um.", sol: "h = M : (2πr) = 200 cm² : (8π cm) ≈ 7,96 cm" },
-        { kind: "Vertiefung", q: "Eine Konservendose hat den Durchmesser 7,5 cm und die Höhe 11 cm. Das Papieretikett bedeckt den Mantel und überlappt an der Klebestelle um 1 cm. Wie viel Papier braucht man?", round: 0, ans: 270, unit: "cm²",
+        { s: "Das Etikett ist ein Rechteck. Wie lang und wie breit ist es?", kind: "Vertiefung", q: "Eine Konservendose hat den Durchmesser 7,5 cm und die Höhe 11 cm. Das Papieretikett bedeckt den Mantel und überlappt an der Klebestelle um 1 cm. Wie viel Papier braucht man?", round: 0, ans: 270, unit: "cm²",
           hint: "Das Etikett ist ein Rechteck: Länge = Umfang + 1 cm, Breite = Höhe.", sol: "Länge = π · 7,5 cm + 1 cm ≈ 24,56 cm. A = 24,56 cm · 11 cm ≈ 270 cm²" },
-        { kind: "Vertiefung", q: "Eine Litfaßsäule hat den Durchmesser 1,4 m und ist 3 m hoch beklebbar. Wie groß ist die Fläche für Plakate?", round: 2, ans: 13.19, unit: "m²",
+        { wahl: true, s: "Welcher Teil der Oberfläche wird beklebt?", kind: "Vertiefung", q: "Eine Litfaßsäule hat den Durchmesser 1,4 m und ist 3 m hoch beklebbar. Wie groß ist die Fläche für Plakate?", round: 2, ans: 13.19, unit: "m²",
           hint: "Plakate kommen nur auf den Mantel.", sol: "M = π · d · h = π · 1,4 m · 3 m ≈ 13,19 m²" },
         { kind: "Rückblick", text: true, q: "Ein Mitschüler rechnet die Oberfläche eines Zylinders mit O = πr² · h. Erkläre seinen Fehler.",
-          sol: "πr² · h ist Grundfläche mal Höhe, also das Volumen des Zylinders (Einheit cm³). Für die Oberfläche addiert man die Flächen des Netzes: zwei Kreise 2πr² und das Mantelrechteck 2πr · h." }
+          sol: "πr² · h ist Grundfläche mal Höhe, also das Volumen des Zylinders (Einheit cm³). Für die Oberfläche addiert man die Flächen des Netzes: zwei Kreise 2πr² und das Mantelrechteck 2πr · h." },
+        { kind: "Knobelaufgabe", wahl: true, q: "Ein Zylinder ist genau so hoch, wie sein Radius lang ist (h = r). Seine Oberfläche beträgt 100 cm². Wie groß ist sein Radius?", round: 2, ans: 2.82, unit: "cm",
+          s: "Setze h = r in die Oberflächenformel ein und fasse zusammen. Dann hast du eine Gleichung mit nur einer Unbekannten.", hint: "O = 2πr² + 2πr · r = 4πr². Löse 4πr² = 100 cm² nach r auf.", sol: "O = 2πr² + 2πr · r = 4πr² = 100 cm². r² = 100 cm² : (4π) ≈ 7,96 cm², r ≈ 2,82 cm" }
       ]
     },
     5: {
@@ -558,16 +577,18 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
       open: { q: "Begründe oder widerlege: „Ein Zylinder mit r = 2 cm und h = 8 cm hat dasselbe Volumen wie ein Zylinder mit r = 4 cm und h = 4 cm.“",
               sol: "Die Aussage ist falsch. V₁ = π · 2² · 8 = 32π cm³, V₂ = π · 4² · 4 = 64π cm³. Der doppelte Radius vervierfacht die Grundfläche, die halbe Höhe halbiert das Volumen nur. Der zweite Zylinder ist also doppelt so groß." },
       protocol: [
-        { kind: "Aufgabe", q: "Ein Zylinder hat den Radius r = 5 cm und die Höhe h = 12 cm. Berechne sein Volumen.", round: 2, ans: 942.48, unit: "cm³",
+        { s: "Volumen eines Zylinders: Grundfläche mal Höhe.", kind: "Aufgabe", q: "Ein Zylinder hat den Radius r = 5 cm und die Höhe h = 12 cm. Berechne sein Volumen.", round: 2, ans: 942.48, unit: "cm³",
           hint: "V = π · r² · h.", sol: "V = π · (5 cm)² · 12 cm = 300π cm³ ≈ 942,48 cm³" },
-        { kind: "Umkehraufgabe", q: "Eine zylindrische Dose soll genau 1 Liter fassen und hat den Radius 4 cm. Wie hoch muss sie sein?", round: 2, ans: 19.89, unit: "cm",
+        { s: "Das Volumen ist gegeben, die Höhe gesucht. Achte auf die Einheiten.", kind: "Umkehraufgabe", q: "Eine zylindrische Dose soll genau 1 Liter fassen und hat den Radius 4 cm. Wie hoch muss sie sein?", round: 2, ans: 19.89, unit: "cm",
           hint: "1 l = 1000 cm³. Stelle V = πr² · h nach h um.", sol: "h = V : (πr²) = 1000 cm³ : (16π cm²) ≈ 19,89 cm" },
-        { kind: "Vertiefung", q: "Eine Regentonne hat den Durchmesser 60 cm und die Höhe 90 cm. Wie viele Liter Wasser passen hinein?", round: 1, ans: 254.5, unit: "l",
+        { s: "Berechne das Volumen in cm³ und rechne dann in Liter um.", kind: "Vertiefung", q: "Eine Regentonne hat den Durchmesser 60 cm und die Höhe 90 cm. Wie viele Liter Wasser passen hinein?", round: 1, ans: 254.5, unit: "l",
           hint: "Rechne in cm³ und beachte 1 l = 1000 cm³. Der Radius ist 30 cm.", sol: "V = π · 30² · 90 cm³ = 81 000π cm³ ≈ 254 469 cm³ ≈ 254,5 l" },
-        { kind: "Vertiefung", q: "Ein Rohr ist 2 m lang, hat außen den Durchmesser 10 cm und innen 8 cm. Wie viel cm³ Material stecken im Rohr?", round: 0, ans: 5655, unit: "cm³",
+        { wahl: true, s: "Das Material ist der Unterschied zwischen zwei Zylindern.", kind: "Vertiefung", q: "Ein Rohr ist 2 m lang, hat außen den Durchmesser 10 cm und innen 8 cm. Wie viel cm³ Material stecken im Rohr?", round: 0, ans: 5655, unit: "cm³",
           hint: "Großer Zylinder minus kleiner Zylinder. Rechne die Länge in cm um.", sol: "V = π · (5² − 4²) · 200 cm³ = 1800π cm³ ≈ 5655 cm³" },
         { kind: "Rückblick", text: true, q: "Erkläre, wie das Volumen des Zylinders mit dem Flächeninhalt des Kreises zusammenhängt.",
-          sol: "Die Grundfläche des Zylinders ist ein Kreis mit G = πr². Wie bei jedem Prisma ist das Volumen Grundfläche mal Höhe. Ohne die Kreisflächenformel gäbe es also keine Zylinderformel." }
+          sol: "Die Grundfläche des Zylinders ist ein Kreis mit G = πr². Wie bei jedem Prisma ist das Volumen Grundfläche mal Höhe. Ohne die Kreisflächenformel gäbe es also keine Zylinderformel." },
+        { kind: "Knobelaufgabe", wahl: true, q: "Eine zylindrische Dose soll genau 1 Liter fassen und dabei möglichst wenig Blech brauchen. Welcher Radius ist am günstigsten? Probiere systematisch verschiedene Radien aus.", round: 1, ans: 5.4, unit: "cm",
+          s: "Lege eine Tabelle an: Wähle einen Radius, berechne die Höhe für 1 Liter und dann die Oberfläche. Wo ist die Oberfläche am kleinsten?", hint: "h = 1000 cm³ : (π · r²) und O = 2πr² + 2πr · h. Probiere Radien zwischen 4 cm und 7 cm, am Ende in Schritten von 0,1 cm.", sol: "r = 4 cm: h ≈ 19,9 cm, O ≈ 600,5 cm². r = 5 cm: h ≈ 12,7 cm, O ≈ 557,1 cm². r = 5,4 cm: h ≈ 10,9 cm, O ≈ 553,6 cm². r = 6 cm: h ≈ 8,8 cm, O ≈ 559,5 cm². Am günstigsten ist r ≈ 5,4 cm. Dann ist h ≈ 2r, die Dose ist so hoch wie breit. Echte Dosen sind meist schlanker, weil sie sich besser greifen und stapeln lassen." }
       ]
     },
     6: {
@@ -594,16 +615,18 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
       open: { q: "Begründe oder widerlege: „Die Dreiecke im Netz einer Pyramide sind immer kongruent zueinander.“",
               sol: "Die Aussage ist falsch. Bei einer Pyramide mit rechteckiger (nicht quadratischer) Grundfläche gibt es zwei Paare verschiedener Dreiecke, weil die Grundseiten verschieden lang sind. Auch bei einer schiefen Pyramide sind die Dreiecke verschieden. Kongruent sind sie zum Beispiel bei einer geraden Pyramide mit regelmäßigem Vieleck als Grundfläche." },
       protocol: [
-        { kind: "Aufgabe", q: "Eine quadratische Pyramide hat die Grundkante a = 6 cm und die Höhe der Seitendreiecke h<sub>s</sub> = 5 cm. Berechne ihren Oberflächeninhalt.", round: 0, ans: 96, unit: "cm²",
+        { s: "Zeichne das Netz: Grundfläche und vier Dreiecke. Berechne jede Fläche.", kind: "Aufgabe", q: "Eine quadratische Pyramide hat die Grundkante a = 6 cm und die Höhe der Seitendreiecke h<sub>s</sub> = 5 cm. Berechne ihren Oberflächeninhalt.", round: 0, ans: 96, unit: "cm²",
           hint: "Quadrat a² plus vier Dreiecke mit ½ · a · h<sub>s</sub>.", sol: "O = 6² + 4 · ½ · 6 · 5 = 36 + 60 = 96 cm²" },
-        { kind: "Aufgabe", q: "Ein Kegel hat den Radius r = 3 cm und die Mantellinie s = 7 cm. Berechne seinen Oberflächeninhalt.", round: 2, ans: 94.25, unit: "cm²",
+        { s: "Der Kegel besteht aus Grundkreis und Mantel. Berechne beides.", kind: "Aufgabe", q: "Ein Kegel hat den Radius r = 3 cm und die Mantellinie s = 7 cm. Berechne seinen Oberflächeninhalt.", round: 2, ans: 94.25, unit: "cm²",
           hint: "O = πr² + πr · s.", sol: "O = π · 3² + π · 3 · 7 = 9π + 21π = 30π ≈ 94,25 cm²" },
-        { kind: "Umkehraufgabe", q: "Die Mantelfläche eines Kegels beträgt 60 cm², sein Radius 4 cm. Wie lang ist die Mantellinie s?", round: 2, ans: 4.77, unit: "cm",
+        { s: "Welche Formel verbindet Mantel, Radius und Mantellinie? Stelle sie um.", kind: "Umkehraufgabe", q: "Die Mantelfläche eines Kegels beträgt 60 cm², sein Radius 4 cm. Wie lang ist die Mantellinie s?", round: 2, ans: 4.77, unit: "cm",
           hint: "Stelle M = πr · s nach s um.", sol: "s = M : (πr) = 60 cm² : (4π cm) ≈ 4,77 cm" },
-        { kind: "Vertiefung", q: "Ein Turmdach hat die Form einer quadratischen Pyramide mit a = 10 m und der Höhe h = 12 m. Wie groß ist die Dachfläche (ohne Boden)?", round: 0, ans: 260, unit: "m²",
+        { s: "Die Dachfläche besteht aus vier Dreiecken. Welche Höhe brauchst du für diese Dreiecke, und wie bekommst du sie?", kind: "Vertiefung", q: "Ein Turmdach hat die Form einer quadratischen Pyramide mit a = 10 m und der Höhe h = 12 m. Wie groß ist die Dachfläche (ohne Boden)?", round: 0, ans: 260, unit: "m²",
           hint: "Berechne zuerst h<sub>s</sub> mit Pythagoras aus h und a/2.", sol: "h<sub>s</sub> = √(12² + 5²) = √169 = 13 m. Dachfläche = 4 · ½ · 10 · 13 = 260 m²" },
         { kind: "Rückblick", text: true, q: "Erkläre, warum der Mittelpunktswinkel des abgewickelten Kegelmantels größer wird, wenn r im Vergleich zu s größer wird.",
-          sol: "Der Bogen des Ausschnitts ist 2πr lang, der volle Kreis mit Radius s hat den Umfang 2πs. Der Ausschnitt ist also der Anteil r : s, sein Winkel ist α = 360° · r/s. Je größer r im Vergleich zu s, desto größer der Anteil. Bei r = s wäre es der volle Kreis: Der Kegel wäre ganz flach." }
+          sol: "Der Bogen des Ausschnitts ist 2πr lang, der volle Kreis mit Radius s hat den Umfang 2πs. Der Ausschnitt ist also der Anteil r : s, sein Winkel ist α = 360° · r/s. Je größer r im Vergleich zu s, desto größer der Anteil. Bei r = s wäre es der volle Kreis: Der Kegel wäre ganz flach." },
+        { kind: "Knobelaufgabe", wahl: true, q: "Aus einem Halbkreis aus Pappe mit dem Radius 10 cm wird der Mantel einer Schultüte (Kegel) gerollt. Wie hoch ist die Schultüte?", round: 2, ans: 8.66, unit: "cm",
+          s: "Was wird beim Rollen aus dem Radius des Halbkreises, was aus seinem Bogen? Bestimme zuerst den Radius des Grundkreises.", hint: "Der Bogen π · 10 cm wird zum Grundkreisumfang 2π · r. Danach Pythagoras mit der Mantellinie s = 10 cm.", sol: "Der Halbkreisradius wird zur Mantellinie s = 10 cm. Der Bogen π · 10 cm wird zum Umfang 2πr, also r = 5 cm. h = √(10² − 5²) cm = √75 cm ≈ 8,66 cm" }
       ]
     },
     7: {
@@ -611,7 +634,8 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
       steps: [
         "<p><strong>Ein Würfel in drei Teilen.</strong> Ein Würfel lässt sich in drei kongruente Pyramiden zerlegen. Alle drei haben dieselbe Spitze, eine Ecke des Würfels. Schiebe den Regler in der Animation auseinander.</p>",
         "<p><strong>Ein Drittel.</strong> Jede dieser Pyramiden hat eine Würfelfläche als Grundfläche, also G = a², und die Höhe h = a. Weil drei gleiche Pyramiden den Würfel füllen, gilt für jede:</p><div class=\"result\">V = ⅓ · a³ = ⅓ · a² · a = ⅓ · G · h</div>",
-        "<p><strong>Für jede Pyramide.</strong> Der Umschüttversuch zeigt: Eine Pyramide passt genau dreimal in ein Prisma mit gleicher Grundfläche und gleicher Höhe. Begründen lässt es sich mit dem Prinzip von Cavalieri: Pyramiden mit gleicher Grundfläche und Höhe haben in jeder Höhe gleich große Querschnitte und damit dasselbe Volumen.</p><div class=\"result\">V<sub>Pyramide</sub> = ⅓ · G · h</div>",
+        "<p><strong>Andere Höhen.</strong> Die Würfelpyramide hat die Höhe h = a. Streckst du Würfel und Pyramide in der Höhe mit dem Faktor k, wird jede dünne Schicht k-mal so dick. Beide Volumen werden also k-mal so groß, das Verhältnis ⅓ bleibt. Damit gilt V = ⅓ · a² · h für jede Höhe.</p>",
+        "<p><strong>Andere Grundflächen.</strong> Nach dem Prinzip von Cavalieri haben Pyramiden mit gleich großer Grundfläche G und gleicher Höhe h in jeder Höhe gleich große Querschnitte, also dasselbe Volumen. Eine beliebige Pyramide hat deshalb dasselbe Volumen wie eine quadratische mit G = a². Der Umschüttversuch bestätigt das Ergebnis im Experiment.</p><div class=\"result\">V<sub>Pyramide</sub> = ⅓ · G · h</div>",
         "<p><strong>Der Kegel.</strong> Wie beim Zylinder nähert man den Kegel durch Pyramiden mit regelmäßiger n-Eck-Grundfläche an. Im Grenzfall wird die Grundfläche zur Kreisfläche πr².</p><div class=\"result\">V<sub>Kegel</sub> = ⅓ · πr² · h</div>",
         "<p><strong>Merke den Zusammenhang.</strong> Spitze Körper haben ein Drittel des Volumens der passenden „geraden“ Körper: Pyramide zu Prisma, Kegel zu Zylinder.</p>"
       ],
@@ -630,16 +654,18 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
       open: { q: "Begründe oder widerlege: „Halbiert man die Grundfläche einer Pyramide und verdoppelt ihre Höhe, so bleibt das Volumen gleich.“",
               sol: "Die Aussage ist richtig. V = ⅓ · (G/2) · (2h) = ⅓ · G · h. Die Halbierung und die Verdopplung heben sich auf, weil G und h beide nur einfach in der Formel vorkommen." },
       protocol: [
-        { kind: "Aufgabe", q: "Die Cheops-Pyramide hatte ursprünglich eine quadratische Grundfläche mit a = 230 m und die Höhe h = 147 m. Berechne ihr Volumen.", round: 0, ans: 2592100, unit: "m³",
+        { s: "Pyramide: ein Drittel von Grundfläche mal Höhe.", kind: "Aufgabe", q: "Die Cheops-Pyramide hatte ursprünglich eine quadratische Grundfläche mit a = 230 m und die Höhe h = 147 m. Berechne ihr Volumen.", round: 0, ans: 2592100, unit: "m³",
           hint: "V = ⅓ · a² · h.", sol: "V = ⅓ · 230² · 147 m³ = ⅓ · 52 900 · 147 m³ = 2 592 100 m³" },
-        { kind: "Aufgabe", q: "Ein Kegel hat den Radius r = 4 cm und die Höhe h = 9 cm. Berechne sein Volumen.", round: 2, ans: 150.80, unit: "cm³",
+        { s: "Kegel: ein Drittel des passenden Zylinders.", kind: "Aufgabe", q: "Ein Kegel hat den Radius r = 4 cm und die Höhe h = 9 cm. Berechne sein Volumen.", round: 2, ans: 150.80, unit: "cm³",
           hint: "V = ⅓ · π · r² · h.", sol: "V = ⅓ · π · 4² · 9 cm³ = 48π cm³ ≈ 150,80 cm³" },
-        { kind: "Umkehraufgabe", q: "Ein Kegel soll das Volumen 100 cm³ haben, sein Radius ist 3 cm. Wie hoch muss er sein?", round: 2, ans: 10.61, unit: "cm",
+        { s: "Das Volumen ist gegeben, die Höhe gesucht. Stelle die Kegelformel um.", kind: "Umkehraufgabe", q: "Ein Kegel soll das Volumen 100 cm³ haben, sein Radius ist 3 cm. Wie hoch muss er sein?", round: 2, ans: 10.61, unit: "cm",
           hint: "Stelle V = ⅓ · πr² · h nach h um: h = 3V : (πr²).", sol: "h = 3 · 100 cm³ : (π · 9 cm²) ≈ 10,61 cm" },
-        { kind: "Vertiefung", q: "Ein kegelförmiger Sandhaufen hat unten einen Durchmesser von 4 m und ist 1,5 m hoch. Wie viel Sand liegt dort?", round: 2, ans: 6.28, unit: "m³",
+        { s: "Welcher Körper ist das? Welche Angaben brauchst du für sein Volumen?", kind: "Vertiefung", q: "Ein kegelförmiger Sandhaufen hat unten einen Durchmesser von 4 m und ist 1,5 m hoch. Wie viel Sand liegt dort?", round: 2, ans: 6.28, unit: "m³",
           hint: "Achtung, gegeben ist der Durchmesser. Der Radius ist 2 m.", sol: "V = ⅓ · π · 2² · 1,5 m³ = 2π m³ ≈ 6,28 m³" },
         { kind: "Rückblick", text: true, q: "Erkläre mit dem Würfelmodell, woher das ⅓ in der Pyramidenformel kommt.",
-          sol: "Ein Würfel mit der Kantenlänge a lässt sich in drei gleiche Pyramiden zerlegen. Jede hat eine Würfelfläche als Grundfläche (G = a²) und die Höhe a. Zusammen füllen sie den Würfel mit V = a³. Also hat jede Pyramide ⅓ · a³ = ⅓ · G · h." }
+          sol: "Ein Würfel mit der Kantenlänge a lässt sich in drei gleiche Pyramiden zerlegen. Jede hat eine Würfelfläche als Grundfläche (G = a²) und die Höhe a. Zusammen füllen sie den Würfel mit V = a³. Also hat jede Pyramide ⅓ · a³ = ⅓ · G · h." },
+        { kind: "Knobelaufgabe", wahl: true, q: "Ein kegelförmiges Glas (Spitze unten) ist bis zur halben Höhe mit Saft gefüllt. Wie viel Prozent des Glasvolumens sind das? Die Maße des Glases sind nicht angegeben.", round: 1, ans: 12.5, unit: "%",
+          s: "Der Saft bildet selbst einen kleinen Kegel. Wie verhalten sich seine Höhe und sein Radius zu denen des ganzen Glases?", hint: "Halbe Höhe bedeutet nach dem Strahlensatz auch halben Radius: V<sub>Saft</sub> = ⅓ · π · (r/2)² · (h/2).", sol: "Der Saftkegel hat den Radius r/2 und die Höhe h/2. V<sub>Saft</sub> = ⅓π · (r/2)² · (h/2) = ⅛ · ⅓πr²h. Das sind 12,5 %. Das Glas sieht halb voll aus, ist aber nur zu einem Achtel gefüllt." }
       ]
     },
     8: {
@@ -666,16 +692,18 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
       open: { q: "Begründe oder widerlege: „Eine Kugel hat genau doppelt so viel Volumen wie ein Kegel mit demselben Radius und der Höhe 2r.“",
               sol: "Die Aussage ist richtig. Der Kegel hat V = ⅓ · πr² · 2r = ⅔ · πr³, die Kugel 4/3 · πr³, also das Doppelte. Schon Archimedes fand: Kegel, Kugel und Zylinder (je mit Radius r und Höhe 2r) verhalten sich wie 1 : 2 : 3." },
       protocol: [
-        { kind: "Aufgabe", q: "Eine Kugel hat den Radius r = 6 cm. Berechne ihr Volumen.", round: 2, ans: 904.78, unit: "cm³",
+        { s: "Welche Formel gehört zum Kugelvolumen?", kind: "Aufgabe", q: "Eine Kugel hat den Radius r = 6 cm. Berechne ihr Volumen.", round: 2, ans: 904.78, unit: "cm³",
           hint: "V = 4/3 · π · r³. Erst r³ berechnen.", sol: "V = 4/3 · π · 6³ cm³ = 288π cm³ ≈ 904,78 cm³" },
-        { kind: "Aufgabe", q: "Ein Fußball hat den Durchmesser 22 cm. Wie viele Liter Luft enthält er?", round: 2, ans: 5.58, unit: "l",
+        { s: "Erst den Radius bestimmen, dann das Volumen, dann in Liter umrechnen.", kind: "Aufgabe", q: "Ein Fußball hat den Durchmesser 22 cm. Wie viele Liter Luft enthält er?", round: 2, ans: 5.58, unit: "l",
           hint: "Radius 11 cm, Ergebnis in cm³ berechnen und durch 1000 teilen.", sol: "V = 4/3 · π · 11³ cm³ ≈ 5575,28 cm³ ≈ 5,58 l" },
-        { kind: "Umkehraufgabe", q: "Eine Kugel hat das Volumen 1000 cm³. Wie groß ist ihr Radius?", round: 2, ans: 6.20, unit: "cm",
+        { s: "Das Volumen ist gegeben, der Radius gesucht. Welche Wurzel brauchst du bei r³?", kind: "Umkehraufgabe", q: "Eine Kugel hat das Volumen 1000 cm³. Wie groß ist ihr Radius?", round: 2, ans: 6.20, unit: "cm",
           hint: "r³ = 3V : (4π). Ziehe dann die dritte Wurzel.", sol: "r³ = 3000 cm³ : (4π) ≈ 238,73 cm³, r ≈ 6,20 cm" },
-        { kind: "Vertiefung", q: "Ein kugelförmiger Gastank hat innen den Durchmesser 20 m. Wie viele m³ Gas fasst er?", round: 0, ans: 4189, unit: "m³",
+        { s: "Ein Kugelvolumen. Achte darauf, ob Radius oder Durchmesser gegeben ist.", kind: "Vertiefung", q: "Ein kugelförmiger Gastank hat innen den Durchmesser 20 m. Wie viele m³ Gas fasst er?", round: 0, ans: 4189, unit: "m³",
           hint: "Der Radius ist 10 m.", sol: "V = 4/3 · π · 10³ m³ ≈ 4189 m³" },
         { kind: "Rückblick", text: true, q: "Erkläre in eigenen Worten, wie man mit dem Prinzip von Cavalieri auf das Kugelvolumen kommt.",
-          sol: "Man vergleicht die Halbkugel mit einem Zylinder (Radius r, Höhe r), aus dem ein Kegel herausgenommen ist. In jeder Höhe y sind die Schnitte gleich groß: π(r² − y²). Nach Cavalieri haben beide Körper dasselbe Volumen: πr³ − ⅓πr³ = ⅔πr³. Die Kugel ist doppelt so groß: 4/3 · πr³." }
+          sol: "Man vergleicht die Halbkugel mit einem Zylinder (Radius r, Höhe r), aus dem ein Kegel herausgenommen ist. In jeder Höhe y sind die Schnitte gleich groß: π(r² − y²). Nach Cavalieri haben beide Körper dasselbe Volumen: πr³ − ⅓πr³ = ⅔πr³. Die Kugel ist doppelt so groß: 4/3 · πr³." },
+        { kind: "Knobelaufgabe", wahl: true, q: "Drei Tennisbälle liegen übereinander in einer zylindrischen Dose, in die sie genau passen. Wie viel Prozent der Dose sind mit Luft gefüllt?", round: 1, ans: 33.3, unit: "%",
+          s: "Drücke alle Volumen mit dem Ballradius r aus. Wie hoch ist die Dose, ausgedrückt in r?", hint: "Bälle: 3 · 4/3 · πr³ = 4πr³. Dose: Radius r, Höhe 6r, also πr² · 6r = 6πr³.", sol: "Die Bälle haben 4πr³, die Dose 6πr³. Luft: 2πr³, Anteil 2 : 6 = ⅓ ≈ 33,3 %. Das gilt für jede Ballgröße. Schon Archimedes kannte das Verhältnis Kugel zu umschriebenem Zylinder: 2 : 3." }
       ]
     },
     9: {
@@ -702,16 +730,18 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
       open: { q: "Begründe oder widerlege: „Verdoppelt man den Radius einer Kugel, so verdoppelt sich auch ihre Oberfläche.“",
               sol: "Die Aussage ist falsch. In O = 4πr² steht r im Quadrat: 4π · (2r)² = 4 · 4πr². Die Oberfläche wird viermal so groß. Das Volumen wird sogar achtmal so groß, weil dort r³ steht." },
       protocol: [
-        { kind: "Aufgabe", q: "Eine Kugel hat den Radius r = 5 cm. Berechne ihren Oberflächeninhalt.", round: 2, ans: 314.16, unit: "cm²",
+        { s: "Welche Formel gehört zur Kugeloberfläche?", kind: "Aufgabe", q: "Eine Kugel hat den Radius r = 5 cm. Berechne ihren Oberflächeninhalt.", round: 2, ans: 314.16, unit: "cm²",
           hint: "O = 4 · π · r².", sol: "O = 4 · π · 5² cm² = 100π cm² ≈ 314,16 cm²" },
-        { kind: "Umkehraufgabe", q: "Eine Kugel hat den Oberflächeninhalt 200 cm². Wie groß ist ihr Radius?", round: 2, ans: 3.99, unit: "cm",
+        { s: "Die Oberfläche ist gegeben, der Radius gesucht. Rechne die Formel rückwärts.", kind: "Umkehraufgabe", q: "Eine Kugel hat den Oberflächeninhalt 200 cm². Wie groß ist ihr Radius?", round: 2, ans: 3.99, unit: "cm",
           hint: "r² = O : (4π), dann die Wurzel ziehen.", sol: "r² = 200 cm² : (4π) ≈ 15,92 cm², r ≈ 3,99 cm" },
-        { kind: "Vertiefung", q: "Die Erde ist näherungsweise eine Kugel mit dem Radius 6371 km. Wie groß ist ihre Oberfläche in Millionen km²?", round: 1, ans: 510.1, unit: "Mio. km²",
+        { wahl: true, s: "Erst die Oberfläche in km² berechnen, dann in Millionen km² umrechnen.", kind: "Vertiefung", q: "Die Erde ist näherungsweise eine Kugel mit dem Radius 6371 km. Wie groß ist ihre Oberfläche in Millionen km²?", round: 1, ans: 510.1, unit: "Mio. km²",
           hint: "Rechne zuerst in km² und teile dann durch 1 000 000.", sol: "O = 4 · π · 6371² km² ≈ 510 064 472 km² ≈ 510,1 Mio. km²" },
-        { kind: "Vertiefung", q: "Eine Kuppel hat die Form einer Halbkugel mit dem Durchmesser 20 m. Wie groß ist die gewölbte Dachfläche?", round: 0, ans: 628, unit: "m²",
+        { s: "Welcher Teil einer Kugeloberfläche ist die Kuppel?", kind: "Vertiefung", q: "Eine Kuppel hat die Form einer Halbkugel mit dem Durchmesser 20 m. Wie groß ist die gewölbte Dachfläche?", round: 0, ans: 628, unit: "m²",
           hint: "Die Halbkugel hat die halbe Kugeloberfläche: 2πr².", sol: "O = 2 · π · 10² m² = 200π m² ≈ 628 m²" },
         { kind: "Rückblick", text: true, q: "Erkläre, wie aus V = ⅓ · O · r die Formel O = 4πr² folgt.",
-          sol: "Die Kugel besteht aus vielen schmalen Pyramiden mit Höhe r, deren Grundflächen zusammen die Oberfläche O ergeben. Also V = ⅓ · O · r. Mit V = 4/3 · πr³ folgt 4/3 · πr³ = ⅓ · O · r. Mal 3 und geteilt durch r ergibt O = 4πr²." }
+          sol: "Die Kugel besteht aus vielen schmalen Pyramiden mit Höhe r, deren Grundflächen zusammen die Oberfläche O ergeben. Also V = ⅓ · O · r. Mit V = 4/3 · πr³ folgt 4/3 · πr³ = ⅓ · O · r. Mal 3 und geteilt durch r ergibt O = 4πr²." },
+        { kind: "Knobelaufgabe", wahl: true, q: "Ein kugelförmiger Luftballon wird weiter aufgeblasen, bis sein Volumen doppelt so groß ist. Um wie viel Prozent ist seine Oberfläche gewachsen?", round: 1, ans: 58.7, unit: "%",
+          s: "Mit welchem Faktor k wächst der Radius, wenn sich das Volumen verdoppelt? Mit welchem Faktor wächst dann die Oberfläche?", hint: "k³ = 2, also k = ∛2. Die Oberfläche wächst mit k².", sol: "Aus (k · r)³ = 2r³ folgt k = ∛2 ≈ 1,26. Die Oberfläche wächst mit k² = ∛4 ≈ 1,587, also um etwa 58,7 %." }
       ]
     },
     10: {
@@ -738,16 +768,18 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
       open: { q: "Begründe oder widerlege: „Die Oberfläche eines zusammengesetzten Körpers ist die Summe der Oberflächen seiner Teilkörper.“",
               sol: "Die Aussage ist falsch. Wo zwei Teilkörper aneinanderstoßen, liegen deren Berührflächen innen. Sie gehören nicht zur Oberfläche. Man muss sie also abziehen, sogar doppelt, weil jeder Teilkörper sie mitgezählt hätte." },
       protocol: [
-        { kind: "Aufgabe", q: "Ein Silo besteht aus einem Zylinder (r = 3 m, h = 10 m) mit aufgesetzter Halbkugel. Berechne sein Volumen.", round: 2, ans: 339.29, unit: "m³",
+        { s: "Zerlege das Silo in zwei Teilkörper und addiere die Volumen.", kind: "Aufgabe", q: "Ein Silo besteht aus einem Zylinder (r = 3 m, h = 10 m) mit aufgesetzter Halbkugel. Berechne sein Volumen.", round: 2, ans: 339.29, unit: "m³",
           hint: "Zylinder πr²h plus Halbkugel ⅔ · πr³.", sol: "V = π · 3² · 10 + ⅔ · π · 3³ = 90π + 18π = 108π ≈ 339,29 m³" },
-        { kind: "Aufgabe", q: "Berechne die Oberfläche desselben Silos einschließlich des Bodens.", round: 2, ans: 273.32, unit: "m²",
+        { s: "Welche Flächen liegen außen? Zähle nur diese.", kind: "Aufgabe", q: "Berechne die Oberfläche desselben Silos einschließlich des Bodens.", round: 2, ans: 273.32, unit: "m²",
           hint: "Bodenkreis πr² + Mantel 2πrh + Halbkugelfläche 2πr².", sol: "O = 9π + 60π + 18π = 87π ≈ 273,32 m²" },
-        { kind: "Vertiefung", q: "Eine Eiswaffel (Kegel mit r = 2,5 cm, h = 10 cm) ist bis zum Rand mit Eis gefüllt, oben sitzt eine Halbkugel Eis. Wie viel Eis ist es?", round: 2, ans: 98.17, unit: "cm³",
+        { s: "Zerlege das Eis in zwei Teilkörper mit demselben Radius.", kind: "Vertiefung", q: "Eine Eiswaffel (Kegel mit r = 2,5 cm, h = 10 cm) ist bis zum Rand mit Eis gefüllt, oben sitzt eine Halbkugel Eis. Wie viel Eis ist es?", round: 2, ans: 98.17, unit: "cm³",
           hint: "Kegel ⅓ · πr²h plus Halbkugel ⅔ · πr³ mit demselben Radius.", sol: "V = ⅓ · π · 2,5² · 10 + ⅔ · π · 2,5³ ≈ 65,45 + 32,72 ≈ 98,17 cm³" },
-        { kind: "Vertiefung", q: "Ein Würfel mit a = 10 cm hat eine durchgehende Bohrung mit 4 cm Durchmesser. Berechne das Volumen des Werkstücks.", round: 2, ans: 874.34, unit: "cm³",
+        { s: "Was fehlt im Würfel? Ziehe es ab.", kind: "Vertiefung", q: "Ein Würfel mit a = 10 cm hat eine durchgehende Bohrung mit 4 cm Durchmesser. Berechne das Volumen des Werkstücks.", round: 2, ans: 874.34, unit: "cm³",
           hint: "Würfel minus Zylinder mit r = 2 cm und h = 10 cm.", sol: "V = 10³ − π · 2² · 10 = 1000 − 40π ≈ 874,34 cm³" },
         { kind: "Modellieren", text: true, q: "Ein Rundballen Heu ist etwa 1,2 m breit und hat einen Durchmesser von etwa 1,5 m. Wähle ein Modell, berechne das Volumen und bewerte, wie gut dein Modell passt.",
-          sol: "Modell: Zylinder mit r = 0,75 m und h = 1,2 m. V = π · 0,75² · 1,2 ≈ 2,12 m³. Bewertung: Die Kanten des Ballens sind abgerundet und die Maße nur geschätzt, das wirkliche Volumen ist daher etwas kleiner. Für eine Abschätzung, zum Beispiel wie viele Ballen auf einen Anhänger passen, ist das Modell gut geeignet." }
+          sol: "Modell: Zylinder mit r = 0,75 m und h = 1,2 m. V = π · 0,75² · 1,2 ≈ 2,12 m³. Bewertung: Die Kanten des Ballens sind abgerundet und die Maße nur geschätzt, das wirkliche Volumen ist daher etwas kleiner. Für eine Abschätzung, zum Beispiel wie viele Ballen auf einen Anhänger passen, ist das Modell gut geeignet." },
+        { kind: "Fermi-Aufgabe", wahl: true, text: true, q: "Wie viele Liter Wasser passen in das Schwimmerbecken eines Hallenbads? Triff begründete Annahmen zu Länge, Breite und Tiefe, wähle einen passenden Körper als Modell, rechne und bewerte dein Ergebnis.",
+          sol: "Eine mögliche Lösung: Länge 25 m, Breite 12,5 m, Tiefe von 1,2 m auf 1,8 m ansteigend. Modell: Prisma, dessen Grundfläche der trapezförmige Längsschnitt ist. G = ½ · (1,2 m + 1,8 m) · 25 m = 37,5 m², V = 37,5 m² · 12,5 m ≈ 469 m³ ≈ 470 000 Liter. Bewertung: Das Becken ist nicht randvoll, Treppen und Rinnen fehlen im Modell. Ergebnisse zwischen etwa 300 000 und 600 000 Litern sind plausibel, entscheidend sind begründete Annahmen." }
       ]
     }
   };
@@ -839,11 +871,32 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
              [1000 + 40 * PI, "Die Bohrung fehlt im Würfel. Ziehe ihr Volumen ab."]]
   };
 
+  ERRS["1-5"] = [[PI * 1.22, "Du hast π · 1,22 m gerechnet. Der Umfang wächst um 2 · π · (Zuwachs des Radius)."]];
+  ERRS["2-5"] = [[78.5, "Das ist der Anteil der Pizza. Gefragt ist der Rest."]];
+  ERRS["3-5"] = [[25 / 360 * PI * 2.25, "25 ist kein Winkel. Der Minutenzeiger dreht sich um 6° pro Minute."],
+                 [150 / 360 * 2 * PI * 1.5, "Das ist die Länge des Bogens, den die Zeigerspitze zurücklegt. Gefragt ist die Fläche."]];
+  ERRS["4-5"] = [[Math.sqrt(100 / (2 * PI)), "Bei h = r ist auch der Mantel 2πr · r = 2πr². Zusammen mit den beiden Kreisen ergibt das 4πr²."],
+                 [100 / (4 * PI), "Das ist r². Ziehe noch die Wurzel."]];
+  ERRS["5-5"] = [[5.3, "Sehr nah dran. Verfeinere deine Tabelle um diesen Wert in Schritten von 0,1 cm."],
+                 [5.5, "Sehr nah dran. Verfeinere deine Tabelle um diesen Wert in Schritten von 0,1 cm."],
+                 [5, "Gute Richtung. Probiere jetzt Radien zwischen 5 cm und 6 cm in kleineren Schritten."],
+                 [6, "Gute Richtung. Probiere jetzt Radien zwischen 5 cm und 6 cm in kleineren Schritten."]];
+  ERRS["6-5"] = [[10, "10 cm ist die Mantellinie s, nicht die Höhe."],
+                 [5, "5 cm ist der Radius des Grundkreises. Gesucht ist die Höhe."],
+                 [Math.sqrt(125), "Bei Pythagoras ist s die längste Seite: h² = s² − r²."]];
+  ERRS["7-5"] = [[50, "Bei halber Höhe ist auch der Radius halbiert, und der Radius steht im Quadrat."],
+                 [25, "Du hast an den Radius gedacht. Aber auch die Höhe ist halbiert: ½ · ½ · ½."]];
+  ERRS["8-5"] = [[66.7, "Das ist der Anteil der Bälle. Gefragt ist der Luftanteil."]];
+  ERRS["9-5"] = [[100, "Das Volumen verdoppelt sich, die Oberfläche wächst langsamer. Mit welchem Faktor wächst der Radius?"],
+                 [41.4, "√2 passt hier nicht: Im Volumen steht r³, also wächst r mit dem Faktor ∛2."],
+                 [26.0, "Das ist der Zuwachs des Radius. Die Oberfläche wächst mit dem Quadrat dieses Faktors."],
+                 [158.7, "Das ist die neue Oberfläche in Prozent der alten. Gefragt ist der Zuwachs."]];
+
 
   /* ---------- Speicher ---------- */
   var KEY = "kreis-koerper-jg10-v1";
   var MIN_TEXT = 40;   // so viele Zeichen braucht eine eigene Begründung, bevor die Musterlösung erscheint
-  function freshState() { return { done: {}, goals: {}, answers: {}, notes: {}, shown: {}, step: {}, meas: [], proto: {}, tries: {}, helped: {}, first: {} }; }
+  function freshState() { return { done: {}, goals: {}, answers: {}, notes: {}, shown: {}, step: {}, meas: [], proto: {}, tries: {}, helped: {}, first: {}, est: {}, hint: {}, myMeas: [] }; }
   var state = freshState();
   try {
     var raw = localStorage.getItem(KEY);
@@ -953,20 +1006,14 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
     }
     if (c.protocol) {
       h += '<section class="block"><div class="block-title"><span class="eyebrow">Lernprotokoll</span><h3>Wende an, was du gelernt hast</h3></div><ol class="proto" id="proto">';
-      c.protocol.forEach(function (tk, ti) {
-        var key = id + "-" + ti, st = state.proto[key], tid = "p" + id + "-" + ti;
-        h += '<li class="task' + (st === "ok" ? " ok" : "") + '" data-t="' + ti + '"><span class="task-kind">' + (ti + 1) + ' · ' + tk.kind + '</span><p>' + tk.q + (tk.round !== undefined ? ' <strong class="round">' + roundText(tk.round) + '</strong>' : '') + '</p>';
-        if (tk.text) {
-          h += '<label class="hint" for="' + tid + '">Deine Begründung:</label><textarea id="' + tid + '" data-note="' + tid + '">' + escapeHtml(state.notes[tid] || "") + '</textarea>' +
-               '<div class="confirm"><button class="btn ghost" data-sol="' + ti + '"' + (st ? " hidden" : "") + ((state.notes[tid] || "").trim().length < MIN_TEXT ? " disabled" : "") + '>Mit Musterlösung vergleichen</button><span class="hint" data-solhint="' + ti + '"' + (st || (state.notes[tid] || "").trim().length >= MIN_TEXT ? " hidden" : "") + '>Schreibe zuerst deine eigene Begründung, mindestens einen ganzen Satz.</span></div>';
-        } else {
-          h += '<div class="answer"><label for="' + tid + '" class="hint">Ergebnis:</label><input id="' + tid + '" inputmode="decimal" autocomplete="off" value="' + escapeHtml(state.notes[tid] || "") + '" data-note="' + tid + '"><span>' + tk.unit + '</span>' +
-               '<button class="btn" data-check="' + ti + '">Prüfen</button><button class="btn ghost" data-sol="' + ti + '"' + (st || !state.tries[key] ? " hidden" : "") + '>Lösungsweg zeigen</button></div>' +
-               '<p class="fb' + (st === "ok" ? " ok" : "") + '" id="pfb' + id + '-' + ti + '" role="status">' + (st === "ok" ? (state.helped[key] ? "Richtig (mit Lösungsweg)." : "Richtig.") : (st === "shown" ? "Lösungsweg angesehen. Rechne die Aufgabe jetzt selbst nach." : (state.tries[key] ? "" : "Der Lösungsweg erscheint, nachdem du einmal selbst geprüft hast."))) + '</p>';
-        }
-        h += '<div class="solution" id="psol' + id + '-' + ti + '"' + (st ? "" : " hidden") + '>' + tk.sol + '</div></li>';
-      });
-      h += '</ol><p class="hint">Rechne mit der π-Taste deines Taschenrechners und runde erst das Endergebnis.</p><div class="reflect">' +
+      var pflicht = [], wahl = [];
+      c.protocol.forEach(function (tk, ti) { (tk.wahl ? wahl : pflicht).push(ti); });
+      pflicht.forEach(function (ti, n) { h += taskHtml(id, c.protocol[ti], ti, n + 1); });
+      if (wahl.length) {
+        h += '<li class="proto-head"><h4 class="sub">Wahlteil ★</h4><p class="hint">Für alle, die mehr wollen. Diese Aufgaben zählen nicht für den Abschluss der Station.</p></li>';
+        wahl.forEach(function (ti, n) { h += taskHtml(id, c.protocol[ti], ti, pflicht.length + n + 1); });
+      }
+      h += '</ol><p class="hint">Schätze vor jeder Rechnung mit gerundeten Zahlen und π ≈ 3. Rechne dann mit der π-Taste deines Taschenrechners und runde erst das Endergebnis.</p><div class="reflect">' +
            '<label for="r' + id + '-easy">Leicht gefallen ist mir:<textarea id="r' + id + '-easy" data-note="r' + id + '-easy">' + escapeHtml(state.notes["r" + id + "-easy"] || "") + '</textarea></label>' +
            '<label for="r' + id + '-help">Hilfe brauche ich bei:<textarea id="r' + id + '-help" data-note="r' + id + '-help">' + escapeHtml(state.notes["r" + id + "-help"] || "") + '</textarea></label>' +
            '</div></section>';
@@ -1068,7 +1115,7 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
     var m = /^([+-]?\d[\d\s.,'’]*)(.*)$/.exec(s);
     if (!m) return { error: "Gib eine Zahl ein, zum Beispiel 12,5." };
     var num = m[1].replace(/[\s'’]/g, "").replace(/[.,]$/, ""), rest = m[2].trim();
-    if (rest && !/^[A-Za-zÄÖÜäöüß.°²³ ]*[23]?$/.test(rest)) return { error: "Gib nur eine Zahl ein, gern mit Einheit dahinter, zum Beispiel 12,5 cm." };
+    if (rest && !/^[A-Za-zÄÖÜäöüß.°²³% ]*[23]?$/.test(rest)) return { error: "Gib nur eine Zahl ein, gern mit Einheit dahinter, zum Beispiel 12,5 cm." };
     var dots = (num.match(/\./g) || []).length, commas = (num.match(/,/g) || []).length, value, alt;
     if (dots && commas) {
       var dec = num.lastIndexOf(",") > num.lastIndexOf(".") ? "," : ".", th = dec === "," ? "." : ",";
@@ -1105,15 +1152,50 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
     if (/π/.test(tk.sol) && hits(v, tk.ans / PI, tk)) return { ok: false, msg: "Fast: Kann es sein, dass π in deiner Rechnung fehlt?" };
     if (Math.abs(v - tk.ans) <= 0.01 * Math.abs(tk.ans))
       return { ok: false, near: true, msg: "Knapp daneben. Hast du mit 3,14 statt mit der π-Taste gerechnet, zu früh gerundet oder falsch gerundet? " + roundText(tk.round) };
-    return { ok: false, msg: "Noch nicht. Tipp: " + tk.hint };
+    return { ok: false, msg: (state.hint[key] || 0) >= 2 ? "Noch nicht. Vergleiche deine Rechnung mit dem Ansatz." : "Noch nicht. Prüfe deine Rechnung oder hol dir eine Hilfe." };
   }
   function fmtNum(x, r) { return r === "volle" || r === 0 ? String(Math.round(x)) : x.toFixed(r).replace(".", ","); }
+  var HELP_LABELS = ["Hilfe 1: Strategie", "Hilfe 2: Ansatz", "Hilfe 3: Rechenweg"];
+  function helpButtonHtml(key, ti) {
+    var lv = state.hint[key] || 0, st = state.proto[key];
+    if (st === "ok" || lv >= 3) return '<button class="btn ghost" data-help="' + ti + '" hidden></button>';
+    var locked = lv === 2 && !state.tries[key];
+    return '<button class="btn ghost" data-help="' + ti + '"' + (locked ? ' disabled' : '') + '>' + HELP_LABELS[lv] + (locked ? ' (nach deinem ersten Versuch)' : '') + '</button>';
+  }
+
+  /* Eine Aufgabe des Lernprotokolls. n ist die angezeigte Nummer (erst Pflicht-, dann Wahlaufgaben). */
+  function taskHtml(id, tk, ti, n) {
+    var key = id + "-" + ti, st = state.proto[key], tid = "p" + id + "-" + ti;
+    var h = '<li class="task' + (st === "ok" ? " ok" : "") + (tk.wahl ? " wahl" : "") + '" data-t="' + ti + '"><span class="task-kind">' + n + ' · ' + tk.kind + (tk.wahl ? ' · Wahl ★' : ' · Pflicht') + '</span><p>' + tk.q + (tk.round !== undefined ? ' <strong class="round">' + roundText(tk.round) + '</strong>' : '') + '</p>';
+    if (tk.text) {
+      h += '<label class="hint" for="' + tid + '">' + (tk.kind === "Rückblick" ? "Deine Begründung:" : "Deine Lösung mit Annahmen:") + '</label><textarea id="' + tid + '" data-note="' + tid + '">' + escapeHtml(state.notes[tid] || "") + '</textarea>' +
+           '<div class="confirm"><button class="btn ghost" data-sol="' + ti + '"' + (st ? " hidden" : "") + ((state.notes[tid] || "").trim().length < MIN_TEXT ? " disabled" : "") + '>Mit Musterlösung vergleichen</button><span class="hint" data-solhint="' + ti + '"' + (st || (state.notes[tid] || "").trim().length >= MIN_TEXT ? " hidden" : "") + '>Schreibe zuerst deine eigene Lösung, mindestens einen ganzen Satz.</span></div>';
+      return h + '<div class="solution" id="psol' + id + '-' + ti + '"' + (st ? "" : " hidden") + '>' + tk.sol + '</div></li>';
+    }
+    var lv = state.hint[key] || 0, eid = "e" + id + "-" + ti;
+    h += '<div class="answer"><label for="' + eid + '" class="hint">Überschlag:</label><input id="' + eid + '" inputmode="decimal" autocomplete="off" value="' + escapeHtml(state.est[key] || "") + '" data-est="' + key + '"><span>' + tk.unit + '</span></div>' +
+         '<div class="answer"><label for="' + tid + '" class="hint">Ergebnis:</label><input id="' + tid + '" inputmode="decimal" autocomplete="off" value="' + escapeHtml(state.notes[tid] || "") + '" data-note="' + tid + '"><span>' + tk.unit + '</span>' +
+         '<button class="btn" data-check="' + ti + '">Prüfen</button>' + helpButtonHtml(key, ti) + '</div>' +
+         '<p class="fb' + (st === "ok" ? " ok" : "") + '" id="pfb' + id + '-' + ti + '" role="status">' + (st === "ok" ? (state.helped[key] ? "Richtig (mit Rechenweg)." : "Richtig.") : (st === "shown" ? "Rechenweg angesehen. Rechne die Aufgabe jetzt selbst nach." : "")) + '</p>' +
+         '<div class="helps"><p class="help" data-lv="1"' + (lv >= 1 ? "" : " hidden") + '><strong>Strategie:</strong> ' + (tk.s || "Was ist gegeben, was ist gesucht? Welche Formel verbindet beides?") + '</p>' +
+         '<p class="help" data-lv="2"' + (lv >= 2 ? "" : " hidden") + '><strong>Ansatz:</strong> ' + tk.hint + '</p></div>';
+    return h + '<div class="solution" id="psol' + id + '-' + ti + '"' + (st ? "" : " hidden") + '><strong>Rechenweg:</strong> ' + tk.sol + '</div></li>';
+  }
+
+  function estimateNote(est, tk) {
+    var dev = Math.abs(est - tk.ans) / Math.abs(tk.ans);
+    if (dev <= 0.15) return " Dein Überschlag " + fmtNum(est, est % 1 ? 1 : 0) + " war gut (Abweichung " + Math.round(dev * 100) + " %).";
+    if (dev <= 0.5) return " Dein Überschlag " + fmtNum(est, est % 1 ? 1 : 0) + " lag in der richtigen Größenordnung.";
+    return " Dein Überschlag " + fmtNum(est, est % 1 ? 1 : 0) + " lag deutlich daneben. Vergleiche, wo deine Schätzung abweicht.";
+  }
+
   function bindProtocol(id, c) {
     var box = document.getElementById("proto");
     if (!box) return;
     var sec = box.closest("section");
     sec.addEventListener("input", function (e) {
-      var n = e.target.dataset && e.target.dataset.note;
+      var n = e.target.dataset && e.target.dataset.note, ek = e.target.dataset && e.target.dataset.est;
+      if (ek) { state.est[ek] = e.target.value; save(); }
       if (n) { state.notes[n] = e.target.value; save(); }
       if (n && e.target.tagName === "TEXTAREA") {
         var li = e.target.closest(".task");
@@ -1125,36 +1207,55 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
       }
     });
     sec.addEventListener("keydown", function (e) {
-      if (e.key === "Enter" && e.target.tagName === "INPUT") { var b = e.target.parentElement.querySelector("[data-check]"); if (b) b.click(); }
+      if (e.key === "Enter" && e.target.tagName === "INPUT") { var b = e.target.closest(".task").querySelector("[data-check]"); if (b) b.click(); }
     });
+    function refreshHelp(ti) {
+      var key = id + "-" + ti, old = box.querySelector('[data-help="' + ti + '"]');
+      if (!old) return;
+      var tmp = document.createElement("div"); tmp.innerHTML = helpButtonHtml(key, ti);
+      old.replaceWith(tmp.firstChild);
+    }
     box.addEventListener("click", function (e) {
-      var chk = e.target.closest("[data-check]"), sol = e.target.closest("[data-sol]");
+      var chk = e.target.closest("[data-check]"), sol = e.target.closest("[data-sol]"), help = e.target.closest("[data-help]");
       if (chk) {
         var ti = +chk.dataset.check, tk = c.protocol[ti], key = id + "-" + ti;
-        var p = parseAnswer(document.getElementById("p" + id + "-" + ti).value);
         var fb = document.getElementById("pfb" + id + "-" + ti);
+        var est = parseAnswer(document.getElementById("e" + id + "-" + ti).value);
+        if (est.error) { fb.className = "fb no"; fb.textContent = "Trage zuerst deinen Überschlag ein: Runde die Zahlen und rechne mit π ≈ 3."; document.getElementById("e" + id + "-" + ti).focus(); return; }
+        var p = parseAnswer(document.getElementById("p" + id + "-" + ti).value);
         if (p.error) { fb.className = "fb no"; fb.textContent = p.error; return; }
         state.tries[key] = (state.tries[key] || 0) + 1;
         var res = judge(tk, key, p);
         if (res.ok) {
           if (state.proto[key] === "shown") state.helped[key] = true;
           state.proto[key] = "ok";
-          fb.className = "fb ok"; fb.textContent = res.msg + (state.helped[key] ? " (mit Lösungsweg)" : "");
+          fb.className = "fb ok"; fb.textContent = res.msg + (state.helped[key] ? " (mit Rechenweg)" : "") + estimateNote(est.value, tk);
           chk.closest(".task").classList.add("ok");
           document.getElementById("psol" + id + "-" + ti).hidden = false;
         } else {
           fb.className = "fb no"; fb.textContent = res.msg;
         }
-        var sb2 = chk.parentElement.querySelector("[data-sol]");
-        if (sb2) sb2.hidden = !!state.proto[key];
+        refreshHelp(ti);
         save(); renderFinish(id, c);
+      } else if (help) {
+        var hi = +help.dataset.help, hk = id + "-" + hi, lv = (state.hint[hk] || 0) + 1;
+        if (lv === 3 && !state.tries[hk]) return;
+        state.hint[hk] = lv;
+        var li = help.closest(".task");
+        if (lv < 3) li.querySelector('.help[data-lv="' + lv + '"]').hidden = false;
+        else {
+          if (!state.proto[hk]) state.proto[hk] = "shown";
+          document.getElementById("psol" + id + "-" + hi).hidden = false;
+          var pfb = document.getElementById("pfb" + id + "-" + hi);
+          pfb.className = "fb"; pfb.textContent = "Rechenweg angesehen. Rechne die Aufgabe jetzt selbst nach.";
+        }
+        save(); refreshHelp(hi); renderFinish(id, c);
       } else if (sol) {
         var si = +sol.dataset.sol, k2 = id + "-" + si;
         if (!state.proto[k2]) state.proto[k2] = "shown";
-        var pfb = document.getElementById("pfb" + id + "-" + si);
-        if (pfb && state.proto[k2] === "shown") { pfb.className = "fb"; pfb.textContent = "Lösungsweg angesehen. Rechne die Aufgabe jetzt selbst nach."; }
         save();
         document.getElementById("psol" + id + "-" + si).hidden = false; sol.hidden = true;
+        var sh = sol.parentElement.querySelector("[data-solhint]"); if (sh) sh.hidden = true;
         renderFinish(id, c);
       }
     });
@@ -1166,20 +1267,20 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
     var total = c.quiz ? c.quiz.length : 0, right = 0;
     for (var i = 0; i < total; i++) if (state.answers[id + "-" + i] === c.quiz[i].correct) right++;
     var openOk = !c.open || state.shown[id];
-    var protoLeft = 0;
-    if (c.protocol) c.protocol.forEach(function (tk, ti) { if (!state.proto[id + "-" + ti]) protoLeft++; });
-    var ready = right === total && openOk && protoLeft === 0;
-    var firstRight = 0, helped = 0, numTasks = 0;
-    for (var f = 0; f < total; f++) if (state.first[id + "-" + f]) firstRight++;
+    var protoLeft = 0, numTasks = 0, noHelp = 0, wahlAll = 0, wahlDone = 0;
     if (c.protocol) c.protocol.forEach(function (tk, ti) {
-      if (tk.text) return;
-      numTasks++;
       var k = id + "-" + ti;
-      if (state.proto[k] === "shown" || state.helped[k]) helped++;   // Lösungsweg vor dem eigenen richtigen Ergebnis angesehen
+      if (tk.wahl) { wahlAll++; if (state.proto[k] === "ok" || (tk.text && state.proto[k])) wahlDone++; return; }
+      if (!state.proto[k]) protoLeft++;
+      if (!tk.text) { numTasks++; if (state.proto[k] === "ok" && !state.hint[k]) noHelp++; }
     });
+    var ready = right === total && openOk && protoLeft === 0;
+    var firstRight = 0;
+    for (var f = 0; f < total; f++) if (state.first[id + "-" + f]) firstRight++;
     var tally = [];
     if (total) tally.push(firstRight + " von " + total + (id === 0 ? " Fragen" : " Kernfragen") + " im ersten Versuch richtig");
-    if (numTasks) tally.push((numTasks - helped) + " von " + numTasks + " Rechenaufgaben ohne Lösungsweg gelöst");
+    if (numTasks) tally.push(noHelp + " von " + numTasks + " Pflicht-Rechenaufgaben ohne Hilfe gelöst");
+    if (wahlAll) tally.push("Wahlteil: " + wahlDone + " von " + wahlAll + " erledigt");
     var tallyHtml = tally.length && (ready || state.done[id]) ? '<span class="hint">Deine Bilanz: ' + tally.join(" · ") + '.</span>' : '';
     if (state.done[id]) {
       box.innerHTML = '<span class="badge">Station geschafft</span>' + tallyHtml + (id < STATIONS.length - 1 ? '<button class="btn" data-go="' + (id + 1) + '">Weiter zu Station ' + (id + 1) + '</button>' : '');
@@ -1188,7 +1289,7 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
     var missing = [];
     if (right < total) missing.push((total - right) + (total - right === 1 ? " Frage" : " Fragen") + " noch nicht richtig");
     if (!openOk) missing.push("Begründung noch nicht mit der Musterlösung verglichen");
-    if (protoLeft) missing.push(protoLeft + (protoLeft === 1 ? " Aufgabe" : " Aufgaben") + " im Lernprotokoll offen");
+    if (protoLeft) missing.push(protoLeft + (protoLeft === 1 ? " Pflichtaufgabe" : " Pflichtaufgaben") + " im Lernprotokoll offen");
     box.innerHTML = '<span class="hint">' + (ready ? "Alles erledigt. Du kannst die Station abschließen." : "Noch offen: " + missing.join(", ") + ".") + '</span>' + tallyHtml + '<button class="btn" id="complete"' + (ready ? "" : " disabled") + '>Station abschließen</button>';
     var b = document.getElementById("complete");
     b.addEventListener("click", function () {
@@ -1247,22 +1348,26 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
       '<div class="readout"><table><thead><tr><th>Figur (d = 1)</th><th>Umfang</th></tr></thead><tbody>' +
       '<tr><td>Vieleck innen</td><td id="r-in"></td></tr><tr class="pi-row"><td>Kreis (π)</td><td>3,14159…</td></tr><tr><td>Vieleck außen</td><td id="r-out"></td></tr></tbody></table></div>' +
       '<p class="hint">Der Kreis hat den Durchmesser d = 1. Zieh den Regler: Der Umfang des inneren Vielecks wächst, der des äußeren schrumpft. Beide klemmen den Kreisumfang π ein.</p>' +
-      '<h4 class="sub">Teil 2: Kreise abrollen und messen</h4>' +
+      '<h4 class="sub">Teil 2: So misst man einen Umfang</h4>' +
       '<div class="canvas-box"><canvas id="cv-roll" aria-label="Ein Kreis rollt einmal auf einem Lineal ab"></canvas></div>' +
       '<div class="controls"><label for="d-range">Durchmesser d = <strong class="formula" id="d-val">1</strong> cm<input type="range" id="d-range" min="0" max="' + (DS.length - 1) + '" value="1"></label>' +
-      '<button class="btn" id="roll">Abrollen und messen</button></div>' +
-      '<p class="hint">Beginne mit d = 1 cm. Wähle danach andere Durchmesser und rolle jeden Kreis einmal ab. Der farbige Umfang wird dabei auf das Lineal abgewickelt. Jede Messung landet in der Tabelle und im Koordinatensystem.</p>' +
+      '<button class="btn" id="roll">Abrollen</button></div>' +
+      '<p class="hint">Rollt man einen Kreis einmal ab, wird sein Umfang auf dem Lineal sichtbar. Bei echten Gegenständen geht es auch mit einer Schnur oder einem Maßband.</p>' +
+      '<h4 class="sub">Teil 3: Eure Messreihe</h4>' +
+      '<p class="hint">Messt mit Schnur, Lineal oder Maßband mindestens drei verschiedene runde Gegenstände, zum Beispiel Dose, Teller, Klebebandrolle oder Mülleimer. Tragt jeweils Durchmesser und Umfang in cm ein.</p>' +
+      '<div class="controls meas-form"><label for="m-d">d in cm <input id="m-d" inputmode="decimal" autocomplete="off"></label><label for="m-u">u in cm <input id="m-u" inputmode="decimal" autocomplete="off"></label><button class="btn" id="m-add">Messung eintragen</button></div>' +
+      '<p class="fb" id="m-fb" role="status"></p>' +
       '<div class="measure">' +
-        '<div class="readout"><table><thead><tr><th>d in cm</th><th>u in cm</th><th>u : d</th></tr></thead><tbody id="meas"></tbody></table></div>' +
-        '<div class="canvas-box"><canvas id="cv-plot" aria-label="Messpunkte im Koordinatensystem: Umfang u über Durchmesser d"></canvas></div>' +
+        '<div class="readout"><table><thead><tr><th>d in cm</th><th>u in cm</th><th>u : d</th><th><span class="visually-hidden">Löschen</span></th></tr></thead><tbody id="meas"></tbody></table></div>' +
+        '<div class="canvas-box"><canvas id="cv-plot" aria-label="Eure Messpunkte im Koordinatensystem: Umfang u über Durchmesser d"></canvas></div>' +
       '</div>' +
       '<div class="question"><p><strong>Welchen Zusammenhang erkennt ihr zwischen d und u?</strong> Schaut auf die letzte Spalte der Tabelle und auf die Lage der Punkte.</p>' +
-      '<div class="step-nav"><button class="btn ghost" id="show-rel" disabled>Zusammenhang aufdecken</button><span class="hint" id="rel-hint">Miss dazu mindestens drei verschiedene Kreise.</span></div>' +
-      '<div class="solution" id="rel" hidden><p>Der Umfang ist <strong>proportional</strong> zum Durchmesser: Doppelter Durchmesser, doppelter Umfang. Der Quotient u : d ist bei jedem Kreis gleich, nämlich π ≈ 3,14.</p><p>Im Koordinatensystem liegen alle Punkte auf einer Geraden durch den Ursprung mit der Steigung π. π ist also der <strong>Proportionalitätsfaktor</strong>: <span class="formula">u = π · d</span>.</p></div></div>';
+      '<div class="step-nav"><button class="btn ghost" id="show-rel" disabled>Zusammenhang aufdecken</button><span class="hint" id="rel-hint">Tragt dazu mindestens drei Messungen ein.</span></div>' +
+      '<div class="solution" id="rel" hidden><p>Der Umfang ist <strong>proportional</strong> zum Durchmesser: Doppelter Durchmesser, doppelter Umfang. Der Quotient u : d ist bei jedem Kreis gleich. Bei euren Messungen liegt er ungefähr bei 3,1 bis 3,2; kleine Abweichungen kommen von Messfehlern. Der genaue Wert heißt π ≈ 3,14159.</p><p>Im Koordinatensystem liegen alle Punkte auf einer Geraden durch den Ursprung mit der Steigung π. π ist also der <strong>Proportionalitätsfaktor</strong>: <span class="formula">u = π · d</span>.</p></div></div>';
     var cv = document.getElementById("cv-poly"), range = document.getElementById("n-range");
     var cr = document.getElementById("cv-roll"), dR = document.getElementById("d-range"), cp = document.getElementById("cv-plot");
     var t = 0, raf = 0, rolling = false;
-    if (!state.meas) state.meas = [];
+    if (!state.myMeas) state.myMeas = [];
     if (!state.shown.rel1) state.shown.rel1 = false;
 
     function drawPoly() {
@@ -1358,83 +1463,102 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
         }
         ctx.fillStyle = col("--mark"); ctx.fillRect(x0 + 3 * d * k, by - 6, ux - x0 - 3 * d * k, 12);
         ctx.textAlign = "left"; ctx.fillStyle = col("--ink");
-        var txt = "u = 3 · d + ein kleines Stück ≈ 3,14 · d";
-        if (s.w < 520) txt = "u ≈ 3,14 · d";
+        var txt = "u = 3 · d + ein kleines Stück";
+        if (s.w < 520) txt = "u = 3 · d + Rest";
         ctx.fillText(txt, x0, by + 28);
       }
     }
 
     function renderTable() {
-      var body = document.getElementById("meas");
-      if (!state.meas.length) {
-        body.innerHTML = '<tr><td colspan="3" class="empty">Noch keine Messung. Rolle einen Kreis ab.</td></tr>';
+      var body = document.getElementById("meas"), M = state.myMeas;
+      if (!M.length) {
+        body.innerHTML = '<tr><td colspan="4" class="empty">Noch keine Messung. Tragt oben eure erste Messung ein.</td></tr>';
       } else {
-        body.innerHTML = state.meas.slice().sort(function (a, b) { return a - b; }).map(function (d) {
-          var u = Math.round(Math.PI * d * 100) / 100;
-          return "<tr><td>" + fmt(d, 1) + "</td><td>" + fmt(u, 2) + "</td><td>" + fmt(u / d, 2) + "</td></tr>";
-        }).join("");
+        var rows = M.map(function (m, i) { return { m: m, i: i }; }).sort(function (a, b) { return a.m.d - b.m.d; });
+        var sum = 0;
+        body.innerHTML = rows.map(function (r) {
+          sum += r.m.u / r.m.d;
+          return "<tr><td>" + fmt(r.m.d, 1) + "</td><td>" + fmt(r.m.u, 1) + "</td><td>" + fmt(r.m.u / r.m.d, 2) + '</td><td><button class="del" data-del="' + r.i + '" aria-label="Messung mit d = ' + fmt(r.m.d, 1) + ' cm löschen">×</button></td></tr>';
+        }).join("") + (M.length >= 2 ? '<tr class="pi-row"><td colspan="2">Mittelwert u : d</td><td>' + fmt(sum / M.length, 2) + '</td><td></td></tr>' : "");
       }
-      var enough = state.meas.length >= 3;
+      var enough = M.length >= 3;
       document.getElementById("show-rel").disabled = !enough || state.shown.rel1;
-      document.getElementById("rel-hint").textContent = enough ? (state.shown.rel1 ? "" : "Formuliert zuerst eure Vermutung, dann deckt auf.") : "Miss dazu mindestens drei verschiedene Kreise (" + state.meas.length + " von 3).";
+      document.getElementById("rel-hint").textContent = enough ? (state.shown.rel1 ? "" : "Formuliert zuerst eure Vermutung, dann deckt auf.") : "Tragt dazu mindestens drei Messungen ein (" + M.length + " von 3).";
       document.getElementById("rel").hidden = !state.shown.rel1;
     }
 
+    function niceStep(max, ticks) { var raw = max / ticks, p = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10)), m = raw / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * p; }
+    function tick(x) { x = Math.round(x * 100) / 100; return fmt(x, x % 1 ? 1 : 0); }
     function drawPlot() {
       var s = setupCanvas(cp, 260), ctx = s.ctx;
       ctx.clearRect(0, 0, s.w, s.h);
-      var L = 44, R = 16, T = 16, B = 40;
-      var X = function (d) { return L + d / 3.2 * (s.w - L - R); };
-      var Y = function (u) { return s.h - B - u / 10 * (s.h - T - B); };
+      var maxD = 3, maxU = 10;
+      state.myMeas.forEach(function (m) { maxD = Math.max(maxD, m.d); maxU = Math.max(maxU, m.u); });
+      maxU = Math.max(maxU, Math.PI * maxD);
+      var sx = niceStep(maxD * 1.1, 6), sy = niceStep(maxU * 1.1, 5);
+      var XM = Math.ceil(maxD * 1.1 / sx) * sx, YM = Math.ceil(maxU * 1.1 / sy) * sy;
+      var L = 48, R = 16, T = 16, B = 40;
+      var X = function (d) { return L + d / XM * (s.w - L - R); };
+      var Y = function (u) { return s.h - B - u / YM * (s.h - T - B); };
       ctx.font = "11px " + col("--font-mono"); ctx.fillStyle = col("--muted");
-      // Gitter
       ctx.strokeStyle = col("--line"); ctx.lineWidth = 1;
-      for (var dx = 0; dx <= 3; dx += 0.5) { ctx.beginPath(); ctx.moveTo(X(dx), Y(0)); ctx.lineTo(X(dx), Y(10)); ctx.stroke(); }
-      for (var uy = 0; uy <= 10; uy += 2) { ctx.beginPath(); ctx.moveTo(X(0), Y(uy)); ctx.lineTo(X(3.2), Y(uy)); ctx.stroke(); }
-      // Achsen
+      for (var dx = 0; dx <= XM + 1e-9; dx += sx) { ctx.beginPath(); ctx.moveTo(X(dx), Y(0)); ctx.lineTo(X(dx), Y(YM)); ctx.stroke(); }
+      for (var uy = 0; uy <= YM + 1e-9; uy += sy) { ctx.beginPath(); ctx.moveTo(X(0), Y(uy)); ctx.lineTo(X(XM), Y(uy)); ctx.stroke(); }
       ctx.strokeStyle = col("--ink"); ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.moveTo(X(0), Y(0)); ctx.lineTo(X(3.2), Y(0)); ctx.moveTo(X(0), Y(0)); ctx.lineTo(X(0), Y(10)); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(X(0), Y(0)); ctx.lineTo(X(XM), Y(0)); ctx.moveTo(X(0), Y(0)); ctx.lineTo(X(0), Y(YM)); ctx.stroke();
       ctx.textAlign = "center";
-      for (var dl = 0; dl <= 3; dl += 0.5) ctx.fillText(fmt(dl, dl % 1 ? 1 : 0), X(dl), Y(0) + 16);
-      ctx.fillText("d in cm", (X(0) + X(3.2)) / 2, s.h - 6);
+      for (var dl = 0; dl <= XM + 1e-9; dl += sx) ctx.fillText(tick(dl), X(dl), Y(0) + 16);
+      ctx.fillText("d in cm", (X(0) + X(XM)) / 2, s.h - 6);
       ctx.textAlign = "right";
-      for (var ul = 0; ul <= 10; ul += 2) ctx.fillText(ul, X(0) - 6, Y(ul) + 4);
-      ctx.save(); ctx.translate(12, (Y(0) + Y(10)) / 2); ctx.rotate(-Math.PI / 2); ctx.textAlign = "center"; ctx.fillText("u in cm", 0, 0); ctx.restore();
-      // Ursprungsgerade
+      for (var ul = 0; ul <= YM + 1e-9; ul += sy) ctx.fillText(tick(ul), X(0) - 6, Y(ul) + 4);
+      ctx.save(); ctx.translate(12, (Y(0) + Y(YM)) / 2); ctx.rotate(-Math.PI / 2); ctx.textAlign = "center"; ctx.fillText("u in cm", 0, 0); ctx.restore();
       if (state.shown.rel1) {
+        var dEnd = Math.min(XM, YM / Math.PI);
         ctx.strokeStyle = col("--mark"); ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.moveTo(X(0), Y(0)); ctx.lineTo(X(3.15), Y(Math.PI * 3.15)); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(X(0), Y(0)); ctx.lineTo(X(dEnd), Y(Math.PI * dEnd)); ctx.stroke();
         ctx.fillStyle = col("--mark"); ctx.font = "600 13px " + col("--font-mono"); ctx.textAlign = "left";
-        ctx.fillText("u = π · d", X(0.45), Y(Math.PI * 1.45));
+        ctx.fillText("u = π · d", X(dEnd * 0.15), Y(Math.PI * dEnd * 0.45));
       }
-      // Messpunkte
-      state.meas.forEach(function (d) {
-        ctx.beginPath(); ctx.arc(X(d), Y(Math.PI * d), 5, 0, 2 * Math.PI);
+      state.myMeas.forEach(function (m) {
+        ctx.beginPath(); ctx.arc(X(m.d), Y(m.u), 5, 0, 2 * Math.PI);
         ctx.fillStyle = col("--accent"); ctx.fill(); ctx.strokeStyle = col("--surface"); ctx.lineWidth = 1.5; ctx.stroke();
       });
-      if (!state.meas.length) {
+      if (!state.myMeas.length) {
         ctx.fillStyle = col("--muted"); ctx.font = "13px " + col("--font-body"); ctx.textAlign = "center";
-        ctx.fillText("Hier erscheinen deine Messpunkte.", (X(0) + X(3.2)) / 2, (Y(0) + Y(10)) / 2);
+        ctx.fillText("Hier erscheinen eure Messpunkte.", (X(0) + X(XM)) / 2, (Y(0) + Y(YM)) / 2);
       }
     }
 
-    function record() {
-      var d = DS[+dR.value];
-      if (state.meas.indexOf(d) < 0) { state.meas.push(d); save(); }
+    function addMeasurement() {
+      var fb = document.getElementById("m-fb");
+      var pd = parseAnswer(document.getElementById("m-d").value), pu = parseAnswer(document.getElementById("m-u").value);
+      if (pd.error || pu.error || !(pd.value > 0) || !(pu.value > 0)) { fb.className = "fb no"; fb.textContent = "Tragt für d und u jeweils eine positive Zahl in cm ein, zum Beispiel 7,5."; return; }
+      if (pu.value <= pd.value) { fb.className = "fb no"; fb.textContent = "Der Umfang ist immer länger als der Durchmesser. Prüft eure Messung."; return; }
+      state.myMeas.push({ d: pd.value, u: pu.value }); save();
+      document.getElementById("m-d").value = ""; document.getElementById("m-u").value = "";
+      fb.className = "fb ok"; fb.textContent = "Messung eingetragen.";
+      document.getElementById("m-d").focus();
       renderTable(); drawPlot();
     }
 
     function draw() { drawPoly(); drawRoll(); drawPlot(); }
     range.addEventListener("input", drawPoly);
     dR.addEventListener("input", function () { if (rolling) return; t = 0; drawRoll(); });
+    document.getElementById("m-add").addEventListener("click", addMeasurement);
+    host.querySelector(".meas-form").addEventListener("keydown", function (e) { if (e.key === "Enter") addMeasurement(); });
+    document.getElementById("meas").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-del]");
+      if (!b) return;
+      state.myMeas.splice(+b.dataset.del, 1); save(); renderTable(); drawPlot();
+    });
     document.getElementById("roll").addEventListener("click", function () {
       cancelAnimationFrame(raf);
-      if (matchMedia("(prefers-reduced-motion: reduce)").matches) { t = 1; drawRoll(); record(); return; }
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) { t = 1; drawRoll(); return; }
       var start = null; rolling = true; dR.disabled = true;
       function frame(ts) {
         if (!start) start = ts;
         t = Math.min(1, (ts - start) / 2600); drawRoll();
-        if (t < 1) raf = requestAnimationFrame(frame); else { rolling = false; dR.disabled = false; record(); }
+        if (t < 1) raf = requestAnimationFrame(frame); else { rolling = false; dR.disabled = false; }
       }
       t = 0; raf = requestAnimationFrame(frame);
     });
@@ -2080,8 +2204,8 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
     host.innerHTML =
       '<div class="step-nav" role="group" aria-label="Körper wählen"><button class="btn" data-m="silo">Silo</button><button class="btn ghost" data-m="eis">Eiswaffel</button><button class="btn ghost" data-m="bohr">Würfel mit Bohrung</button></div>' +
       '<div class="canvas-box"><canvas id="cv-comp" aria-label="Zusammengesetzter Körper in der Vorderansicht"></canvas></div>' +
-      '<div class="controls"><label for="cp-r">Radius r = <strong class="formula" id="cp-rv">3</strong> cm<input type="range" id="cp-r" min="2" max="8" value="6"></label>' +
-      '<label for="cp-h" id="cp-hl">Höhe h = <strong class="formula" id="cp-hv">10</strong> cm<input type="range" id="cp-h" min="4" max="14" value="10"></label></div>' +
+      '<div class="controls"><label for="cp-r">Radius r = <strong class="formula" id="cp-rv">3</strong> <span id="cp-ru">m</span><input type="range" id="cp-r" min="2" max="8" value="6"></label>' +
+      '<label for="cp-h" id="cp-hl">Höhe h = <strong class="formula" id="cp-hv">10</strong> <span id="cp-hu">m</span><input type="range" id="cp-h" min="4" max="14" value="10"></label></div>' +
       '<div class="readout"><table><thead><tr><th>Teil</th><th>Volumen</th></tr></thead><tbody id="cp-tab"></tbody></table></div>' +
       '<p class="hint" id="cp-hint"></p>';
     var cv = document.getElementById("cv-comp"), rR = document.getElementById("cp-r"), hR = document.getElementById("cp-h");
@@ -2091,6 +2215,8 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
       var s = setupCanvas(cv, 300), ctx = s.ctx;
       ctx.clearRect(0, 0, s.w, s.h);
       var r = +rR.value / 2, h = +hR.value, P = Math.PI, rows = [], O, Vt;
+      var U = mode === "silo" ? "m" : "cm";   // Silo in Metern wie in der Aufgabe, die kleinen Körper in Zentimetern
+      document.getElementById("cp-ru").textContent = U; document.getElementById("cp-hu").textContent = U;
       if (mode === "bohr") r = Math.min(r, h / 2 - 0.5);
       document.getElementById("cp-rv").textContent = fmt(r, r % 1 ? 1 : 0);
       document.getElementById("cp-hv").textContent = h;
@@ -2104,24 +2230,24 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
         rows = [["Zylinder πr²h", Vz, "--accent"], ["Halbkugel ⅔πr³", Vk, "--mark"]];
         ctx.fillStyle = col("--accent"); ctx.globalAlpha = 0.8; ctx.fillRect(cx - r * k, base - h * k, 2 * r * k, h * k); ctx.globalAlpha = 1; ctx.strokeRect(cx - r * k, base - h * k, 2 * r * k, h * k);
         ctx.beginPath(); ctx.arc(cx, base - h * k, r * k, Math.PI, 2 * Math.PI); ctx.closePath(); ctx.fillStyle = col("--mark"); ctx.globalAlpha = 0.8; ctx.fill(); ctx.globalAlpha = 1; ctx.stroke();
-        document.getElementById("cp-hint").textContent = "Oberfläche: Bodenkreis + Mantel + Halbkugelfläche = πr² + 2πrh + 2πr² ≈ " + f2(O) + " cm². Die Deckfläche des Zylinders liegt innen und zählt nicht.";
+        document.getElementById("cp-hint").textContent = "Oberfläche: Bodenkreis + Mantel + Halbkugelfläche = πr² + 2πrh + 2πr² ≈ " + f2(O) + " " + U + "². Die Deckfläche des Zylinders liegt innen und zählt nicht.";
       } else if (mode === "eis") {
         var Vc = P * r * r * h / 3, Vh = 2 / 3 * P * r * r * r, sl = Math.sqrt(h * h + r * r); Vt = Vc + Vh; O = P * r * sl + 2 * P * r * r;
         rows = [["Kegel ⅓πr²h", Vc, "--accent"], ["Halbkugel ⅔πr³", Vh, "--mark"]];
         ctx.beginPath(); ctx.moveTo(cx, base); ctx.lineTo(cx + r * k, base - h * k); ctx.lineTo(cx - r * k, base - h * k); ctx.closePath();
         ctx.fillStyle = col("--accent"); ctx.globalAlpha = 0.8; ctx.fill(); ctx.globalAlpha = 1; ctx.stroke();
         ctx.beginPath(); ctx.arc(cx, base - h * k, r * k, Math.PI, 2 * Math.PI); ctx.closePath(); ctx.fillStyle = col("--mark"); ctx.globalAlpha = 0.8; ctx.fill(); ctx.globalAlpha = 1; ctx.stroke();
-        document.getElementById("cp-hint").textContent = "Oberfläche: Kegelmantel + Halbkugelfläche = πr·s + 2πr² ≈ " + f2(O) + " cm² (s = √(h² + r²) ≈ " + f2(sl) + " cm).";
+        document.getElementById("cp-hint").textContent = "Oberfläche: Kegelmantel + Halbkugelfläche = πr·s + 2πr² ≈ " + f2(O) + " " + U + "² (s = √(h² + r²) ≈ " + f2(sl) + "" + " " + U + ").";
       } else {
         var a = h, Vw = a * a * a, Vb = P * r * r * a; Vt = Vw - Vb; O = 6 * a * a - 2 * P * r * r + 2 * P * r * a;
         rows = [["Würfel a³", Vw, "--accent"], ["minus Bohrung πr²a", -Vb, "--mark"]];
         ctx.fillStyle = col("--accent"); ctx.globalAlpha = 0.8; ctx.fillRect(cx - a / 2 * k, base - a * k, a * k, a * k); ctx.globalAlpha = 1; ctx.strokeRect(cx - a / 2 * k, base - a * k, a * k, a * k);
         ctx.fillStyle = col("--paper"); ctx.fillRect(cx - r * k, base - a * k, 2 * r * k, a * k);
         ctx.setLineDash([5, 4]); ctx.strokeStyle = col("--mark"); ctx.strokeRect(cx - r * k, base - a * k, 2 * r * k, a * k); ctx.setLineDash([]);
-        document.getElementById("cp-hint").textContent = "Oberfläche: 6a² − 2 Bohrlöcher + Innenwand der Bohrung = 6a² − 2πr² + 2πr·a ≈ " + f2(O) + " cm².";
+        document.getElementById("cp-hint").textContent = "Oberfläche: 6a² − 2 Bohrlöcher + Innenwand der Bohrung = 6a² − 2πr² + 2πr·a ≈ " + f2(O) + " " + U + "².";
       }
-      document.getElementById("cp-tab").innerHTML = rows.map(function (rw) { return "<tr><td>" + rw[0] + "</td><td>" + (rw[1] < 0 ? "− " : "") + f2(Math.abs(rw[1])) + " cm³</td></tr>"; }).join("") +
-        '<tr class="pi-row"><td>Gesamt</td><td>' + f2(Vt) + " cm³</td></tr>";
+      document.getElementById("cp-tab").innerHTML = rows.map(function (rw) { return "<tr><td>" + rw[0] + "</td><td>" + (rw[1] < 0 ? "− " : "") + f2(Math.abs(rw[1])) + " " + U + "³</td></tr>"; }).join("") +
+        '<tr class="pi-row"><td>Gesamt</td><td>' + f2(Vt) + " " + U + "³</td></tr>";
     }
     btns.forEach(function (b) { b.addEventListener("click", function () { mode = b.dataset.m; btns.forEach(function (x) { x.className = "btn" + (x === b ? "" : " ghost"); }); draw(); }); });
     rR.addEventListener("input", draw); hR.addEventListener("input", draw);
