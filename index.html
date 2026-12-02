@@ -282,7 +282,6 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
 .soon { border: 1px dashed var(--line); border-radius: 10px; padding: 14px; color: var(--muted); }
 .foot { display: flex; flex-wrap: wrap; gap: 10px 20px; justify-content: space-between; align-items: center; color: var(--muted); font-size: 0.9rem; }
 .confirm { display: inline-flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-.lookup { color: var(--muted); font-size: 0.95rem; }
 .finish-btns { display: inline-flex; flex-wrap: wrap; gap: 10px; }
 
 /* Druckansicht „Mein Lernprotokoll“: nur beim Drucken sichtbar */
@@ -327,7 +326,6 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
     <span class="eyebrow">Mathematik · Jahrgang 10 · Lernbereich Kreis- und Körperberechnung</span>
     <h1>Kreis und Körper</h1>
     <p class="lead">Hier leitest du die Formeln für Kreis, Zylinder, Pyramide, Kegel und Kugel selbst her. Jede Station zeigt dir zuerst, was du am Ende können sollst. Die Karte zeigt, wo du gerade stehst.</p>
-    <p class="lead">Zum Nachschlagen und Weiterüben gibt es die <a href="koerperberechnung.html">Zusatzseite „Körper berechnen“</a> mit Formelübersicht, Übungen und Druckversion.</p>
   </header>
 
   <section class="map" aria-labelledby="map-title">
@@ -448,7 +446,7 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
           opts: ["4,5 cm", "288 cm", "28 cm"], correct: 0,
           fb: ["Richtig: Du teilst beide Seiten durch a, also b = A : a = 36 cm² : 8 cm = 4,5 cm. Dieses Umstellen brauchst du bei jeder Umkehraufgabe.", "Du hast multipliziert. Um nach b umzustellen, teilst du durch a.", "Du hast subtrahiert. A = a · b ist ein Produkt, deshalb teilst du durch a."] }
       ],
-      repeat: "<strong>Wiederholen lohnt sich:</strong> Mindestens eine Frage war im ersten Versuch nicht richtig. Schau dir die Formeln für Quader, Würfel und Prisma im <a href=\"koerperberechnung.html#start\">Abschnitt 1 der Zusatzseite</a> an. Für Dreieck, Parallelogramm, den Satz des Pythagoras und das Umstellen von Formeln hilft dein Heft oder dein Schulbuch aus Klasse 8 und 9. Frag auch deine Lehrkraft."
+      repeat: "<strong>Wiederholen lohnt sich:</strong> Mindestens eine Frage war im ersten Versuch nicht richtig. Wiederhole die Formeln für Quader, Würfel und Prisma. Für Dreieck, Parallelogramm, den Satz des Pythagoras und das Umstellen von Formeln hilft dein Heft oder dein Schulbuch aus Klasse 8 und 9. Frag auch deine Lehrkraft."
     },
     1: {
       ueb: "Kreis mit r = 6 cm: u ≈ 2 · 3 · 6 cm = 36 cm.",
@@ -1168,19 +1166,8 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
     renderFinish(id, c);
   }
 
-  /* Passender Abschnitt der Zusatzseite (Formelübersicht, Übungen, Druck) */
-  var LOOKUP = { 0: ["start", "Wiederholung"], 4: ["zylinder", "Kreiszylinder"], 5: ["zylinder", "Kreiszylinder"],
-                 6: ["pyramide", "Pyramide"], 7: ["pyramide", "Pyramide"], 8: ["kugel", "Kugel"], 9: ["kugel", "Kugel"] };
-  function lookupHtml(id) {
-    var l = LOOKUP[id];
-    var h = '<p class="lookup">Nachschlagen und weiterüben: ';
-    if (!l) return h + '<a href="koerperberechnung.html#ueberblick">Formelübersicht auf der Zusatzseite</a></p>';
-    h += '<a href="koerperberechnung.html#' + l[0] + '">Zusatzseite, Abschnitt ' + l[1] + '</a>';
-    if (id === 6 || id === 7) h += ' und <a href="koerperberechnung.html#kegel">Abschnitt Kreiskegel</a>';
-    return h + '</p>';
-  }
   function navButtons(id) {
-    var h = lookupHtml(id) + '<nav class="step-nav" aria-label="Stationen">';
+    var h = '<nav class="step-nav" aria-label="Stationen">';
     if (id > 0) h += '<button class="btn ghost" data-go="' + (id - 1) + '">← Station ' + (id - 1) + '</button>';
     if (id < STATIONS.length - 1) h += '<button class="btn ghost" data-go="' + (id + 1) + '">Station ' + (id + 1) + ' →</button>';
     return h + '</nav>';

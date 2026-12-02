@@ -26,15 +26,10 @@ Der Fortschritt wird nur im Browser der Schülerin oder des Schülers gespeicher
 
 Der vollständige Lernweg steht in [docs/lernweg.md](docs/lernweg.md).
 
-## Zusatzmaterial
-
-Die druckfreundliche Lernseite „Körperberechnung“ (Quader und Würfel bis Kugel, mit Schritt-für-Schritt-Animationen, Rechenübungen und Selbsteinschätzung) liegt in `koerperberechnung.html` und ist online erreichbar unter <https://joergbertholdgnw-cmd.github.io/Berechnung_Koerper_Jg10/koerperberechnung.html>.
-
 ## Dateien
 
 - `src/lernseite.html` – Quelltext der Stationen-Seite (HTML, CSS, JavaScript in einer Datei)
 - `index.html` – daraus gebaute Startseite für GitHub Pages; nach Änderungen an `src/lernseite.html` `./build.sh` ausführen
-- `koerperberechnung.html` – eigenständige Lernseite „Körperberechnung“ (wird nicht gebaut, direkt bearbeiten)
 - `docs/lernweg.md` – Stationen, Lernziele und Lernvideos (mit Prüfliste für die Videos)
 - `tools/pruefe-aufgaben.js` – rechnet alle Aufgaben nach und prüft Fehlwerte, Kennungen und den Build: `node tools/pruefe-aufgaben.js`
 - `fonts/` – lokal eingebundene Schriften (SIL Open Font License, Lizenztexte liegen daneben). Die Seite lädt dadurch nichts von Google Fonts.
@@ -62,9 +57,9 @@ Die druckfreundliche Lernseite „Körperberechnung“ (Quader und Würfel bis K
 
 Jede Station hat unten den Knopf „Mein Lernprotokoll drucken“. Gedruckt wird nur ein Blatt für diese Station: Ziele, Antworten auf die Kernfragen (mit Begründungssätzen), die eigene Begründung, Überschlag und Ergebnis jeder Aufgabe mit Hilfestatus, die Selbsteinschätzung und die Bilanz, dazu Felder für Name, Klasse und eine Rückmeldung der Lehrkraft. Über „Als PDF speichern“ lässt sich das Blatt auch digital abgeben. Druckt man die Seite über das Browsermenü, erscheint dasselbe Blatt.
 
-## Bezeichnungen auf beiden Seiten
+## Bezeichnungen
 
-Lernseite (`index.html`) und Zusatzseite (`koerperberechnung.html`) verwenden dieselben Zeichen: u für Umfänge (u₁, u₂ beim Pyramidenstumpf), a für Grundkanten (beim Stumpf a unten, c oben), hₛ für die Seitenhöhe der Pyramide, k für die Seitenkante der Pyramide, s für die Mantellinie des Kegels, y für die Schnitthöhe beim Kugelvolumen, O, M und G wie gewohnt. Gerechnet wird mit der π-Taste, überschlagen mit π ≈ 3. Die Lernseite ist für die Erarbeitung da, die Zusatzseite zum Nachschlagen und Üben; beide verlinken an den passenden Stellen aufeinander.
+Die Lernseite verwendet durchgehend diese Zeichen: u für Umfänge (u₁, u₂ beim Pyramidenstumpf), a für Grundkanten (beim Stumpf a unten, c oben), hₛ für die Seitenhöhe der Pyramide, k für die Seitenkante der Pyramide, s für die Mantellinie des Kegels, y für die Schnitthöhe beim Kugelvolumen, O, M und G wie gewohnt. Gerechnet wird mit der π-Taste, überschlagen mit π ≈ 3.
 
 ## Veröffentlichen
 
