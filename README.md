@@ -53,6 +53,14 @@ Die druckfreundliche Lernseite „Körperberechnung“ (Quader und Würfel bis K
 - **Pflicht und Wahl:** Aufgaben mit `wahl: true` stehen im Wahlteil ★ und zählen nicht für „Station geschafft“. Jede Station hat dort eine Knobelaufgabe auf AFB-III-Niveau.
 - **Station 1:** Die Messreihe nutzt echte Messwerte, die die Klasse an runden Gegenständen erhebt.
 
+## Druckansicht „Mein Lernprotokoll“
+
+Jede Station hat unten den Knopf „Mein Lernprotokoll drucken“. Gedruckt wird nur ein Blatt für diese Station: Ziele, Antworten auf die Kernfragen, die eigene Begründung, Überschlag und Ergebnis jeder Aufgabe mit Hilfestatus, die Selbsteinschätzung und die Bilanz, dazu Felder für Name, Klasse und eine Rückmeldung der Lehrkraft. Über „Als PDF speichern“ lässt sich das Blatt auch digital abgeben. Druckt man die Seite über das Browsermenü, erscheint dasselbe Blatt.
+
+## Bezeichnungen auf beiden Seiten
+
+Lernseite (`index.html`) und Zusatzseite (`koerperberechnung.html`) verwenden dieselben Zeichen: u für Umfänge (u₁, u₂ beim Pyramidenstumpf), hₛ für die Seitenhöhe der Pyramide, s für die Mantellinie des Kegels, O, M und G wie gewohnt. Gerechnet wird mit der π-Taste, überschlagen mit π ≈ 3. Die Lernseite ist für die Erarbeitung da, die Zusatzseite zum Nachschlagen und Üben; beide verlinken an den passenden Stellen aufeinander.
+
 ## Veröffentlichen
 
 In den Repository-Einstellungen unter *Pages* den Branch `main` und den Ordner `/ (root)` wählen. Die Seite ist dann unter der oben genannten Adresse erreichbar.

@@ -142,7 +142,7 @@ header.top { display: grid; gap: 10px; }
 .stop.done .dot { background: var(--accent); border-color: var(--accent); color: var(--surface); }
 .stop.current .dot { border-color: var(--mark); color: var(--ink); box-shadow: 0 0 0 5px var(--mark-soft); }
 .stop.viewing .dot { outline: 2px dashed var(--accent); outline-offset: 4px; }
-.stop-label { font-size: 0.78rem; line-height: 1.2; text-align: center; color: var(--muted); }
+.stop-label { font-size: 0.78rem; line-height: 1.2; text-align: center; color: var(--muted); hyphens: manual; overflow-wrap: break-word; max-width: 100%; padding: 0 2px; }
 .stop.current .stop-label, .stop.viewing .stop-label { color: var(--ink); font-weight: 600; }
 .here {
   position: absolute; top: -24px; left: 50%; transform: translateX(-50%);
@@ -175,7 +175,8 @@ header.top { display: grid; gap: 10px; }
 .block-title .eyebrow { color: var(--accent); }
 .goals { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .goals label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
-.goals input { margin-top: 5px; width: 18px; height: 18px; accent-color: var(--ok); flex: none; }
+.goals input { margin-top: 1px; width: 24px; height: 24px; accent-color: var(--ok); flex: none; }
+.goals label { min-height: 44px; align-items: center; }
 .hint { font-size: 0.9rem; color: var(--muted); }
 
 /* Animation */
@@ -259,7 +260,8 @@ fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 8px; min-width:
 legend { font-weight: 600; padding: 0; margin-bottom: 4px; }
 .opt { display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; cursor: pointer; background: var(--surface); }
 .opt:hover { border-color: var(--accent); }
-.opt input { margin-top: 5px; accent-color: var(--accent); flex: none; }
+.opt { min-height: 44px; align-items: center; }
+.opt input { margin: 0; width: 22px; height: 22px; accent-color: var(--accent); flex: none; }
 .opt.right { border-color: var(--ok); background: var(--ok-soft); }
 .opt.wrong { border-color: var(--bad); background: var(--bad-soft); }
 .fb { font-size: 0.95rem; padding-left: 4px; }
@@ -273,9 +275,37 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
 .soon { border: 1px dashed var(--line); border-radius: 10px; padding: 14px; color: var(--muted); }
 .foot { display: flex; flex-wrap: wrap; gap: 10px 20px; justify-content: space-between; align-items: center; color: var(--muted); font-size: 0.9rem; }
 .confirm { display: inline-flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.lookup { color: var(--muted); font-size: 0.95rem; }
+.finish-btns { display: inline-flex; flex-wrap: wrap; gap: 10px; }
+
+/* Druckansicht „Mein Lernprotokoll“: nur beim Drucken sichtbar */
+#print-sheet { display: none; }
+@media print {
+  @page { margin: 16mm 15mm; }
+  html, body { background: #fff !important; color: #000 !important; }
+  .wrap { display: none !important; }
+  #print-sheet { display: block; font-family: var(--font-body); font-size: 10.5pt; line-height: 1.4; color: #000; }
+  #print-sheet h1 { font-size: 16pt; margin: 0 0 2mm; }
+  #print-sheet h2 { font-size: 12pt; margin: 5mm 0 2mm; border-bottom: 1px solid #999; padding-bottom: 1mm; }
+  #print-sheet .pr-meta { display: flex; gap: 8mm; margin: 2mm 0 4mm; }
+  #print-sheet .pr-meta span { flex: 1; border-bottom: 1px solid #000; padding-bottom: 1mm; }
+  #print-sheet ul, #print-sheet ol { margin: 0; padding-left: 6mm; }
+  #print-sheet li { margin: 0 0 2.5mm; break-inside: avoid; }
+  #print-sheet .pr-ans { margin-top: 1mm; padding: 1.5mm 3mm; border-left: 2px solid #666; white-space: pre-wrap; }
+  #print-sheet .pr-goals { list-style: none; padding-left: 0; }
+  #print-sheet .pr-empty { color: #555; font-style: italic; }
+  #print-sheet .pr-st { font-weight: 600; }
+  #print-sheet .pr-foot { margin-top: 6mm; font-size: 8.5pt; color: #444; }
+  #print-sheet .pr-sign { margin-top: 8mm; display: flex; gap: 10mm; }
+  #print-sheet .pr-sign span { flex: 1; border-top: 1px solid #000; padding-top: 1mm; font-size: 9pt; }
+}
+#station-title:focus { outline: none; }
+#station-title:focus-visible { outline: 3px solid var(--mark); outline-offset: 4px; }
 
 @media (max-width: 560px) {
-  .stop { width: 64px; }
+  .stop { width: 72px; min-height: 44px; }
+  .stop-label { font-size: 0.74rem; }
+  .lines { gap: 26px 0; }
   .block, .map { padding: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -290,6 +320,7 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
     <span class="eyebrow">Mathematik · Jahrgang 10 · Lernbereich Kreis- und Körperberechnung</span>
     <h1>Kreis und Körper</h1>
     <p class="lead">Hier leitest du die Formeln für Kreis, Zylinder, Pyramide, Kegel und Kugel selbst her. Jede Station zeigt dir zuerst, was du am Ende können sollst. Die Karte zeigt, wo du gerade stehst.</p>
+    <p class="lead">Zum Nachschlagen und Weiterüben gibt es die <a href="koerperberechnung.html">Zusatzseite „Körper berechnen“</a> mit Formelübersicht, Übungen und Druckversion.</p>
   </header>
 
   <section class="map" aria-labelledby="map-title">
@@ -309,13 +340,14 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
     <p class="store-note"><strong>Wichtig:</strong> Dein Fortschritt wird nur auf diesem Gerät in diesem Browser gespeichert. Öffne die Seite deshalb immer im selben Browser, nicht im privaten Modus, und lösche die Browserdaten nicht.</p>
   </section>
 
-  <main id="station" class="station" aria-live="polite"></main>
+  <main id="station" class="station"></main>
 
   <footer class="foot">
     <span>Dein Fortschritt wird nur in diesem Browser gespeichert.</span>
     <span class="confirm" id="reset-area"><button class="btn ghost" id="reset">Fortschritt zurücksetzen</button></span>
   </footer>
 </div>
+<div id="print-sheet" aria-hidden="true"></div>
 
 <script>
 (function () {
@@ -337,20 +369,20 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
       goals: ["Ich kann Flächeninhalte von Rechteck, Dreieck und Parallelogramm berechnen.",
               "Ich kann das Volumen eines Prismas mit V = G · h berechnen.",
               "Ich kann den Satz des Pythagoras anwenden."] },
-    { short: "Umfang und π", title: "Kreisumfang und die Zahl π", ready: true,
+    { short: "Umfang und\u00A0π", title: "Kreisumfang und die Zahl π", ready: true,
       intro: "Wie lang ist der Rand eines Kreises? Du grenzt den Umfang mit Vielecken ein, so wie Archimedes vor über 2000 Jahren.",
       goals: ["Ich kann erklären, warum das Verhältnis u : d bei allen Kreisen gleich ist.",
               "Ich kann beschreiben, wie man π mit Vielecken innen und außen immer genauer eingrenzt.",
               "Ich kann u = π · d = 2πr anwenden."] },
-    { short: "Kreisfläche", title: "Flächeninhalt des Kreises", ready: true,
+    { short: "Kreis\u00ADfläche", title: "Flächeninhalt des Kreises", ready: true,
       intro: "Ein Kreis hat keine geraden Seiten. Trotzdem kannst du ihn so zerschneiden und umlegen, dass fast ein Rechteck entsteht.",
       goals: ["Ich kann erklären, wie man einen Kreis in Sektoren zerlegt und zu einem fast-Rechteck umlegt.",
               "Ich kann begründen, warum dieses Rechteck die Seiten r und π · r hat.",
               "Ich kann A = π · r² anwenden."] },
-    { short: "Kreisausschnitt", title: "Kreisausschnitt und Kreisbogen", ready: true,
+    { short: "Kreis\u00ADaus\u00ADschnitt", title: "Kreisausschnitt und Kreisbogen", ready: true,
       intro: "Ein Tortenstück, das Feld eines Scheibenwischers, der Weg einer Zeigerspitze: Oft brauchst du nur einen Teil des Kreises.",
       goals: ["Ich kann Bogenlänge und Fläche eines Kreisausschnitts als Anteil α/360° des ganzen Kreises bestimmen."] },
-    { short: "Zylinder: Oberfläche", title: "Zylinder: Netz und Oberfläche", ready: true,
+    { short: "Zylinder: Ober\u00ADfläche", title: "Zylinder: Netz und Oberfläche", ready: true,
       intro: "Wie viel Blech braucht man für eine Dose? Du wickelst den Zylinder ab und siehst, aus welchen Flächen er besteht.",
       goals: ["Ich kann das Netz eines Zylinders zeichnen und erklären, warum eine Rechteckseite gleich dem Kreisumfang ist.",
               "Ich kann O = 2πr² + 2πrh herleiten und anwenden."] },
@@ -370,11 +402,11 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
       intro: "Eine Kugel hat weder Ecken noch Kanten. Mit einem cleveren Vergleichskörper findest du trotzdem ihr Volumen.",
       goals: ["Ich kann mit dem Prinzip von Cavalieri erklären, warum eine Halbkugel dasselbe Volumen hat wie Zylinder minus Kegel.",
               "Ich kann V = 4/3 · π · r³ anwenden."] },
-    { short: "Kugel: Oberfläche", title: "Kugel: Oberfläche", ready: true,
+    { short: "Kugel: Ober\u00ADfläche", title: "Kugel: Oberfläche", ready: true,
       intro: "Eine Kugel lässt sich nicht abwickeln. Deshalb nutzt du einen Umweg über das Volumen.",
       goals: ["Ich kann erklären, wie man sich die Kugel aus vielen schmalen Pyramiden mit Spitze im Mittelpunkt zusammengesetzt denkt.",
               "Ich kann aus V = ⅓ · O · r die Formel O = 4πr² gewinnen."] },
-    { short: "Zusammengesetzt", title: "Zusammengesetzte Körper und Modellieren", ready: true,
+    { short: "Zusammen\u00ADgesetzt", title: "Zusammengesetzte Körper und Modellieren", ready: true,
       intro: "Silos, Eiswaffeln, Werkstücke: Echte Gegenstände setzen sich aus mehreren Körpern zusammen. Jetzt brauchst du alles, was du gelernt hast.",
       goals: ["Ich kann zusammengesetzte Körper zerlegen und Oberfläche und Volumen berechnen.",
               "Ich kann ein Alltagsobjekt mit Körpern modellieren und das Modell bewerten."] }
@@ -915,8 +947,8 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
     var lines = document.getElementById("lines");
     var cur = currentId();
     var html = "";
-    var first = true;
     GROUPS.forEach(function (g) {
+      var first = true;   // jede Gruppe beginnt ohne Verbindungslinie, auch wenn die Gruppen umbrechen
       html += '<div class="line-group"><span class="eyebrow">' + g.name + '</span><div class="stops">';
       g.ids.forEach(function (id) {
         var s = STATIONS[id];
@@ -947,14 +979,18 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
     try { history.replaceState(null, "", "#s" + id); } catch (e) {}
     renderMap();
     renderStation();
-    if (scroll) document.getElementById("station").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    if (scroll) {
+      document.getElementById("station").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+      var t = document.getElementById("station-title");   // Tastatur und Screenreader landen auf der neuen Station
+      if (t) t.focus({ preventScroll: true });
+    }
   }
 
   function renderStation() {
     if (stopAnim) { stopAnim(); stopAnim = null; }
     var id = viewing, s = STATIONS[id], c = CONTENT[id];
     var el = document.getElementById("station");
-    var h = '<div class="station-head"><span class="eyebrow">Station ' + id + ' von ' + (STATIONS.length - 1) + '</span><h2>' + s.title + '</h2>' + (s.intro ? '<p>' + s.intro + '</p>' : '') + '</div>';
+    var h = '<div class="station-head"><span class="eyebrow">Station ' + id + ' von ' + (STATIONS.length - 1) + '</span><h2 id="station-title" tabindex="-1">' + s.title + '</h2>' + (s.intro ? '<p>' + s.intro + '</p>' : '') + '</div>';
 
     h += '<section class="block"><div class="block-title"><span class="eyebrow">Ziele</span><h3>Das kannst du nach dieser Station</h3></div><ul class="goals">';
     s.goals.forEach(function (g, i) {
@@ -994,7 +1030,7 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
           var cls = ans === oi ? (oi === q.correct ? " right" : " wrong") : "";
           h += '<label class="opt' + cls + '" for="' + oid + '"><input type="radio" name="q' + id + '-' + qi + '" id="' + oid + '" value="' + oi + '"' + (ans === oi ? " checked" : "") + '><span>' + o + '</span></label>';
         });
-        h += '<p class="fb' + (ans === undefined ? "" : (ans === q.correct ? " ok" : " no")) + '" id="fb' + id + '-' + qi + '">' + (ans === undefined ? "" : q.fb[ans]) + '</p></fieldset>';
+        h += '<p class="fb' + (ans === undefined ? "" : (ans === q.correct ? " ok" : " no")) + '" id="fb' + id + '-' + qi + '" role="status">' + (ans === undefined ? "" : q.fb[ans]) + '</p></fieldset>';
       });
       if (c.open) {
         var nid = "note-" + id;
@@ -1039,8 +1075,19 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
     renderFinish(id, c);
   }
 
+  /* Passender Abschnitt der Zusatzseite (Formelübersicht, Übungen, Druck) */
+  var LOOKUP = { 0: ["start", "Wiederholung"], 4: ["zylinder", "Kreiszylinder"], 5: ["zylinder", "Kreiszylinder"],
+                 6: ["pyramide", "Pyramide"], 7: ["pyramide", "Pyramide"], 8: ["kugel", "Kugel"], 9: ["kugel", "Kugel"] };
+  function lookupHtml(id) {
+    var l = LOOKUP[id];
+    var h = '<p class="lookup">Nachschlagen und weiterüben: ';
+    if (!l) return h + '<a href="koerperberechnung.html#ueberblick">Formelübersicht auf der Zusatzseite</a></p>';
+    h += '<a href="koerperberechnung.html#' + l[0] + '">Zusatzseite, Abschnitt ' + l[1] + '</a>';
+    if (id === 6 || id === 7) h += ' und <a href="koerperberechnung.html#kegel">Abschnitt Kreiskegel</a>';
+    return h + '</p>';
+  }
   function navButtons(id) {
-    var h = '<nav class="step-nav" aria-label="Stationen">';
+    var h = lookupHtml(id) + '<nav class="step-nav" aria-label="Stationen">';
     if (id > 0) h += '<button class="btn ghost" data-go="' + (id - 1) + '">← Station ' + (id - 1) + '</button>';
     if (id < STATIONS.length - 1) h += '<button class="btn ghost" data-go="' + (id + 1) + '">Station ' + (id + 1) + ' →</button>';
     return h + '</nav>';
@@ -1261,51 +1308,124 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
     });
   }
 
+  function bilanz(id, c) {
+    var total = c.quiz ? c.quiz.length : 0, firstRight = 0, numTasks = 0, noHelp = 0, wahlAll = 0, wahlDone = 0;
+    for (var f = 0; f < total; f++) if (state.first[id + "-" + f]) firstRight++;
+    if (c.protocol) c.protocol.forEach(function (tk, ti) {
+      var k = id + "-" + ti;
+      if (tk.wahl) { wahlAll++; if (state.proto[k] === "ok" || (tk.text && state.proto[k])) wahlDone++; return; }
+      if (!tk.text) { numTasks++; if (state.proto[k] === "ok" && !state.hint[k]) noHelp++; }
+    });
+    var tally = [];
+    if (total) tally.push(firstRight + " von " + total + (id === 0 ? " Fragen" : " Kernfragen") + " im ersten Versuch richtig");
+    if (numTasks) tally.push(noHelp + " von " + numTasks + " Pflicht-Rechenaufgaben ohne Hilfe gelöst");
+    if (wahlAll) tally.push("Wahlteil: " + wahlDone + " von " + wahlAll + " erledigt");
+    return tally;
+  }
+
   function renderFinish(id, c) {
     var box = document.getElementById("finish");
     if (!box) return;
     var total = c.quiz ? c.quiz.length : 0, right = 0;
     for (var i = 0; i < total; i++) if (state.answers[id + "-" + i] === c.quiz[i].correct) right++;
     var openOk = !c.open || state.shown[id];
-    var protoLeft = 0, numTasks = 0, noHelp = 0, wahlAll = 0, wahlDone = 0;
-    if (c.protocol) c.protocol.forEach(function (tk, ti) {
-      var k = id + "-" + ti;
-      if (tk.wahl) { wahlAll++; if (state.proto[k] === "ok" || (tk.text && state.proto[k])) wahlDone++; return; }
-      if (!state.proto[k]) protoLeft++;
-      if (!tk.text) { numTasks++; if (state.proto[k] === "ok" && !state.hint[k]) noHelp++; }
-    });
+    var protoLeft = 0;
+    if (c.protocol) c.protocol.forEach(function (tk, ti) { if (!tk.wahl && !state.proto[id + "-" + ti]) protoLeft++; });
     var ready = right === total && openOk && protoLeft === 0;
-    var firstRight = 0;
-    for (var f = 0; f < total; f++) if (state.first[id + "-" + f]) firstRight++;
-    var tally = [];
-    if (total) tally.push(firstRight + " von " + total + (id === 0 ? " Fragen" : " Kernfragen") + " im ersten Versuch richtig");
-    if (numTasks) tally.push(noHelp + " von " + numTasks + " Pflicht-Rechenaufgaben ohne Hilfe gelöst");
-    if (wahlAll) tally.push("Wahlteil: " + wahlDone + " von " + wahlAll + " erledigt");
+    var tally = bilanz(id, c);
     var tallyHtml = tally.length && (ready || state.done[id]) ? '<span class="hint">Deine Bilanz: ' + tally.join(" · ") + '.</span>' : '';
     if (state.done[id]) {
-      box.innerHTML = '<span class="badge">Station geschafft</span>' + tallyHtml + (id < STATIONS.length - 1 ? '<button class="btn" data-go="' + (id + 1) + '">Weiter zu Station ' + (id + 1) + '</button>' : '');
+      box.innerHTML = '<span class="badge">Station geschafft</span>' + tallyHtml + '<span class="finish-btns"><button class="btn ghost" data-print>Mein Lernprotokoll drucken</button>' + (id < STATIONS.length - 1 ? '<button class="btn" data-go="' + (id + 1) + '">Weiter zu Station ' + (id + 1) + '</button>' : '') + '</span>';
       return;
     }
     var missing = [];
     if (right < total) missing.push((total - right) + (total - right === 1 ? " Frage" : " Fragen") + " noch nicht richtig");
     if (!openOk) missing.push("Begründung noch nicht mit der Musterlösung verglichen");
     if (protoLeft) missing.push(protoLeft + (protoLeft === 1 ? " Pflichtaufgabe" : " Pflichtaufgaben") + " im Lernprotokoll offen");
-    box.innerHTML = '<span class="hint">' + (ready ? "Alles erledigt. Du kannst die Station abschließen." : "Noch offen: " + missing.join(", ") + ".") + '</span>' + tallyHtml + '<button class="btn" id="complete"' + (ready ? "" : " disabled") + '>Station abschließen</button>';
+    box.innerHTML = '<span class="hint">' + (ready ? "Alles erledigt. Du kannst die Station abschließen." : "Noch offen: " + missing.join(", ") + ".") + '</span>' + tallyHtml + '<span class="finish-btns"><button class="btn ghost" data-print>Mein Lernprotokoll drucken</button>' + '<button class="btn" id="complete"' + (ready ? "" : " disabled") + '>Station abschließen</button></span>';
     var b = document.getElementById("complete");
     b.addEventListener("click", function () {
       state.done[id] = true; save();
       renderMap(); renderFinish(id, c);
+      var nx = box.querySelector("[data-go]") || box.querySelector("[data-print]");
+      if (nx) nx.focus();
     });
   }
 
   function escapeHtml(s) { return s.replace(/[&<>"]/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]; }); }
+
+  /* ---------- Druckansicht „Mein Lernprotokoll“ ---------- */
+  function plain(html) { var d = document.createElement("div"); d.innerHTML = html; return d.textContent; }
+  function answerBox(text) {
+    text = (text || "").trim();
+    return text ? '<div class="pr-ans">' + escapeHtml(text) + '</div>' : '<div class="pr-ans pr-empty">(noch nichts eingetragen)</div>';
+  }
+  function taskStatus(key, tk) {
+    var st = state.proto[key], lv = state.hint[key] || 0, tries = state.tries[key] || 0;
+    if (tk.text) return st ? "Mit der Musterlösung verglichen." : "Noch nicht mit der Musterlösung verglichen.";
+    var v = tries ? " " + tries + (tries === 1 ? " Versuch." : " Versuche.") : "";
+    if (st === "ok") {
+      if (state.helped[key]) return "Gelöst, nachdem der Rechenweg angesehen wurde." + v;
+      if (lv === 0) return "Ohne Hilfe gelöst." + v;
+      return "Gelöst mit " + (lv === 1 ? "Hilfe 1 (Strategie)." : "Hilfe 1 und 2 (Strategie, Ansatz).") + v;
+    }
+    if (st === "shown") return "Rechenweg angesehen, noch nicht selbst gelöst." + v;
+    return tries ? "Noch nicht gelöst." + v : "Noch nicht bearbeitet.";
+  }
+  function buildPrint(id) {
+    var s = STATIONS[id], c = CONTENT[id], h = "";
+    var today = new Date().toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" });
+    h += '<h1>Mein Lernprotokoll · Station ' + id + ': ' + s.title + '</h1>';
+    h += '<div class="pr-meta"><span>Name:</span><span>Klasse:</span><span>Gedruckt am ' + today + '</span></div>';
+    h += '<p class="pr-st">Stand: ' + (state.done[id] ? "Station abgeschlossen." : "Station noch nicht abgeschlossen.") + '</p>';
+    h += '<h2>Ziele</h2><ul class="pr-goals">';
+    s.goals.forEach(function (g, i) { h += '<li>' + (state.goals[id + "-" + i] ? "☑ " : "☐ ") + g + '</li>'; });
+    h += '</ul>';
+    if (c && c.quiz) {
+      h += '<h2>' + (id === 0 ? "Selbsttest" : "Kernfragen") + '</h2><ol>';
+      c.quiz.forEach(function (q, qi) {
+        var a = state.answers[id + "-" + qi], f = state.first[id + "-" + qi];
+        h += '<li>' + q.q + '<br>' + (a === undefined ? '<span class="pr-empty">Noch nicht beantwortet.</span>' :
+             'Meine Antwort: ' + q.opts[a] + ' <span class="pr-st">(' + (a === q.correct ? "richtig" : "noch nicht richtig") + (f === true ? ", im ersten Versuch" : (f === false ? ", nicht im ersten Versuch" : "")) + ')</span>') + '</li>';
+      });
+      if (c.open) {
+        h += '<li>' + c.open.q + answerBox(state.notes[id]) + '<span class="pr-st">' + (state.shown[id] ? "Mit der Musterlösung verglichen." : "Noch nicht mit der Musterlösung verglichen.") + '</span></li>';
+      }
+      h += '</ol>';
+    }
+    if (c && c.protocol) {
+      h += '<h2>Lernprotokoll</h2><ol>';
+      var order = [];
+      c.protocol.forEach(function (tk, ti) { if (!tk.wahl) order.push(ti); });
+      c.protocol.forEach(function (tk, ti) { if (tk.wahl) order.push(ti); });
+      order.forEach(function (ti) {
+        var tk = c.protocol[ti], key = id + "-" + ti, tid = "p" + id + "-" + ti;
+        h += '<li><strong>' + tk.kind + (tk.wahl ? " · Wahl ★" : " · Pflicht") + ':</strong> ' + tk.q + (tk.round !== undefined ? ' ' + roundText(tk.round) : '');
+        if (tk.text) h += answerBox(state.notes[tid]);
+        else h += '<div class="pr-ans">Überschlag: ' + (escapeHtml(state.est[key] || "") || "–") + ' ' + tk.unit + ' · Ergebnis: ' + (escapeHtml(state.notes[tid] || "") || "–") + ' ' + tk.unit + '</div>';
+        h += '<span class="pr-st">' + taskStatus(key, tk) + '</span></li>';
+      });
+      h += '</ol>';
+      h += '<h2>Meine Einschätzung</h2><p><strong>Leicht gefallen ist mir:</strong></p>' + answerBox(state.notes["r" + id + "-easy"]) +
+           '<p><strong>Hilfe brauche ich bei:</strong></p>' + answerBox(state.notes["r" + id + "-help"]);
+    }
+    var t = c ? bilanz(id, c) : [];
+    if (t.length) h += '<h2>Meine Bilanz</h2><p>' + t.join(" · ") + '.</p>';
+    h += '<div class="pr-sign"><span>Rückmeldung der Lehrkraft</span><span>Datum, Kürzel</span></div>';
+    h += '<p class="pr-foot">Ausdruck aus der Lernseite „Kreis und Körper“ (Mathematik, Jahrgang 10). Der Fortschritt ist nur im Browser dieses Geräts gespeichert.</p>';
+    document.getElementById("print-sheet").innerHTML = h;
+  }
+  window.addEventListener("beforeprint", function () { buildPrint(viewing); });
+  document.getElementById("station").addEventListener("click", function (e) {
+    if (e.target.closest("[data-print]")) { buildPrint(viewing); window.print(); }
+  });
 
   /* ---------- Zurücksetzen mit Bestätigung auf der Seite ---------- */
   var resetArea = document.getElementById("reset-area");
   resetArea.addEventListener("click", function (e) {
     var t = e.target;
     if (t.id === "reset") {
-      resetArea.innerHTML = '<span>Wirklich alles löschen?</span><button class="btn" id="reset-yes">Ja, zurücksetzen</button><button class="btn ghost" id="reset-no">Abbrechen</button>';
+      resetArea.innerHTML = '<span>Wirklich alles löschen? Auch deine Begründungen gehen verloren. Drucke vorher deine Lernprotokolle.</span><button class="btn" id="reset-yes">Ja, zurücksetzen</button><button class="btn ghost" id="reset-no">Abbrechen</button>';
     } else if (t.id === "reset-yes") {
       state = freshState(); save();
       resetArea.innerHTML = '<button class="btn ghost" id="reset">Fortschritt zurücksetzen</button>';
@@ -1343,13 +1463,13 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
     var DS = [0.5, 1, 1.5, 2, 2.5, 3];
     host.innerHTML =
       '<h4 class="sub">Teil 1: Vielecke am Kreis mit d = 1</h4>' +
-      '<div class="canvas-box"><canvas id="cv-poly" aria-label="Kreis mit Durchmesser 1 und einbeschriebenem und umbeschriebenem Vieleck"></canvas></div>' +
+      '<div class="canvas-box"><canvas role="img" id="cv-poly" aria-label="Kreis mit Durchmesser 1 und einbeschriebenem und umbeschriebenem Vieleck"></canvas></div>' +
       '<div class="controls"><label for="n-range">Ecken n = <strong class="formula" id="n-val">6</strong><input type="range" id="n-range" min="0" max="' + (NS.length - 1) + '" value="2"></label></div>' +
       '<div class="readout"><table><thead><tr><th>Figur (d = 1)</th><th>Umfang</th></tr></thead><tbody>' +
       '<tr><td>Vieleck innen</td><td id="r-in"></td></tr><tr class="pi-row"><td>Kreis (π)</td><td>3,14159…</td></tr><tr><td>Vieleck außen</td><td id="r-out"></td></tr></tbody></table></div>' +
       '<p class="hint">Der Kreis hat den Durchmesser d = 1. Zieh den Regler: Der Umfang des inneren Vielecks wächst, der des äußeren schrumpft. Beide klemmen den Kreisumfang π ein.</p>' +
       '<h4 class="sub">Teil 2: So misst man einen Umfang</h4>' +
-      '<div class="canvas-box"><canvas id="cv-roll" aria-label="Ein Kreis rollt einmal auf einem Lineal ab"></canvas></div>' +
+      '<div class="canvas-box"><canvas role="img" id="cv-roll" aria-label="Ein Kreis rollt einmal auf einem Lineal ab"></canvas></div>' +
       '<div class="controls"><label for="d-range">Durchmesser d = <strong class="formula" id="d-val">1</strong> cm<input type="range" id="d-range" min="0" max="' + (DS.length - 1) + '" value="1"></label>' +
       '<button class="btn" id="roll">Abrollen</button></div>' +
       '<p class="hint">Rollt man einen Kreis einmal ab, wird sein Umfang auf dem Lineal sichtbar. Bei echten Gegenständen geht es auch mit einer Schnur oder einem Maßband.</p>' +
@@ -1359,7 +1479,7 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
       '<p class="fb" id="m-fb" role="status"></p>' +
       '<div class="measure">' +
         '<div class="readout"><table><thead><tr><th>d in cm</th><th>u in cm</th><th>u : d</th><th><span class="visually-hidden">Löschen</span></th></tr></thead><tbody id="meas"></tbody></table></div>' +
-        '<div class="canvas-box"><canvas id="cv-plot" aria-label="Eure Messpunkte im Koordinatensystem: Umfang u über Durchmesser d"></canvas></div>' +
+        '<div class="canvas-box"><canvas role="img" id="cv-plot" aria-label="Eure Messpunkte im Koordinatensystem: Umfang u über Durchmesser d"></canvas></div>' +
       '</div>' +
       '<div class="question"><p><strong>Welchen Zusammenhang erkennt ihr zwischen d und u?</strong> Schaut auf die letzte Spalte der Tabelle und auf die Lage der Punkte.</p>' +
       '<div class="step-nav"><button class="btn ghost" id="show-rel" disabled>Zusammenhang aufdecken</button><span class="hint" id="rel-hint">Tragt dazu mindestens drei Messungen ein.</span></div>' +
@@ -1576,7 +1696,7 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
   function mountSectors(host) {
     var NS = [4, 6, 8, 12, 16, 24, 32, 48, 64];
     host.innerHTML =
-      '<div class="canvas-box"><canvas id="cv-sec" aria-label="Kreis wird in Sektoren zerlegt und zu einem Rechteck umgelegt"></canvas></div>' +
+      '<div class="canvas-box"><canvas role="img" id="cv-sec" aria-label="Kreis wird in Sektoren zerlegt und zu einem Rechteck umgelegt"></canvas></div>' +
       '<div class="controls">' +
       '<label for="sec-n">Sektoren n = <strong class="formula" id="sec-val">8</strong><input type="range" id="sec-n" min="0" max="' + (NS.length - 1) + '" value="2"></label>' +
       '<label for="sec-t">Umlegen<input type="range" id="sec-t" min="0" max="100" value="0"></label>' +
@@ -1637,7 +1757,7 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
   /* ---------- Animation Station 3: Kreisausschnitt ---------- */
   function mountSector(host) {
     host.innerHTML =
-      '<div class="canvas-box"><canvas id="cv-sector" aria-label="Kreisausschnitt mit veränderbarem Winkel und Radius"></canvas></div>' +
+      '<div class="canvas-box"><canvas role="img" id="cv-sector" aria-label="Kreisausschnitt mit veränderbarem Winkel und Radius"></canvas></div>' +
       '<div class="controls">' +
       '<label for="al-range">Winkel α = <strong class="formula" id="al-val">90°</strong><input type="range" id="al-range" min="0" max="360" step="5" value="90"></label>' +
       '<label for="rs-range">Radius r = <strong class="formula" id="rs-val">3</strong> cm<input type="range" id="rs-range" min="1" max="5" step="1" value="3"></label></div>' +
@@ -1682,7 +1802,7 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
   /* ---------- Animation Station 4: Zylinder abwickeln ---------- */
   function mountCylNet(host) {
     host.innerHTML =
-      '<div class="canvas-box"><canvas id="cv-cyl" aria-label="Ein Zylinder wird zu seinem Netz abgewickelt"></canvas></div>' +
+      '<div class="canvas-box"><canvas role="img" id="cv-cyl" aria-label="Ein Zylinder wird zu seinem Netz abgewickelt"></canvas></div>' +
       '<div class="controls"><label for="cy-t">Abwickeln<input type="range" id="cy-t" min="0" max="100" value="0"></label><button class="btn" id="cy-play">Abspielen</button></div>' +
       '<p class="hint">Der Mantel wird an der Vorderkante festgehalten und rollt nach beiden Seiten ab. Achte darauf, wie lang die lange Rechteckseite am Ende ist.</p>';
     var cv = document.getElementById("cv-cyl"), tR = document.getElementById("cy-t"), raf = 0;
@@ -1760,7 +1880,7 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
   function mountPrism(host) {
     var NS = [3, 4, 5, 6, 8, 12, 16, 24, 48, 96];
     host.innerHTML =
-      '<div class="canvas-box"><canvas id="cv-prism" aria-label="Prisma mit regelmäßigem n-Eck als Grundfläche im Zylinder"></canvas></div>' +
+      '<div class="canvas-box"><canvas role="img" id="cv-prism" aria-label="Prisma mit regelmäßigem n-Eck als Grundfläche im Zylinder"></canvas></div>' +
       '<div class="controls"><label for="pn-range">Ecken n = <strong class="formula" id="pn-val">6</strong><input type="range" id="pn-range" min="0" max="' + (NS.length - 1) + '" value="3"></label></div>' +
       '<div class="readout"><table><thead><tr><th>r = 1, h = 2</th><th>Grundfläche G</th><th>Volumen V = G · h</th></tr></thead><tbody>' +
       '<tr><td>n-Eck-Prisma</td><td id="pg"></td><td id="pv"></td></tr>' +
@@ -1824,7 +1944,7 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
     var mode = "pyr", raf = 0;
     host.innerHTML =
       '<div class="step-nav" role="group" aria-label="Körper wählen"><button class="btn" id="m-pyr" aria-pressed="true">Pyramide aufklappen</button><button class="btn ghost" id="m-cone" aria-pressed="false">Kegel abrollen</button></div>' +
-      '<div class="canvas-box"><canvas id="cv-cone" aria-label="Netz einer Pyramide oder Abrollen eines Kegels in der Draufsicht"></canvas></div>' +
+      '<div class="canvas-box"><canvas role="img" id="cv-cone" aria-label="Netz einer Pyramide oder Abrollen eines Kegels in der Draufsicht"></canvas></div>' +
       '<div class="controls"><label for="cn-t" id="cn-lab">Aufklappen<input type="range" id="cn-t" min="0" max="100" value="0"></label>' +
       '<label for="cn-r" id="cn-rlab" hidden>Radius r = <strong class="formula" id="cn-rv">1</strong> (s = 3)<input type="range" id="cn-r" min="0" max="2" value="1"></label>' +
       '<button class="btn" id="cn-play">Abspielen</button></div>' +
@@ -1938,11 +2058,11 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
   /* ---------- Animation Station 7: Würfel in drei Pyramiden, Umschüttversuch ---------- */
   function mountCube3(host) {
     host.innerHTML =
-      '<div class="canvas-box"><canvas id="cv-cube" aria-label="Ein Würfel wird in drei kongruente Pyramiden zerlegt"></canvas></div>' +
+      '<div class="canvas-box"><canvas role="img" id="cv-cube" aria-label="Ein Würfel wird in drei kongruente Pyramiden zerlegt"></canvas></div>' +
       '<div class="controls"><label for="cb-t">Auseinanderziehen<input type="range" id="cb-t" min="0" max="100" value="0"></label></div>' +
       '<p class="hint">Alle drei Pyramiden haben ihre Spitze in derselben Würfelecke. Jede hat eine Würfelfläche als Grundfläche und die Kantenlänge a als Höhe.</p>' +
       '<h4 class="sub">Umschüttversuch: Pyramide und Prisma mit gleicher Grundfläche und Höhe</h4>' +
-      '<div class="canvas-box"><canvas id="cv-pour" aria-label="Eine Pyramide wird mehrmals in ein Prisma umgeschüttet"></canvas></div>' +
+      '<div class="canvas-box"><canvas role="img" id="cv-pour" aria-label="Eine Pyramide wird mehrmals in ein Prisma umgeschüttet"></canvas></div>' +
       '<div class="controls"><button class="btn" id="pour">Einmal umschütten</button><button class="btn ghost" id="pour-reset">Leeren</button><span class="hint" id="pour-count">0-mal umgeschüttet</span></div>';
     var cv = document.getElementById("cv-cube"), tR = document.getElementById("cb-t"), cp = document.getElementById("cv-pour");
     var pours = 0, anim = 0, raf = 0;
@@ -2029,7 +2149,7 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
   /* ---------- Animation Station 8: Cavalieri Halbkugel / Zylinder minus Kegel ---------- */
   function mountCavalieri(host) {
     host.innerHTML =
-      '<div class="canvas-box"><canvas id="cv-cav" aria-label="Halbkugel und Zylinder ohne Kegel mit gemeinsamer Schnittebene"></canvas></div>' +
+      '<div class="canvas-box"><canvas role="img" id="cv-cav" aria-label="Halbkugel und Zylinder ohne Kegel mit gemeinsamer Schnittebene"></canvas></div>' +
       '<div class="controls"><label for="cv-y">Schnitthöhe y = <strong class="formula" id="cv-yv">1,5</strong> cm<input type="range" id="cv-y" min="0" max="30" value="15"></label><button class="btn" id="cv-play">Schnitt hochfahren</button></div>' +
       '<div class="readout"><table><thead><tr><th>r = 3 cm</th><th>Schnittfläche</th></tr></thead><tbody>' +
       '<tr><td>Kreis</td><td id="cv-a1"></td></tr><tr><td>Ring</td><td id="cv-a2"></td></tr></tbody></table></div>' +
@@ -2088,12 +2208,12 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
   function mountSpherePyr(host) {
     var NS = [8, 12, 16, 24, 32, 64];
     host.innerHTML =
-      '<div class="canvas-box"><canvas id="cv-sp" aria-label="Schnitt durch eine Kugel, die in schmale Pyramiden zerlegt ist"></canvas></div>' +
+      '<div class="canvas-box"><canvas role="img" id="cv-sp" aria-label="Schnitt durch eine Kugel, die in schmale Pyramiden zerlegt ist"></canvas></div>' +
       '<div class="controls"><label for="sp-n">Anzahl n = <strong class="formula" id="sp-nv">12</strong><input type="range" id="sp-n" min="0" max="' + (NS.length - 1) + '" value="1"></label>' +
       '<label for="sp-t">Pyramide herausziehen<input type="range" id="sp-t" min="0" max="100" value="60"></label></div>' +
       '<p class="hint">Schnitt durch die Mitte der Kugel. Je mehr Stücke, desto genauer ist jede Höhe gleich r und desto flacher die Grundfläche.</p>' +
       '<h4 class="sub">Orangen-Experiment: Wie viele Großkreise bedeckt die Schale?</h4>' +
-      '<div class="canvas-box"><canvas id="cv-or" aria-label="Die Schale einer Orange füllt vier Kreise mit dem Radius der Orange"></canvas></div>' +
+      '<div class="canvas-box"><canvas role="img" id="cv-or" aria-label="Die Schale einer Orange füllt vier Kreise mit dem Radius der Orange"></canvas></div>' +
       '<div class="controls"><label for="or-t">Schale abwickeln<input type="range" id="or-t" min="0" max="100" value="0"></label><button class="btn" id="or-play">Abschälen</button></div>' +
       '<p class="hint">Die Schale wird in 16 Stücke geschnitten, abgeschält und flach in Kreise mit dem Radius der Orange gelegt.</p>';
     var cv = document.getElementById("cv-sp"), nR = document.getElementById("sp-n"), tR = document.getElementById("sp-t");
@@ -2203,7 +2323,7 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
     var mode = "silo";
     host.innerHTML =
       '<div class="step-nav" role="group" aria-label="Körper wählen"><button class="btn" data-m="silo">Silo</button><button class="btn ghost" data-m="eis">Eiswaffel</button><button class="btn ghost" data-m="bohr">Würfel mit Bohrung</button></div>' +
-      '<div class="canvas-box"><canvas id="cv-comp" aria-label="Zusammengesetzter Körper in der Vorderansicht"></canvas></div>' +
+      '<div class="canvas-box"><canvas role="img" id="cv-comp" aria-label="Zusammengesetzter Körper in der Vorderansicht"></canvas></div>' +
       '<div class="controls"><label for="cp-r">Radius r = <strong class="formula" id="cp-rv">3</strong> <span id="cp-ru">m</span><input type="range" id="cp-r" min="2" max="8" value="6"></label>' +
       '<label for="cp-h" id="cp-hl">Höhe h = <strong class="formula" id="cp-hv">10</strong> <span id="cp-hu">m</span><input type="range" id="cp-h" min="4" max="14" value="10"></label></div>' +
       '<div class="readout"><table><thead><tr><th>Teil</th><th>Volumen</th></tr></thead><tbody id="cp-tab"></tbody></table></div>' +

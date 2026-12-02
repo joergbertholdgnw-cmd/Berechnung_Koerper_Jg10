@@ -431,6 +431,24 @@
     th { background: var(--wash); }
     footer { padding: 0 0 2rem; color: var(--muted); font-size: .9rem; }
 
+    .hero-link {
+      max-width: 760px;
+      margin-top: 1.2rem;
+      padding: .7rem .9rem;
+      border-left: 4px solid #bce7fa;
+      background: rgb(255 255 255 / 10%);
+      color: #fff;
+      font-size: .98rem;
+    }
+    .hero-link a { color: #fff; font-weight: 700; }
+    .crosslink { margin: .2rem 0 .8rem; color: var(--muted); font-size: .95rem; }
+    .crosslink a { color: var(--blue); font-weight: 600; }
+    @media (max-width: 700px) {
+      nav ul { flex-wrap: wrap; min-width: 0; }
+      nav { overflow-x: visible; }
+      nav a { padding: .45rem .6rem; }
+    }
+
     @media (max-width: 700px) {
       .grid { grid-template-columns: 1fr; }
       .steps { grid-template-columns: 1fr; }
@@ -445,6 +463,8 @@
       .hero, main, footer { width: 100%; }
       .eyebrow, .hero p:last-of-type, .hero-badges span { color: var(--ink); }
       .hero-badges span { border-color: var(--line); }
+      .hero-link { color: var(--ink); background: none; border-color: var(--line); }
+      .hero-link a { color: var(--ink); }
       nav { position: static; overflow: visible; box-shadow: none; }
       nav ul { flex-wrap: wrap; width: 100%; }
       nav a { padding: .2rem .4rem; font-size: .78rem; }
@@ -469,6 +489,7 @@
       <div class="hero-badges" aria-label="Lernziele">
         <span>Formeln verstehen</span><span>Skizzen lesen</span><span>Volumen berechnen</span><span>Einheiten beachten</span>
       </div>
+      <div class="hero-link"><strong>So gehören die beiden Seiten zusammen:</strong> Auf der <a href="index.html">Lernseite „Kreis und Körper“</a> erarbeitest du die Formeln Schritt für Schritt in Stationen. Diese Seite ist dein Nachschlagewerk mit Formelübersicht, weiteren Übungen und Druckversion.</div>
     </div>
   </header>
 
@@ -476,8 +497,8 @@
     <ul>
       <li><a href="#start">Wiederholung</a></li>
       <li><a href="#zylinder">Zylinder</a></li>
-      <li><a href="#kegel">Kegel</a></li>
       <li><a href="#pyramide">Pyramide</a></li>
+      <li><a href="#kegel">Kegel</a></li>
       <li><a href="#stumpf">Pyramidenstumpf</a></li>
       <li><a href="#kugel">Kugel</a></li>
       <li><a href="#ueberblick">Formelübersicht</a></li>
@@ -487,6 +508,7 @@
   <main>
     <section id="start" aria-labelledby="title-start">
       <h2 id="title-start"><span class="section-number">1</span>Start: Quader und Würfel wiederholen</h2>
+      <p class="crosslink">Erarbeitung: <a href="index.html#s0">Lernseite, Station 0: Startcheck</a></p>
       <p class="lead">Ein Volumen gibt an, wie viel Raum ein Körper einnimmt. Es wird in Kubikeinheiten angegeben, zum Beispiel cm³ oder m³. Die Oberfläche ist die Summe der Flächen aller Seiten.</p>
       <div class="grid">
         <article class="panel">
@@ -539,6 +561,7 @@
 
     <section id="zylinder" aria-labelledby="title-zylinder">
       <h2 id="title-zylinder"><span class="section-number">2</span>Kreiszylinder</h2>
+      <p class="crosslink">Erarbeitung: <a href="index.html#s4">Lernseite, Station 4 und 5: Zylinder</a></p>
       <div class="grid">
         <article class="panel">
           <h3>So ist der Zylinder aufgebaut</h3>
@@ -558,7 +581,7 @@
           <div class="formula">G = πr²</div>
           <div class="formula">V = G · h = πr²h</div>
           <p>Der <strong>Mantel</strong> ist die gekrümmte Seitenfläche ohne Deck- und Grundkreis. Beim Abwickeln wird er zu einem Rechteck mit den Seiten <strong>h</strong> und dem Grundkreisumfang <strong>2πr</strong>. Daher gilt <strong>M = 2πrh</strong>. Für die ganze Oberfläche kommen beide Kreisflächen dazu: <strong>O = 2πr² + M = 2πr² + 2πrh</strong>.</p>
-          <p class="note"><strong>Merke:</strong> Der Durchmesser ist d = 2r. Setze für π, falls nicht anders verlangt, π ≈ 3,14 ein.</p>
+          <p class="note"><strong>Merke:</strong> Der Durchmesser ist d = 2r. Rechne mit der π-Taste des Taschenrechners und runde erst das Endergebnis. Für einen Überschlag im Kopf genügt π ≈ 3.</p>
         </article>
         <div class="tasks">
           <h3>Verständnis-Check</h3>
@@ -581,7 +604,7 @@
       <article class="animation" data-animation="zylinder" aria-labelledby="zylinder-animation-title">
         <h3 id="zylinder-animation-title">Animation: Drei Kegelfüllungen im Zylinder</h3>
         <p class="learning-goal"><strong>Lernziel:</strong> Ich kann den Zusammenhang zwischen Zylinder- und Kegelvolumen erklären und die Mantelfläche des Zylinders aus seinem Netz bestimmen.</p>
-        <p class="animation-intro">Jede Füllung stammt aus einem Kegel mit derselben Grundfläche G und Höhe h wie der Zylinder. Klicke dich Schritt für Schritt durch den Füllversuch.</p>
+        <p class="animation-intro">Vorgriff: Den Kegel lernst du in Abschnitt 4 genauer kennen. Hier genügt: ein spitzer Körper mit Kreis als Grundfläche. Jede Füllung stammt aus einem Kegel mit derselben Grundfläche G und Höhe h wie der Zylinder. Klicke dich Schritt für Schritt durch den Füllversuch.</p>
         <div class="anim-layout">
           <div class="anim-drawing">
             <svg viewBox="0 0 440 230" role="img" aria-labelledby="cylinder-animation-title cylinder-animation-desc">
@@ -648,8 +671,185 @@
       </article>
     </section>
 
+    <section id="pyramide" aria-labelledby="title-pyramide">
+      <h2 id="title-pyramide"><span class="section-number">3</span>Pyramide</h2>
+      <p class="crosslink">Erarbeitung: <a href="index.html#s6">Lernseite, Station 6 und 7: Pyramide und Kegel</a></p>
+      <div class="grid">
+        <article class="panel">
+          <h3>Merkmale und Formeln</h3>
+          <div class="figure">
+            <svg viewBox="0 0 340 245" role="img" aria-labelledby="pyr-title pyr-desc">
+              <title id="pyr-title">Viereckige Pyramide mit Grundkante a und Höhe h</title>
+              <desc id="pyr-desc">Eine Pyramide mit quadratischer Grundfläche. Die Höhe h verläuft senkrecht von der Spitze zum Mittelpunkt der Grundfläche.</desc>
+              <path class="shape" d="M75 164 L190 164 L244 195 L128 195 Z"/>
+              <path class="shape-alt" d="M161 34 L75 164 L190 164 L244 195 Z"/>
+              <path class="edge" d="M161 34 L75 164 M161 34 L190 164 M161 34 L244 195"/>
+              <path class="hidden" d="M161 34 L128 195 M75 164 L128 195"/>
+              <path class="guide" d="M161 34 L161 177"/>
+              <path class="edge" d="M161 177 L190 164"/>
+              <text x="167" y="110">h</text><text x="117" y="216">a</text><text x="177" y="157">G</text>
+            </svg>
+          </div>
+          <p>Eine Pyramide hat eine polygonale Grundfläche. Die Seitenflächen sind Dreiecke, die sich in einer Spitze treffen. Die Höhe <strong>h</strong> ist der senkrechte Abstand der Spitze von der Grundfläche.</p>
+          <p>Für eine quadratische Grundfläche gilt <strong>G = a²</strong>. Allgemein ist G der Flächeninhalt des jeweiligen Grundpolygons.</p>
+          <div class="formula">V = ⅓Gh</div>
+          <p>Die Oberfläche besteht aus der Grundfläche und allen dreieckigen Seitenflächen: <strong>O = G + M</strong>. Für eine <strong>regelmäßige Pyramide</strong> sind alle Seiten-Dreiecke gleich hoch. Bezeichne ihre gemeinsame Seitenhöhe mit <strong>h<sub>s</sub></strong> und den Grundflächenumfang mit <strong>u</strong>. Dann ist <strong>M = ½ · u · h<sub>s</sub></strong>; bei nicht regelmäßigen Pyramiden müssen die einzelnen Dreiecksflächen addiert werden.</p>
+        </article>
+        <article class="panel">
+          <h3>Herleitung: Pyramide im Prisma</h3>
+          <div class="figure">
+            <svg viewBox="0 0 450 248" role="img" aria-labelledby="prism-title prism-desc">
+              <title id="prism-title">Dreiecksprisma mit eingezeichneten Teilungskanten</title>
+              <desc id="prism-desc">Die Eckpunkte A, B, C und A-Strich, B-Strich, C-Strich bilden ein Dreiecksprisma. Die inneren Kanten teilen es in die Tetraeder ABCA-Strich, BCA-StrichB-Strich und CA-StrichB-StrichC-Strich.</desc>
+              <path class="fill-blue" d="M42 151 L145 151 L91 69 Z M112 194 L215 194 L161 112 Z"/>
+              <path class="edge" d="M42 151 L112 194 M145 151 L215 194 M91 69 L161 112 M42 151 L145 151 L91 69 Z M112 194 L215 194 L161 112 Z"/>
+              <path class="accent" d="M112 194 L145 151 M112 194 L91 69 M145 151 L161 112"/>
+              <path class="green" d="M91 69 L215 194"/>
+              <circle cx="42" cy="151" r="3" fill="#18324b"/><circle cx="145" cy="151" r="3" fill="#18324b"/><circle cx="91" cy="69" r="3" fill="#18324b"/>
+              <circle cx="112" cy="194" r="3" fill="#18324b"/><circle cx="215" cy="194" r="3" fill="#18324b"/><circle cx="161" cy="112" r="3" fill="#18324b"/>
+              <text x="27" y="168">A</text><text x="147" y="169">B</text><text x="77" y="65">C</text>
+              <text x="97" y="216">A′</text><text x="219" y="210">B′</text><text x="164" y="108">C′</text>
+              <text x="258" y="82">T₁ = ABCA′</text><text x="258" y="112">T₂ = BCA′B′</text><text x="258" y="142">T₃ = CA′B′C′</text>
+              <text x="258" y="184">Prisma: Grundfläche G,</text><text x="258" y="210">Länge h</text>
+            </svg>
+            <figcaption>A, B, C und A′, B′, C′ sind die beiden Dreiecksflächen des Prismas. T₁, T₂, T₃ benennen die drei Teilkörper. Die Skizze zeigt die Zerlegung, nicht ein Gleichheitsargument für die Teilvolumen.</figcaption>
+          </div>
+          <div class="derivation">
+            <h3>Volumen untersuchen: Prisma und Pyramide</h3>
+            <ol class="steps">
+              <li>Vergleiche Pyramide und Prisma mit derselben Grundfläche G und derselben senkrechten Höhe h.</li>
+              <li>Ein Füllversuch mit drei Pyramidenfüllungen zeigt: Zusammen füllen sie das Prisma.</li>
+              <li>Eine Pyramide hat daher ein Drittel des Prismenvolumens: V = ⅓Gh.</li>
+            </ol>
+            <p class="center"><strong>V<sub>Prisma</sub> = Gh &nbsp;⇒&nbsp; V<sub>Pyramide</sub> = ⅓Gh</strong></p>
+          </div>
+          <p class="small">Die Skizze zeigt eine mögliche Zerlegung eines Dreiecksprismas in Tetraeder. Sie veranschaulicht die Körper, beweist aber nicht von selbst, dass die Teilvolumina gleich sind. Der Drittelfaktor wird hier durch den Füllversuch entdeckt; für allgemeine Grundflächen wird die Grundfläche in Dreiecke zerlegt und die Teilvolumina werden addiert.</p>
+        </article>
+      </div>
+      <article class="animation" data-animation="pyramide" aria-labelledby="pyramide-animation-title">
+        <h3 id="pyramide-animation-title">Entdeckanimation: Volumen und Oberfläche</h3>
+        <p class="learning-goal"><strong>Lernziel:</strong> Ich kann die Pyramidenformel aus dem Vergleich mit einem Prisma erklären und die Oberfläche aus Grundfläche und aufgeklappten Dreiecksseiten zusammensetzen.</p>
+        <p class="animation-intro">Gehe die Schritte nacheinander durch. Achte darauf, welche Flächen zur Grundfläche und welche zum Mantel gehören.</p>
+        <div class="anim-layout">
+          <div class="anim-drawing">
+            <svg viewBox="0 0 440 230" role="img" aria-labelledby="pyramide-animation-svg-title pyramide-animation-svg-desc">
+              <title id="pyramide-animation-svg-title">Volumenvergleich und Netz einer regelmäßigen Pyramide</title>
+              <desc id="pyramide-animation-svg-desc">Die ersten Ansichten vergleichen drei Pyramidenfüllungen mit einem Prisma. Die letzte Ansicht zeigt das Netz einer regelmäßigen quadratischen Pyramide mit Grundkante a und senkrechter Seitenhöhe hₛ.</desc>
+              <g data-step="0">
+                <path class="blue-fill" d="M35 145 L120 145 L160 174 L75 174 Z M35 55 L120 55 L120 145 L35 145 Z M120 55 L160 84 L160 174 L120 145 Z"/>
+                <path class="orange-fill" d="M276 54 L227 148 L328 148 Z"/><path class="edge" d="M276 54 L227 148 M276 54 L328 148"/>
+                <text x="52" y="207">Prisma: V = G · h</text><text x="245" y="207">Pyramide</text><text x="52" y="226">G = Grundfläche, h = senkrechte Höhe</text>
+              </g>
+              <g data-step="1" hidden>
+                <path class="blue-fill" d="M42 151 L145 151 L91 69 Z M112 194 L215 194 L161 112 Z"/>
+                <path class="edge" d="M42 151 L112 194 M145 151 L215 194 M91 69 L161 112 M42 151 L145 151 L91 69 Z M112 194 L215 194 L161 112 Z"/>
+                <path class="accent" d="M112 194 L145 151 M112 194 L91 69 M145 151 L161 112"/>
+                <path class="green" d="M91 69 L215 194"/>
+                <circle cx="42" cy="151" r="3" fill="#18324b"/><circle cx="145" cy="151" r="3" fill="#18324b"/><circle cx="91" cy="69" r="3" fill="#18324b"/>
+                <circle cx="112" cy="194" r="3" fill="#18324b"/><circle cx="215" cy="194" r="3" fill="#18324b"/><circle cx="161" cy="112" r="3" fill="#18324b"/>
+                <text x="27" y="168">A</text><text x="147" y="169">B</text><text x="77" y="65">C</text>
+                <text x="97" y="216">A′</text><text x="219" y="210">B′</text><text x="164" y="108">C′</text>
+                <text x="258" y="82">T₁ = ABCA′</text><text x="258" y="112">T₂ = BCA′B′</text><text x="258" y="142">T₃ = CA′B′C′</text>
+                <text x="258" y="184">Füllversuch prüft:</text><text x="258" y="210">Volumenverhältnis 1 : 3</text>
+                <text x="40" y="226">Dreiecksprisma: T₁ + T₂ + T₃</text>
+              </g>
+              <g data-step="2" hidden>
+                <path class="orange-fill" d="M48 58 L28 103 L68 103 Z M116 58 L96 103 L136 103 Z M184 58 L164 103 L204 103 Z"/>
+                <path class="edge" d="M48 58 L28 103 L68 103 Z M116 58 L96 103 L136 103 Z M184 58 L164 103 L204 103 Z"/>
+                <text x="45" y="123">1</text><text x="113" y="123">2</text><text x="181" y="123">3</text>
+                <rect class="blue-fill" x="236" y="68" width="58" height="92"/><path class="edge" d="M236 68 L392 68 L392 160 L236 160 Z M294 68 L294 160 M343 68 L343 160"/>
+                <path class="accent" d="M236 48 L392 48"/>
+                <text x="250" y="113">Füllung 1</text><text x="303" y="183">Prisma</text><text x="308" y="42">Länge h</text><text x="245" y="57">Grundfläche G</text>
+              </g>
+              <g data-step="3" hidden>
+                <path class="orange-fill" d="M48 58 L28 103 L68 103 Z M116 58 L96 103 L136 103 Z M184 58 L164 103 L204 103 Z"/>
+                <path class="edge" d="M48 58 L28 103 L68 103 Z M116 58 L96 103 L136 103 Z M184 58 L164 103 L204 103 Z"/>
+                <text x="45" y="123">1</text><text x="113" y="123">2</text><text x="181" y="123">3</text>
+                <rect class="blue-fill" x="236" y="68" width="107" height="92"/><path class="edge" d="M236 68 L392 68 L392 160 L236 160 Z M294 68 L294 160 M343 68 L343 160"/>
+                <path class="accent" d="M236 48 L392 48"/>
+                <text x="249" y="113">Füllung 1 + 2</text><text x="303" y="183">2 von 3 Teilen</text><text x="308" y="42">Länge h</text><text x="245" y="57">Grundfläche G</text>
+              </g>
+              <g data-step="4" hidden>
+                <path class="orange-fill" d="M48 58 L28 103 L68 103 Z M116 58 L96 103 L136 103 Z M184 58 L164 103 L204 103 Z"/>
+                <path class="edge" d="M48 58 L28 103 L68 103 Z M116 58 L96 103 L136 103 Z M184 58 L164 103 L204 103 Z"/>
+                <text x="45" y="123">1</text><text x="113" y="123">2</text><text x="181" y="123">3</text>
+                <rect class="blue-fill" x="236" y="68" width="156" height="92"/><path class="edge" d="M236 68 L392 68 L392 160 L236 160 Z M294 68 L294 160 M343 68 L343 160"/>
+                <path class="accent" d="M236 48 L392 48"/>
+                <text x="253" y="114">voll: G · h</text><text x="259" y="190">V = ⅓Gh</text><text x="308" y="42">Länge h</text><text x="245" y="57">Grundfläche G</text>
+              </g>
+              <g data-step="5" hidden>
+                <path class="orange-fill" d="M180 78 L240 78 L210 38 Z M180 138 L240 138 L210 178 Z M180 78 L180 138 L140 108 Z M240 78 L240 138 L280 108 Z"/>
+                <rect class="blue-fill" x="180" y="78" width="60" height="60"/>
+                <path class="edge" d="M180 78 L240 78 L240 138 L180 138 Z M180 78 L210 38 M240 78 L210 38 M180 138 L210 178 M240 138 L210 178 M180 78 L140 108 M180 138 L140 108 M240 78 L280 108 M240 138 L280 108"/>
+                <path class="accent" d="M210 38 L210 78 M210 71 L217 71 L217 78"/>
+                <text x="207" y="112">G</text><text x="214" y="62">h<tspan baseline-shift="sub" font-size="70%">s</tspan></text><text x="207" y="156">a</text>
+                <text x="298" y="58">Seiten-Dreieck:</text><text x="298" y="83">Aᵢ = ½ aᵢ · h<tspan baseline-shift="sub" font-size="70%">s,i</tspan></text>
+                <text x="298" y="120">regelmäßig:</text><text x="298" y="145">M = ½h<tspan baseline-shift="sub" font-size="70%">s</tspan> · Σaᵢ</text>
+                <text x="298" y="172">u = Σaᵢ</text><text x="298" y="202">M = ½ · u · h<tspan baseline-shift="sub" font-size="70%">s</tspan></text>
+              </g>
+            </svg>
+          </div>
+          <div class="anim-copy" aria-live="polite" data-live>
+            <div class="anim-step" data-step="0"><h4>1. Start beim Prisma</h4><p>Ein Prisma mit Grundfläche G und Höhe h hat das Volumen G · h. Wir vergleichen eine Pyramide mit gleicher Grundfläche und Höhe.</p></div>
+            <div class="anim-step" data-step="1" hidden><h4>2. Drei Pyramidenteile betrachten</h4><p>Die Skizze zeigt eine Zerlegung eines Dreiecksprismas in drei Tetraeder. Sie hilft, den Zusammenhang zu sehen, ist aber kein Beweis dafür, dass ihre Volumina gleich sind.</p></div>
+            <div class="anim-step" data-step="2" hidden><h4>3. Erstes Teil einsetzen</h4><p>Setze gedanklich die erste Füllung in das Prisma ein. Das Gefäß hat überall den Querschnitt G; die Füllung nimmt daher ein Drittel der Prismalänge h ein.</p></div>
+            <div class="anim-step" data-step="3" hidden><h4>4. Zweites Teil einsetzen</h4><p>Eine zweite gleich große Pyramidenfüllung ergänzt das Prisma bis zu zwei Dritteln seiner Länge.</p></div>
+            <div class="anim-step" data-step="4" hidden><h4>5. Drittes Teil ergänzt das Prisma</h4><p>Die dritte gleich große Füllung macht das Prisma voll. Das ist ein Füllversuch mit Volumina, keine passgenaue geometrische Zerlegung der Pyramidenformen.</p><p class="math">V<sub>Pyramide</sub> = ⅓ · V<sub>Prisma</sub> = ⅓Gh</p></div>
+            <div class="anim-step" data-step="5" hidden><h4>6. Mantelnetz und Seitenflächen addieren</h4><p>Im Netz ist jede Seitenfläche ein Dreieck. Für jede einzelne gilt Aᵢ = ½ · aᵢ · h<sub>s,i</sub>, wobei aᵢ eine Grundkante und h<sub>s,i</sub> die dazu senkrechte Seitenhöhe ist. Bei einer regelmäßigen Pyramide sind alle Seitenhöhen gleich h<sub>s</sub>. Deshalb wird M = Σ(½aᵢh<sub>s</sub>) = ½h<sub>s</sub>Σaᵢ. Da Σaᵢ der Grundflächenumfang u ist, folgt M = ½ · u · h<sub>s</sub>. Bei einer nicht regelmäßigen Pyramide müssen die einzelnen Aᵢ berechnet und addiert werden.</p><p class="math">M = Σ(½aᵢh<sub>s,i</sub>); regelmäßig: M = ½ · u · h<sub>s</sub>; O = G + M</p></div>
+            <div class="anim-progress" data-progress></div>
+            <div class="anim-controls"><button type="button" data-previous>Zurück</button><button type="button" data-next>Weiter</button><button type="button" data-replay>Von vorn</button></div>
+          </div>
+        </div>
+        <div class="assembly-task" data-pyramid-builder>
+          <h4>Du bist dran: Fülle das Prisma mit drei Pyramidenteilen</h4>
+          <p>Setze jedes Teil mit einem Klick ein. Jedes Teil steht für eine Pyramidenfüllung mit derselben Grundfläche G und Höhe h. Die Teilflächen im Prisma zeigen gleiche Volumenanteile; die Pyramidenformen werden dabei nicht passgenau ineinandergesteckt.</p>
+          <div class="assembly-controls">
+            <button type="button" data-piece="1" aria-pressed="false">Teil 1 einsetzen</button>
+            <button type="button" data-piece="2" aria-pressed="false">Teil 2 einsetzen</button>
+            <button type="button" data-piece="3" aria-pressed="false">Teil 3 einsetzen</button>
+            <button type="button" data-builder-reset>Von vorn</button>
+          </div>
+          <div class="figure">
+            <svg viewBox="0 0 420 175" role="img" aria-label="Prisma mit drei gleich großen Volumenanteilen, die durch die drei Teile gefüllt werden">
+              <path class="shape" d="M61 48 L336 48 L382 70 L107 70 Z M61 48 L61 137 L336 137 L336 48 M336 48 L382 70 L382 158 L336 137"/>
+              <rect class="prism-cell" data-cell="1" x="62" y="49" width="91" height="87"/>
+              <rect class="prism-cell" data-cell="2" x="153" y="49" width="92" height="87"/>
+              <rect class="prism-cell" data-cell="3" x="245" y="49" width="91" height="87"/>
+              <path class="edge" d="M61 48 L336 48 L382 70 L382 158 L336 137 L61 137 Z M336 48 L336 137 M153 49 L153 136 M245 49 L245 136"/>
+              <text x="86" y="99">Teil 1</text><text x="176" y="99">Teil 2</text><text x="268" y="99">Teil 3</text>
+              <text x="174" y="166">Prisma: Grundfläche G, Höhe h</text>
+            </svg>
+          </div>
+          <p class="assembly-status" data-builder-status aria-live="polite">Noch kein Teil eingesetzt: 0 von 3.</p>
+        </div>
+        <div class="derivation-questions"><h4>Fragen zur Herleitung</h4><ol><li>Wie lässt sich im Füllversuch der Volumenfaktor der Pyramide bestimmen?</li><li>Warum ist die Pyramidenhöhe h die senkrechte Höhe und nicht die schräge Seitenhöhe?</li><li>Wie werden die einzelnen Seitenflächen zur Mantelfläche M addiert?</li><li>Warum darf bei einer regelmäßigen Pyramide die gemeinsame Seitenhöhe h<sub>s</sub> ausgeklammert werden?</li></ol><details><summary>Lösungsideen anzeigen</summary><ol><li>Drei Füllungen einer Pyramide mit Grundfläche G und Höhe h füllen das Prisma. Eine Füllung hat daher ein Drittel des Prismenvolumens.</li><li>Die Höhe in der Volumenformel ist der senkrechte Abstand von der Spitze zur Grundfläche. Eine schräge Seitenhöhe beschreibt eine Dreiecksfläche des Mantels.</li><li>Für jedes Dreieck gilt Aᵢ = ½aᵢh<sub>s,i</sub>. Die Einzelflächen werden addiert: M = Σ(½aᵢh<sub>s,i</sub>).</li><li>Bei einer regelmäßigen Pyramide sind alle Seiten-Dreiecke gleich hoch (h<sub>s,i</sub> = h<sub>s</sub>). Dann ist M = ½h<sub>s</sub>Σaᵢ = ½ · u · h<sub>s</sub>, weil die Summe der Grundkanten der Umfang u ist. Mit der Grundfläche gilt O = G + M.</li></ol></details><p class="question-note"><strong>Bei Fragen:</strong> Notiere sie in deinem Heft, um sie mit deiner Mitschülerin oder deinem Mitschüler und der Lehrkraft zu besprechen. Fragen sind positiv!</p></div>
+      </article>
+      <aside class="source-links" aria-label="Weiterführendes Video zur Pyramide">
+        <h3>Weiterlernen: Pyramide</h3>
+        <ul><li><a href="https://www.youtube.com/watch?v=WnqW6meEPSE" target="_blank" rel="noopener noreferrer">Pyramidenvolumen – Herleitung der Formel (YouTube)</a></li></ul>
+        <p class="source-note">Das Video ergänzt den Füllversuch auf dieser Seite durch eine weitere Erklärung der Volumenformel.</p>
+      </aside>
+      <div class="tasks">
+        <h3>Übungen: Volumen und Oberfläche</h3>
+        <ol>
+          <li>Eine quadratische Pyramide hat a = 6 cm und h = 10 cm. Berechne V.</li>
+          <li>Eine Pyramide hat G = 42 cm² und h = 9 cm. Berechne V.</li>
+          <li>Eine regelmäßige quadratische Pyramide hat a = 8 cm und Seitenhöhe h<sub>s</sub> = 5 cm. Berechne M und O.</li>
+          <li>Eine quadratische Pyramide hat a = 8 cm und V = 192 cm³. Berechne h.</li>
+        </ol>
+        <details><summary>Lösungen anzeigen</summary>
+          <p><strong>1.</strong> V = ⅓ · 36 · 10 = <strong>120 cm³</strong>.</p>
+          <p><strong>2.</strong> V = ⅓ · 42 · 9 = <strong>126 cm³</strong>.</p>
+          <p><strong>3.</strong> M = 4 · (½ · 8 · 5) = 80 cm²; O = 64 + 80 = <strong>144 cm²</strong>.</p>
+          <p><strong>4.</strong> 192 = ⅓ · 64 · h, also <strong>h = 9 cm</strong>.</p>
+        </details>
+        <fieldset class="self-check"><legend>Meine Einschätzung</legend><p>Wie sicher fühlst du dich mit der Herleitung und den Rechnungen?</p><div class="self-check-options"><label><input type="radio" name="selbst-pyramide" value="fragen"> Ich habe noch Fragen.</label><label><input type="radio" name="selbst-pyramide" value="verstanden"> Ich habe den Inhalt gut verstanden.</label></div></fieldset>
+      </div>
+    </section>
+
     <section id="kegel" aria-labelledby="title-kegel">
-      <h2 id="title-kegel"><span class="section-number">3</span>Kreiskegel</h2>
+      <h2 id="title-kegel"><span class="section-number">4</span>Kreiskegel</h2>
+      <p class="crosslink">Erarbeitung: <a href="index.html#s6">Lernseite, Station 6 und 7: Pyramide und Kegel</a></p>
       <div class="grid">
         <article class="panel">
           <h3>Bestandteile des Kegels</h3>
@@ -784,183 +984,9 @@
       </div>
     </section>
 
-    <section id="pyramide" aria-labelledby="title-pyramide">
-      <h2 id="title-pyramide"><span class="section-number">4</span>Pyramide</h2>
-      <div class="grid">
-        <article class="panel">
-          <h3>Merkmale und Formeln</h3>
-          <div class="figure">
-            <svg viewBox="0 0 340 245" role="img" aria-labelledby="pyr-title pyr-desc">
-              <title id="pyr-title">Viereckige Pyramide mit Grundkante a und Höhe h</title>
-              <desc id="pyr-desc">Eine Pyramide mit quadratischer Grundfläche. Die Höhe h verläuft senkrecht von der Spitze zum Mittelpunkt der Grundfläche.</desc>
-              <path class="shape" d="M75 164 L190 164 L244 195 L128 195 Z"/>
-              <path class="shape-alt" d="M161 34 L75 164 L190 164 L244 195 Z"/>
-              <path class="edge" d="M161 34 L75 164 M161 34 L190 164 M161 34 L244 195"/>
-              <path class="hidden" d="M161 34 L128 195 M75 164 L128 195"/>
-              <path class="guide" d="M161 34 L161 177"/>
-              <path class="edge" d="M161 177 L190 164"/>
-              <text x="167" y="110">h</text><text x="117" y="216">a</text><text x="177" y="157">G</text>
-            </svg>
-          </div>
-          <p>Eine Pyramide hat eine polygonale Grundfläche. Die Seitenflächen sind Dreiecke, die sich in einer Spitze treffen. Die Höhe <strong>h</strong> ist der senkrechte Abstand der Spitze von der Grundfläche.</p>
-          <p>Für eine quadratische Grundfläche gilt <strong>G = a²</strong>. Allgemein ist G der Flächeninhalt des jeweiligen Grundpolygons.</p>
-          <div class="formula">V = ⅓Gh</div>
-          <p>Die Oberfläche besteht aus der Grundfläche und allen dreieckigen Seitenflächen: <strong>O = G + M</strong>. Für eine <strong>regelmäßige Pyramide</strong> sind alle Seiten-Dreiecke gleich hoch. Bezeichne ihre gemeinsame Seitenhöhe mit <strong>l</strong> und den Grundflächenumfang mit <strong>p</strong>. Dann ist <strong>M = ½pl</strong>; bei nicht regelmäßigen Pyramiden müssen die einzelnen Dreiecksflächen addiert werden.</p>
-        </article>
-        <article class="panel">
-          <h3>Herleitung: Pyramide im Prisma</h3>
-          <div class="figure">
-            <svg viewBox="0 0 450 248" role="img" aria-labelledby="prism-title prism-desc">
-              <title id="prism-title">Dreiecksprisma mit eingezeichneten Teilungskanten</title>
-              <desc id="prism-desc">Die Eckpunkte A, B, C und A-Strich, B-Strich, C-Strich bilden ein Dreiecksprisma. Die inneren Kanten teilen es in die Tetraeder ABCA-Strich, BCA-StrichB-Strich und CA-StrichB-StrichC-Strich.</desc>
-              <path class="fill-blue" d="M42 151 L145 151 L91 69 Z M112 194 L215 194 L161 112 Z"/>
-              <path class="edge" d="M42 151 L112 194 M145 151 L215 194 M91 69 L161 112 M42 151 L145 151 L91 69 Z M112 194 L215 194 L161 112 Z"/>
-              <path class="accent" d="M112 194 L145 151 M112 194 L91 69 M145 151 L161 112"/>
-              <path class="green" d="M91 69 L215 194"/>
-              <circle cx="42" cy="151" r="3" fill="#18324b"/><circle cx="145" cy="151" r="3" fill="#18324b"/><circle cx="91" cy="69" r="3" fill="#18324b"/>
-              <circle cx="112" cy="194" r="3" fill="#18324b"/><circle cx="215" cy="194" r="3" fill="#18324b"/><circle cx="161" cy="112" r="3" fill="#18324b"/>
-              <text x="27" y="168">A</text><text x="147" y="169">B</text><text x="77" y="65">C</text>
-              <text x="97" y="216">A′</text><text x="219" y="210">B′</text><text x="164" y="108">C′</text>
-              <text x="258" y="82">T₁ = ABCA′</text><text x="258" y="112">T₂ = BCA′B′</text><text x="258" y="142">T₃ = CA′B′C′</text>
-              <text x="258" y="184">Prisma: Grundfläche G,</text><text x="258" y="210">Länge h</text>
-            </svg>
-            <figcaption>A, B, C und A′, B′, C′ sind die beiden Dreiecksflächen des Prismas. T₁, T₂, T₃ benennen die drei Teilkörper. Die Skizze zeigt die Zerlegung, nicht ein Gleichheitsargument für die Teilvolumen.</figcaption>
-          </div>
-          <div class="derivation">
-            <h3>Volumen untersuchen: Prisma und Pyramide</h3>
-            <ol class="steps">
-              <li>Vergleiche Pyramide und Prisma mit derselben Grundfläche G und derselben senkrechten Höhe h.</li>
-              <li>Ein Füllversuch mit drei Pyramidenfüllungen zeigt: Zusammen füllen sie das Prisma.</li>
-              <li>Eine Pyramide hat daher ein Drittel des Prismenvolumens: V = ⅓Gh.</li>
-            </ol>
-            <p class="center"><strong>V<sub>Prisma</sub> = Gh &nbsp;⇒&nbsp; V<sub>Pyramide</sub> = ⅓Gh</strong></p>
-          </div>
-          <p class="small">Die Skizze zeigt eine mögliche Zerlegung eines Dreiecksprismas in Tetraeder. Sie veranschaulicht die Körper, beweist aber nicht von selbst, dass die Teilvolumina gleich sind. Der Drittelfaktor wird hier durch den Füllversuch entdeckt; für allgemeine Grundflächen wird die Grundfläche in Dreiecke zerlegt und die Teilvolumina werden addiert.</p>
-        </article>
-      </div>
-      <article class="animation" data-animation="pyramide" aria-labelledby="pyramide-animation-title">
-        <h3 id="pyramide-animation-title">Entdeckanimation: Volumen und Oberfläche</h3>
-        <p class="learning-goal"><strong>Lernziel:</strong> Ich kann die Pyramidenformel aus dem Vergleich mit einem Prisma erklären und die Oberfläche aus Grundfläche und aufgeklappten Dreiecksseiten zusammensetzen.</p>
-        <p class="animation-intro">Gehe die Schritte nacheinander durch. Achte darauf, welche Flächen zur Grundfläche und welche zum Mantel gehören.</p>
-        <div class="anim-layout">
-          <div class="anim-drawing">
-            <svg viewBox="0 0 440 230" role="img" aria-labelledby="pyramide-animation-svg-title pyramide-animation-svg-desc">
-              <title id="pyramide-animation-svg-title">Volumenvergleich und Netz einer regelmäßigen Pyramide</title>
-              <desc id="pyramide-animation-svg-desc">Die ersten Ansichten vergleichen drei Pyramidenfüllungen mit einem Prisma. Die letzte Ansicht zeigt das Netz einer regelmäßigen quadratischen Pyramide mit Grundkante a und senkrechter Seitenhöhe l.</desc>
-              <g data-step="0">
-                <path class="blue-fill" d="M35 145 L120 145 L160 174 L75 174 Z M35 55 L120 55 L120 145 L35 145 Z M120 55 L160 84 L160 174 L120 145 Z"/>
-                <path class="orange-fill" d="M276 54 L227 148 L328 148 Z"/><path class="edge" d="M276 54 L227 148 M276 54 L328 148"/>
-                <text x="52" y="207">Prisma: V = G · h</text><text x="245" y="207">Pyramide</text><text x="52" y="226">G = Grundfläche, h = senkrechte Höhe</text>
-              </g>
-              <g data-step="1" hidden>
-                <path class="blue-fill" d="M42 151 L145 151 L91 69 Z M112 194 L215 194 L161 112 Z"/>
-                <path class="edge" d="M42 151 L112 194 M145 151 L215 194 M91 69 L161 112 M42 151 L145 151 L91 69 Z M112 194 L215 194 L161 112 Z"/>
-                <path class="accent" d="M112 194 L145 151 M112 194 L91 69 M145 151 L161 112"/>
-                <path class="green" d="M91 69 L215 194"/>
-                <circle cx="42" cy="151" r="3" fill="#18324b"/><circle cx="145" cy="151" r="3" fill="#18324b"/><circle cx="91" cy="69" r="3" fill="#18324b"/>
-                <circle cx="112" cy="194" r="3" fill="#18324b"/><circle cx="215" cy="194" r="3" fill="#18324b"/><circle cx="161" cy="112" r="3" fill="#18324b"/>
-                <text x="27" y="168">A</text><text x="147" y="169">B</text><text x="77" y="65">C</text>
-                <text x="97" y="216">A′</text><text x="219" y="210">B′</text><text x="164" y="108">C′</text>
-                <text x="258" y="82">T₁ = ABCA′</text><text x="258" y="112">T₂ = BCA′B′</text><text x="258" y="142">T₃ = CA′B′C′</text>
-                <text x="258" y="184">Füllversuch prüft:</text><text x="258" y="210">Volumenverhältnis 1 : 3</text>
-                <text x="40" y="226">Dreiecksprisma: T₁ + T₂ + T₃</text>
-              </g>
-              <g data-step="2" hidden>
-                <path class="orange-fill" d="M48 58 L28 103 L68 103 Z M116 58 L96 103 L136 103 Z M184 58 L164 103 L204 103 Z"/>
-                <path class="edge" d="M48 58 L28 103 L68 103 Z M116 58 L96 103 L136 103 Z M184 58 L164 103 L204 103 Z"/>
-                <text x="45" y="123">1</text><text x="113" y="123">2</text><text x="181" y="123">3</text>
-                <rect class="blue-fill" x="236" y="68" width="58" height="92"/><path class="edge" d="M236 68 L392 68 L392 160 L236 160 Z M294 68 L294 160 M343 68 L343 160"/>
-                <path class="accent" d="M236 48 L392 48"/>
-                <text x="250" y="113">Füllung 1</text><text x="303" y="183">Prisma</text><text x="308" y="42">Länge h</text><text x="245" y="57">Grundfläche G</text>
-              </g>
-              <g data-step="3" hidden>
-                <path class="orange-fill" d="M48 58 L28 103 L68 103 Z M116 58 L96 103 L136 103 Z M184 58 L164 103 L204 103 Z"/>
-                <path class="edge" d="M48 58 L28 103 L68 103 Z M116 58 L96 103 L136 103 Z M184 58 L164 103 L204 103 Z"/>
-                <text x="45" y="123">1</text><text x="113" y="123">2</text><text x="181" y="123">3</text>
-                <rect class="blue-fill" x="236" y="68" width="107" height="92"/><path class="edge" d="M236 68 L392 68 L392 160 L236 160 Z M294 68 L294 160 M343 68 L343 160"/>
-                <path class="accent" d="M236 48 L392 48"/>
-                <text x="249" y="113">Füllung 1 + 2</text><text x="303" y="183">2 von 3 Teilen</text><text x="308" y="42">Länge h</text><text x="245" y="57">Grundfläche G</text>
-              </g>
-              <g data-step="4" hidden>
-                <path class="orange-fill" d="M48 58 L28 103 L68 103 Z M116 58 L96 103 L136 103 Z M184 58 L164 103 L204 103 Z"/>
-                <path class="edge" d="M48 58 L28 103 L68 103 Z M116 58 L96 103 L136 103 Z M184 58 L164 103 L204 103 Z"/>
-                <text x="45" y="123">1</text><text x="113" y="123">2</text><text x="181" y="123">3</text>
-                <rect class="blue-fill" x="236" y="68" width="156" height="92"/><path class="edge" d="M236 68 L392 68 L392 160 L236 160 Z M294 68 L294 160 M343 68 L343 160"/>
-                <path class="accent" d="M236 48 L392 48"/>
-                <text x="253" y="114">voll: G · h</text><text x="259" y="190">V = ⅓Gh</text><text x="308" y="42">Länge h</text><text x="245" y="57">Grundfläche G</text>
-              </g>
-              <g data-step="5" hidden>
-                <path class="orange-fill" d="M180 78 L240 78 L210 38 Z M180 138 L240 138 L210 178 Z M180 78 L180 138 L140 108 Z M240 78 L240 138 L280 108 Z"/>
-                <rect class="blue-fill" x="180" y="78" width="60" height="60"/>
-                <path class="edge" d="M180 78 L240 78 L240 138 L180 138 Z M180 78 L210 38 M240 78 L210 38 M180 138 L210 178 M240 138 L210 178 M180 78 L140 108 M180 138 L140 108 M240 78 L280 108 M240 138 L280 108"/>
-                <path class="accent" d="M210 38 L210 78 M210 71 L217 71 L217 78"/>
-                <text x="207" y="112">G</text><text x="214" y="62">l</text><text x="207" y="156">a</text>
-                <text x="298" y="58">Seiten-Dreieck:</text><text x="298" y="83">Aᵢ = ½ aᵢ · lᵢ</text>
-                <text x="298" y="120">regelmäßig:</text><text x="298" y="145">M = ½l · Σaᵢ</text>
-                <text x="298" y="172">p = Σaᵢ</text><text x="298" y="202">M = ½pl</text>
-              </g>
-            </svg>
-          </div>
-          <div class="anim-copy" aria-live="polite" data-live>
-            <div class="anim-step" data-step="0"><h4>1. Start beim Prisma</h4><p>Ein Prisma mit Grundfläche G und Höhe h hat das Volumen G · h. Wir vergleichen eine Pyramide mit gleicher Grundfläche und Höhe.</p></div>
-            <div class="anim-step" data-step="1" hidden><h4>2. Drei Pyramidenteile betrachten</h4><p>Die Skizze zeigt eine Zerlegung eines Dreiecksprismas in drei Tetraeder. Sie hilft, den Zusammenhang zu sehen, ist aber kein Beweis dafür, dass ihre Volumina gleich sind.</p></div>
-            <div class="anim-step" data-step="2" hidden><h4>3. Erstes Teil einsetzen</h4><p>Setze gedanklich die erste Füllung in das Prisma ein. Das Gefäß hat überall den Querschnitt G; die Füllung nimmt daher ein Drittel der Prismalänge h ein.</p></div>
-            <div class="anim-step" data-step="3" hidden><h4>4. Zweites Teil einsetzen</h4><p>Eine zweite gleich große Pyramidenfüllung ergänzt das Prisma bis zu zwei Dritteln seiner Länge.</p></div>
-            <div class="anim-step" data-step="4" hidden><h4>5. Drittes Teil ergänzt das Prisma</h4><p>Die dritte gleich große Füllung macht das Prisma voll. Das ist ein Füllversuch mit Volumina, keine passgenaue geometrische Zerlegung der Pyramidenformen.</p><p class="math">V<sub>Pyramide</sub> = ⅓ · V<sub>Prisma</sub> = ⅓Gh</p></div>
-            <div class="anim-step" data-step="5" hidden><h4>6. Mantelnetz und Seitenflächen addieren</h4><p>Im Netz ist jede Seitenfläche ein Dreieck. Für jede einzelne gilt Aᵢ = ½ · aᵢ · lᵢ, wobei aᵢ eine Grundkante und lᵢ die dazu senkrechte Seitenhöhe ist. Bei einer regelmäßigen Pyramide sind alle Seitenhöhen gleich l. Deshalb wird M = Σ(½aᵢl) = ½lΣaᵢ. Da Σaᵢ der Grundflächenumfang p ist, folgt M = ½pl. Bei einer nicht regelmäßigen Pyramide müssen die einzelnen Aᵢ berechnet und addiert werden.</p><p class="math">M = Σ(½aᵢlᵢ); regelmäßig: M = ½pl; O = G + M</p></div>
-            <div class="anim-progress" data-progress></div>
-            <div class="anim-controls"><button type="button" data-previous>Zurück</button><button type="button" data-next>Weiter</button><button type="button" data-replay>Von vorn</button></div>
-          </div>
-        </div>
-        <div class="assembly-task" data-pyramid-builder>
-          <h4>Du bist dran: Fülle das Prisma mit drei Pyramidenteilen</h4>
-          <p>Setze jedes Teil mit einem Klick ein. Jedes Teil steht für eine Pyramidenfüllung mit derselben Grundfläche G und Höhe h. Die Teilflächen im Prisma zeigen gleiche Volumenanteile; die Pyramidenformen werden dabei nicht passgenau ineinandergesteckt.</p>
-          <div class="assembly-controls">
-            <button type="button" data-piece="1" aria-pressed="false">Teil 1 einsetzen</button>
-            <button type="button" data-piece="2" aria-pressed="false">Teil 2 einsetzen</button>
-            <button type="button" data-piece="3" aria-pressed="false">Teil 3 einsetzen</button>
-            <button type="button" data-builder-reset>Von vorn</button>
-          </div>
-          <div class="figure">
-            <svg viewBox="0 0 420 175" role="img" aria-label="Prisma mit drei gleich großen Volumenanteilen, die durch die drei Teile gefüllt werden">
-              <path class="shape" d="M61 48 L336 48 L382 70 L107 70 Z M61 48 L61 137 L336 137 L336 48 M336 48 L382 70 L382 158 L336 137"/>
-              <rect class="prism-cell" data-cell="1" x="62" y="49" width="91" height="87"/>
-              <rect class="prism-cell" data-cell="2" x="153" y="49" width="92" height="87"/>
-              <rect class="prism-cell" data-cell="3" x="245" y="49" width="91" height="87"/>
-              <path class="edge" d="M61 48 L336 48 L382 70 L382 158 L336 137 L61 137 Z M336 48 L336 137 M153 49 L153 136 M245 49 L245 136"/>
-              <text x="86" y="99">Teil 1</text><text x="176" y="99">Teil 2</text><text x="268" y="99">Teil 3</text>
-              <text x="174" y="166">Prisma: Grundfläche G, Höhe h</text>
-            </svg>
-          </div>
-          <p class="assembly-status" data-builder-status aria-live="polite">Noch kein Teil eingesetzt: 0 von 3.</p>
-        </div>
-        <div class="derivation-questions"><h4>Fragen zur Herleitung</h4><ol><li>Wie lässt sich im Füllversuch der Volumenfaktor der Pyramide bestimmen?</li><li>Warum ist die Pyramidenhöhe h die senkrechte Höhe und nicht die schräge Seitenhöhe?</li><li>Wie werden die einzelnen Seitenflächen zur Mantelfläche M addiert?</li><li>Warum darf bei einer regelmäßigen Pyramide die gemeinsame Seitenhöhe l ausgeklammert werden?</li></ol><details><summary>Lösungsideen anzeigen</summary><ol><li>Drei Füllungen einer Pyramide mit Grundfläche G und Höhe h füllen das Prisma. Eine Füllung hat daher ein Drittel des Prismenvolumens.</li><li>Die Höhe in der Volumenformel ist der senkrechte Abstand von der Spitze zur Grundfläche. Eine schräge Seitenhöhe beschreibt eine Dreiecksfläche des Mantels.</li><li>Für jedes Dreieck gilt Aᵢ = ½aᵢlᵢ. Die Einzelflächen werden addiert: M = Σ(½aᵢlᵢ).</li><li>Bei einer regelmäßigen Pyramide sind alle Seiten-Dreiecke gleich hoch (lᵢ = l). Dann ist M = ½lΣaᵢ = ½lp, weil die Summe der Grundkanten der Umfang p ist. Mit der Grundfläche gilt O = G + M.</li></ol></details><p class="question-note"><strong>Bei Fragen:</strong> Notiere sie in deinem Heft, um sie mit deiner Mitschülerin oder deinem Mitschüler und der Lehrkraft zu besprechen. Fragen sind positiv!</p></div>
-      </article>
-      <aside class="source-links" aria-label="Weiterführendes Video zur Pyramide">
-        <h3>Weiterlernen: Pyramide</h3>
-        <ul><li><a href="https://www.youtube.com/watch?v=WnqW6meEPSE" target="_blank" rel="noopener noreferrer">Pyramidenvolumen – Herleitung der Formel (YouTube)</a></li></ul>
-        <p class="source-note">Das Video ergänzt den Füllversuch auf dieser Seite durch eine weitere Erklärung der Volumenformel.</p>
-      </aside>
-      <div class="tasks">
-        <h3>Übungen: Volumen und Oberfläche</h3>
-        <ol>
-          <li>Eine quadratische Pyramide hat a = 6 cm und h = 10 cm. Berechne V.</li>
-          <li>Eine Pyramide hat G = 42 cm² und h = 9 cm. Berechne V.</li>
-          <li>Eine regelmäßige quadratische Pyramide hat a = 8 cm und Seitenhöhe l = 5 cm. Berechne M und O.</li>
-          <li>Eine quadratische Pyramide hat a = 8 cm und V = 192 cm³. Berechne h.</li>
-        </ol>
-        <details><summary>Lösungen anzeigen</summary>
-          <p><strong>1.</strong> V = ⅓ · 36 · 10 = <strong>120 cm³</strong>.</p>
-          <p><strong>2.</strong> V = ⅓ · 42 · 9 = <strong>126 cm³</strong>.</p>
-          <p><strong>3.</strong> M = 4 · (½ · 8 · 5) = 80 cm²; O = 64 + 80 = <strong>144 cm²</strong>.</p>
-          <p><strong>4.</strong> 192 = ⅓ · 64 · h, also <strong>h = 9 cm</strong>.</p>
-        </details>
-        <fieldset class="self-check"><legend>Meine Einschätzung</legend><p>Wie sicher fühlst du dich mit der Herleitung und den Rechnungen?</p><div class="self-check-options"><label><input type="radio" name="selbst-pyramide" value="fragen"> Ich habe noch Fragen.</label><label><input type="radio" name="selbst-pyramide" value="verstanden"> Ich habe den Inhalt gut verstanden.</label></div></fieldset>
-      </div>
-    </section>
-
     <section id="stumpf" aria-labelledby="title-stumpf">
       <h2 id="title-stumpf"><span class="section-number">5</span>Pyramidenstumpf</h2>
+      <p class="crosslink">Zusatzthema für Expertinnen und Experten: Den Pyramidenstumpf gibt es nur auf dieser Seite. Grundlage ist <a href="index.html#s7">Station 7 der Lernseite</a> (Volumen der Pyramide).</p>
       <div class="grid">
         <article class="panel">
           <h3>Was bleibt nach dem Abschneiden?</h3>
@@ -981,7 +1007,7 @@
           <p>Ein Pyramidenstumpf entsteht, wenn eine Pyramide parallel zur Grundfläche abgeschnitten wird. Die <strong>untere Grundfläche</strong> hat den Flächeninhalt G₁, die <strong>obere Grundfläche</strong> G₂; h ist der senkrechte Abstand zwischen ihnen.</p>
           <div class="formula">V = h/3 · (G₁ + √(G₁G₂) + G₂)</div>
           <p>Beim quadratischen Stumpf mit unterer Kantenlänge b und oberer Kantenlänge a gilt G₁ = b² und G₂ = a²; damit <strong>V = h/3 · (a² + ab + b²)</strong>.</p>
-          <p>Oberfläche: <strong>O = G<sub>1</sub> + G<sub>2</sub> + M</strong>. Für den <strong>geraden regelmäßigen</strong> Pyramidenstumpf gilt <strong>M = ½(U₁ + U₂)l</strong>. Dabei ist <strong>U₁</strong> der Umfang der unteren Grundfläche und <strong>U₂</strong> der Umfang der oberen Grundfläche; <strong>l</strong> ist die schräge Seitenhöhe der Trapeze. Die Formel entsteht, indem die Trapezflächen ½ · (untere Kante + obere Kante) · l addiert werden. Bei einem nicht regelmäßigen Stumpf werden die einzelnen Seitenflächen berechnet und addiert.</p>
+          <p>Oberfläche: <strong>O = G<sub>1</sub> + G<sub>2</sub> + M</strong>. Für den <strong>geraden regelmäßigen</strong> Pyramidenstumpf gilt <strong>M = ½(u₁ + u₂) · h<sub>s</sub></strong>. Dabei ist <strong>u₁</strong> der Umfang der unteren Grundfläche und <strong>u₂</strong> der Umfang der oberen Grundfläche; <strong>h<sub>s</sub></strong> ist die schräge Seitenhöhe der Trapeze. Die Formel entsteht, indem die Trapezflächen ½ · (untere Kante + obere Kante) · h<sub>s</sub> addiert werden. Bei einem nicht regelmäßigen Stumpf werden die einzelnen Seitenflächen berechnet und addiert.</p>
           <div class="warning"><strong>Achtung:</strong> h ist der senkrechte Abstand der beiden Grundflächen, nicht die schräge Seitenhöhe.</div>
           <h3>Warum sind die Pyramiden ähnlich? Strahlensatz</h3>
           <p>Der Schnitt ist parallel zur Grundfläche. So entstehen ein kleines und ein großes ähnliches Dreieck. Entsprechende Seiten und Höhen stehen im gleichen Verhältnis.</p>
@@ -1020,7 +1046,7 @@
               <g data-step="5" hidden><rect class="blue-fill" x="38" y="42" width="364" height="145" rx="12"/><text x="61" y="85">1 − k³ = (1 − k)(1 + k + k²)</text><text x="61" y="133">V = hG₁/3 · (1 + k + k²)</text></g>
               <g data-step="6" hidden><rect class="green-fill" x="25" y="37" width="390" height="158" rx="12"/><text x="48" y="82">G₁k = √(G₁G₂)</text><text x="48" y="122">G₁k² = G₂</text><text x="48" y="162">V = h/3 · (G₁ + √(G₁G₂) + G₂)</text></g>
               <g data-step="7" hidden><path class="blue-fill" d="M172 75 L268 75 L268 165 L172 165 Z"/><path class="orange-fill" d="M172 75 L220 28 L268 75 Z M172 165 L220 212 L268 165 Z M172 75 L127 120 L172 165 Z M268 75 L313 120 L268 165 Z"/><path class="edge" d="M172 75 L220 28 L268 75 M172 165 L220 212 L268 165 M172 75 L127 120 L172 165 M268 75 L313 120 L268 165"/><text x="161" y="125">Netz: 2 Grundflächen + Trapeze</text></g>
-              <g data-step="8" hidden><rect class="orange-fill" x="38" y="48" width="170" height="130" rx="12"/><rect class="blue-fill" x="237" y="48" width="168" height="130" rx="12"/><text x="55" y="94">A Trapez</text><text x="51" y="135">= ½(a+b)l</text><text x="251" y="94">O = G₁ + G₂ + M</text><text x="249" y="135">M = ½(U₁+U₂)l</text></g>
+              <g data-step="8" hidden><rect class="orange-fill" x="38" y="48" width="170" height="130" rx="12"/><rect class="blue-fill" x="237" y="48" width="168" height="130" rx="12"/><text x="55" y="94">A Trapez</text><text x="51" y="135">= ½(a+b)h<tspan baseline-shift="sub" font-size="70%">s</tspan></text><text x="251" y="94">O = G₁ + G₂ + M</text><text x="249" y="135">M = ½(u₁+u₂)h<tspan baseline-shift="sub" font-size="70%">s</tspan></text></g>
             </svg>
           </div>
           <div class="anim-copy" aria-live="polite" data-live>
@@ -1031,12 +1057,12 @@
             <div class="anim-step" data-step="4" hidden><h4>5. In die Volumendifferenz einsetzen</h4><p>Die Flächen ähnlicher Grundrisse verhalten sich wie das Quadrat der Längen: G₂ = k²G₁. Die kleine Pyramide hat Höhe H − h = kH. Setze dies in V = ⅓[G₁H − G₂(H − h)] ein und ersetze H durch h/(1 − k).</p><p class="math">V = hG₁/3 · (1 − k³)/(1 − k)</p></div>
             <div class="anim-step" data-step="5" hidden><h4>6. Bruch vereinfachen</h4><p>Nutze die Zerlegung der Differenz von Kuben: 1 − k³ = (1 − k)(1 + k + k²). Der Faktor 1 − k kürzt sich.</p><p class="math">V = hG₁/3 · (1 + k + k²)</p></div>
             <div class="anim-step" data-step="6" hidden><h4>7. Mit den Grundflächen schreiben</h4><p>Aus k = √(G₂/G₁) folgt G₁k = √(G₁G₂); außerdem ist G₁k² = G₂.</p><p class="math">V = h/3 · (G₁ + √(G₁G₂) + G₂)</p></div>
-            <div class="anim-step" data-step="7" hidden><h4>8. Oberfläche abwickeln</h4><p>Beim geraden regelmäßigen Pyramidenstumpf besteht der Mantel aus Trapezen. Die Grundkanten der Trapeze bilden unten zusammen den Umfang U₁ und oben den Umfang U₂. Zur Oberfläche gehören zusätzlich die beiden parallelen Grundflächen.</p></div>
-            <div class="anim-step" data-step="8" hidden><h4>9. Trapezflächen addieren</h4><p>Für jedes Trapez gilt Aᵢ = ½(aᵢ + bᵢ)l. Weil beim geraden regelmäßigen Stumpf alle Trapeze dieselbe schräge Höhe l haben, kann l ausgeklammert werden. U₁ ist der Umfang der unteren Grundfläche, U₂ der Umfang der oberen Grundfläche. Die schräge Seitenhöhe l ist nicht die senkrechte Stumpfhöhe h.</p><p class="math">M = ΣAᵢ = ½(U₁ + U₂)l &nbsp;⇒&nbsp; O = G₁ + G₂ + M</p></div>
+            <div class="anim-step" data-step="7" hidden><h4>8. Oberfläche abwickeln</h4><p>Beim geraden regelmäßigen Pyramidenstumpf besteht der Mantel aus Trapezen. Die Grundkanten der Trapeze bilden unten zusammen den Umfang u₁ und oben den Umfang u₂. Zur Oberfläche gehören zusätzlich die beiden parallelen Grundflächen.</p></div>
+            <div class="anim-step" data-step="8" hidden><h4>9. Trapezflächen addieren</h4><p>Für jedes Trapez gilt Aᵢ = ½(aᵢ + bᵢ) · h<sub>s</sub>. Weil beim geraden regelmäßigen Stumpf alle Trapeze dieselbe schräge Höhe h<sub>s</sub> haben, kann h<sub>s</sub> ausgeklammert werden. u₁ ist der Umfang der unteren Grundfläche, u₂ der Umfang der oberen Grundfläche. Die schräge Seitenhöhe h<sub>s</sub> ist nicht die senkrechte Stumpfhöhe h.</p><p class="math">M = ΣAᵢ = ½(u₁ + u₂) · h<sub>s</sub> &nbsp;⇒&nbsp; O = G₁ + G₂ + M</p></div>
             <div class="anim-progress" data-progress></div><div class="anim-controls"><button type="button" data-previous>Zurück</button><button type="button" data-next>Weiter</button><button type="button" data-replay>Von vorn</button></div>
           </div>
         </div>
-        <div class="derivation-questions"><h4>Fragen zur Herleitung</h4><ol><li>Warum können für das abgeschnittene Stück ebenfalls die Pyramidenformeln verwendet werden?</li><li>Wofür steht √(G₁G₂) in der Volumenformel und wie hängt es mit der Ähnlichkeit zusammen?</li><li>Was bezeichnen U₁ und U₂ in der Mantelflächenformel?</li><li>Welche Höhe wird für die Trapezflächen gebraucht: die senkrechte Stumpfhöhe oder die schräge Seitenhöhe?</li></ol><details><summary>Lösungsideen anzeigen</summary><ol><li>Der Schnitt verläuft parallel zur Grundfläche. Daher ist das abgeschnittene Stück selbst eine kleinere Pyramide, ähnlich zur ganzen Pyramide.</li><li>Der Längenmaßstab der kleinen Pyramide zur großen ist k = √(G₂/G₁). Der mittlere Term ist kG₁ = √(G₁G₂); er entsteht beim Abziehen der beiden Pyramidenvolumina.</li><li>U₁ ist der Umfang der unteren Grundfläche, U₂ der Umfang der oberen Grundfläche. Beim Addieren der Trapezflächen erscheinen genau diese beiden Kantensummen.</li><li>Für den Flächeninhalt der Seiten-Trapeze braucht man deren schräge Seitenhöhe l. Die senkrechte Stumpfhöhe h wird dagegen in der Volumenformel verwendet.</li></ol></details><p class="question-note"><strong>Bei Fragen:</strong> Notiere sie in deinem Heft, um sie mit deiner Mitschülerin oder deinem Mitschüler und der Lehrkraft zu besprechen. Fragen sind positiv!</p></div>
+        <div class="derivation-questions"><h4>Fragen zur Herleitung</h4><ol><li>Warum können für das abgeschnittene Stück ebenfalls die Pyramidenformeln verwendet werden?</li><li>Wofür steht √(G₁G₂) in der Volumenformel und wie hängt es mit der Ähnlichkeit zusammen?</li><li>Was bezeichnen u₁ und u₂ in der Mantelflächenformel?</li><li>Welche Höhe wird für die Trapezflächen gebraucht: die senkrechte Stumpfhöhe oder die schräge Seitenhöhe?</li></ol><details><summary>Lösungsideen anzeigen</summary><ol><li>Der Schnitt verläuft parallel zur Grundfläche. Daher ist das abgeschnittene Stück selbst eine kleinere Pyramide, ähnlich zur ganzen Pyramide.</li><li>Der Längenmaßstab der kleinen Pyramide zur großen ist k = √(G₂/G₁). Der mittlere Term ist kG₁ = √(G₁G₂); er entsteht beim Abziehen der beiden Pyramidenvolumina.</li><li>u₁ ist der Umfang der unteren Grundfläche, u₂ der Umfang der oberen Grundfläche. Beim Addieren der Trapezflächen erscheinen genau diese beiden Kantensummen.</li><li>Für den Flächeninhalt der Seiten-Trapeze braucht man deren schräge Seitenhöhe h<sub>s</sub>. Die senkrechte Stumpfhöhe h wird dagegen in der Volumenformel verwendet.</li></ol></details><p class="question-note"><strong>Bei Fragen:</strong> Notiere sie in deinem Heft, um sie mit deiner Mitschülerin oder deinem Mitschüler und der Lehrkraft zu besprechen. Fragen sind positiv!</p></div>
       </article>
       <aside class="source-links" aria-label="Weiterführendes Video zum Pyramidenstumpf">
         <h3>Weiterlernen: Pyramidenstumpf</h3>
@@ -1048,7 +1074,7 @@
         <ol>
           <li>Ein quadratischer Stumpf hat Grundkanten 8 cm und 4 cm sowie h = 6 cm. Berechne V.</li>
           <li>Für einen Stumpf gilt G₁ = 100 cm², G₂ = 25 cm² und h = 9 cm. Berechne V.</li>
-          <li>Ein regelmäßiger quadratischer Stumpf hat untere Kante 10 cm, obere Kante 6 cm und Seitenhöhe l = 5 cm. Berechne M und O.</li>
+          <li>Ein regelmäßiger quadratischer Stumpf hat untere Kante 10 cm, obere Kante 6 cm und Seitenhöhe h<sub>s</sub> = 5 cm. Berechne M und O.</li>
           <li>Ein Stumpf hat G₁ = 144 cm², G₂ = 36 cm² und h = 12 cm. Berechne V.</li>
         </ol>
         <details><summary>Lösungen anzeigen</summary>
@@ -1063,6 +1089,7 @@
 
     <section id="kugel" aria-labelledby="title-kugel">
       <h2 id="title-kugel"><span class="section-number">6</span>Kugel</h2>
+      <p class="crosslink">Erarbeitung: <a href="index.html#s8">Lernseite, Station 8 und 9: Kugel</a></p>
       <div class="grid">
         <article class="panel">
           <h3>Merkmale und Formeln</h3>
@@ -1242,11 +1269,11 @@
             <tr><td>H</td><td>Gesamthöhe der ungekürzten Pyramide im Strahlensatz</td></tr>
             <tr><td>r, d</td><td>Radius und Durchmesser eines Kreises; d = 2r</td></tr>
             <tr><td>s</td><td>Mantellinie des Kegels (schräge Strecke von der Spitze zum Rand)</td></tr>
-            <tr><td>l</td><td>Gemeinsame, zur Grundkante senkrechte Seitenhöhe bei einer regelmäßigen Pyramide bzw. schräge Seitenhöhe der Trapeze beim geraden regelmäßigen Pyramidenstumpf; nicht mit der Körperhöhe h verwechseln</td></tr>
-            <tr><td>p</td><td>Umfang der Grundfläche einer regelmäßigen Pyramide</td></tr>
-            <tr><td>U₁, U₂</td><td>Umfang der unteren bzw. oberen Grundfläche des Pyramidenstumpfs</td></tr>
+            <tr><td>h<sub>s</sub></td><td>Gemeinsame, zur Grundkante senkrechte Seitenhöhe bei einer regelmäßigen Pyramide bzw. schräge Seitenhöhe der Trapeze beim geraden regelmäßigen Pyramidenstumpf; nicht mit der Körperhöhe h verwechseln (gleiche Bezeichnung wie auf der Lernseite)</td></tr>
+            <tr><td>u</td><td>Umfang: beim Kreis u = πd = 2πr, bei der Pyramide der Umfang der Grundfläche</td></tr>
+            <tr><td>u₁, u₂</td><td>Umfang der unteren bzw. oberen Grundfläche des Pyramidenstumpfs</td></tr>
             <tr><td>a, b, c</td><td>Kantenlängen; beim quadratischen Pyramidenstumpf a oben und b unten</td></tr>
-            <tr><td>π</td><td>Kreiszahl (für Näherungen hier 3,14)</td></tr>
+            <tr><td>π</td><td>Kreiszahl π = 3,14159…; gerechnet wird mit der π-Taste, überschlagen mit π ≈ 3</td></tr>
             <tr><td>x</td><td>Höhe eines Querschnitts über dem Boden des Halbkugel-Zylinder-Vergleichs; im passenden Kegel ist zugleich der Querschnittsradius</td></tr>
             <tr><td>z</td><td>Höhe des betrachteten Punktes im Meridianschnitt der Kugel, gemessen vom Mittelpunkt</td></tr>
             <tr><td>ρ</td><td>Radius des Kugelquerschnitts und des flächengleichen Vergleichskreises</td></tr>
@@ -1272,7 +1299,7 @@
   </main>
 
   <footer>
-    <p>Jahrgang 10 · Körperberechnung · Mit „Weiter“ und „Zurück“ durch die Herleitung gehen; Musterlösungen lassen sich nach den Übungen aufklappen. Zum Drucken im Browser „Drucken“ wählen.</p>
+    <p>Jahrgang 10 · Körperberechnung · Mit „Weiter“ und „Zurück“ durch die Herleitung gehen; Musterlösungen lassen sich nach den Übungen aufklappen. Zum Drucken im Browser „Drucken“ wählen. Zurück zur <a href="index.html">Lernseite mit den Stationen</a>.</p>
   </footer>
 <script>
   const learningGoals = {
