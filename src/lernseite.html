@@ -244,6 +244,9 @@ h4.sub { font-family: var(--font-display); font-size: 1rem; font-weight: 600; ma
 /* Video */
 .video { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; text-decoration: none; color: inherit; border: 1px solid var(--line); border-radius: 10px; padding: 14px; background: var(--paper); }
 .video:hover { border-color: var(--accent); }
+.video-load { width: 100%; font: inherit; text-align: left; cursor: pointer; }
+.video-embed.on { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #000; }
+.video-embed.on iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .play { width: 46px; height: 46px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; flex: none; }
 .play::after { content: ""; border-left: 14px solid var(--surface); border-top: 9px solid transparent; border-bottom: 9px solid transparent; margin-left: 4px; }
 .video-text { display: grid; gap: 2px; min-width: 0; flex: 1 1 200px; }
@@ -473,7 +476,7 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
         "<p><strong>Der Grenzprozess.</strong> Je mehr Sektoren du nimmst, desto flacher werden die Bögen und desto genauer wird die Figur ein Rechteck. Probiere es mit dem Regler aus: Bei 64 Sektoren siehst du kaum noch einen Unterschied.</p>",
         "<p><strong>Die Formel.</strong> Für das Rechteck gilt Länge mal Breite:</p><div class=\"result\">A = π · r · r = π · r²</div>"
       ],
-      video: { title: "Kreisfläche – Herleitung der Formel (einfach)", url: "https://www.youtube.com/watch?v=viyy0vDLJvw" },
+      video: { title: "Flächeninhalt des Kreises – Lernvideo", url: "https://www.youtube.com/watch?v=-f156KLe390", embed: "-f156KLe390" },
       quiz: [
         { q: "Warum ist die lange Seite der umgelegten Figur π · r lang?",
           opts: ["Weil sie aus den Bögen der halben Sektoren besteht, also dem halben Kreisumfang.", "Weil π · r der Durchmesser ist.", "Weil man das beim Abmessen so herausbekommt."], correct: 0,
@@ -1011,7 +1014,10 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
     }
     if (c.video) {
       h += '<section class="block"><div class="block-title"><span class="eyebrow">Lernvideo</span><h3>Noch einmal erklärt bekommen</h3></div>' +
-           '<a class="video" href="' + c.video.url + '" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span><span class="video-text"><strong>' + c.video.title + '</strong><span class="hint">Öffnet sich in einem neuen Tab</span></span></a></section>';
+           (c.video.embed
+             ? '<div class="video-embed" id="video-embed"><button class="video video-load" type="button" data-yt="' + c.video.embed + '"><span class="play" aria-hidden="true"></span><span class="video-text"><strong>' + c.video.title + '</strong><span class="hint">Video hier abspielen. Erst nach dem Klick wird es von YouTube geladen (ohne Cookies, über youtube-nocookie.com).</span></span></button></div>' +
+               '<p class="hint"><a href="' + c.video.url + '" target="_blank" rel="noopener">Video stattdessen bei YouTube in einem neuen Tab öffnen</a></p>'
+             : '<a class="video" href="' + c.video.url + '" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span><span class="video-text"><strong>' + c.video.title + '</strong><span class="hint">Öffnet sich in einem neuen Tab</span></span></a>') + '</section>';
     }
     if (c.quiz) {
       h += '<section class="block"><div class="block-title"><span class="eyebrow">' + (id === 0 ? "Selbsttest" : "Kernfragen") + '</span><h3>' + (id === 0 ? "Hast du das Werkzeug parat?" : "Hast du die Idee der Herleitung verstanden?") + '</h3></div><div class="quiz" id="quiz">';
@@ -1062,6 +1068,13 @@ textarea { width: 100%; min-height: 110px; font: inherit; color: var(--ink); bac
     if (c.anim === "cavalieri") stopAnim = mountCavalieri(document.getElementById("anim"));
     if (c.anim === "spherepyr") stopAnim = mountSpherePyr(document.getElementById("anim"));
     if (c.anim === "composite") stopAnim = mountComposite(document.getElementById("anim"));
+    var vl = el.querySelector("[data-yt]");
+    if (vl) vl.addEventListener("click", function () {
+      var box = document.getElementById("video-embed");
+      box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(vl.dataset.yt) + '?autoplay=1&rel=0" title="' + escapeHtml(c.video.title) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+      box.classList.add("on");
+      box.querySelector("iframe").focus();
+    });
     bindSteps(id, c);
     bindQuiz(id, c);
     bindProtocol(id, c);
