@@ -65,6 +65,7 @@ Lernseite (`index.html`) und Zusatzseite (`koerperberechnung.html`) verwenden di
 
 In den Repository-Einstellungen unter *Pages* den Branch `main` und den Ordner `/ (root)` wählen. Die Seite ist dann unter der oben genannten Adresse erreichbar.
 
-## Upload nach gnw-projekte.de/bd
+## Wo die App online ist
 
-Der Workflow `.github/workflows/gnw-projekte.yml` lädt `index.html`, `koerperberechnung.html` und `fonts/` bei jeder Änderung auf `main` per SFTP nach gnw-projekte.de/bd hoch, sofort auch über **Actions → „Nach gnw-projekte.de hochladen“ → Run workflow**. Er braucht die Repository-Secrets `GNW_SFTP_SERVER`, `GNW_SFTP_BENUTZER`, `GNW_SFTP_PASSWORT` und optional `GNW_SFTP_ZIELORDNER`. Fehlen sie, wird der Upload übersprungen.
+- GitHub Pages: <https://joergbertholdgnw-cmd.github.io/Berechnung_Koerper_Jg10/>
+- mathe-koenner.de/kreis-und-koerper/ und gnw-projekte.de/bd/kreis-und-koerper/ (derselbe Webspace). Dorthin kommt die App über das Repository `mathe-koenner`: nachts automatisch oder sofort über dessen Workflow „Website veröffentlichen“.
