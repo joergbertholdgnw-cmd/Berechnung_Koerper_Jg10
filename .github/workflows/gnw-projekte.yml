@@ -10,8 +10,6 @@
 name: Nach gnw-projekte.de hochladen
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 concurrency:
@@ -45,31 +43,23 @@ jobs:
         if: steps.pruefen.outputs.ok == 'ja'
         run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
 
-      - name: Hochladen
+      - name: Aufräumen und abgleichen
         if: steps.pruefen.outputs.ok == 'ja'
         run: |
-          set -euo pipefail
+          set -uo pipefail
           S="$(printf '%s' "$SERVER" | tr -d '[:space:]')"; S="${S#sftp://}"; S="${S%%/*}"
           B="$(printf '%s' "$BENUTZER" | tr -d '[:space:]')"
-          OPT="set sftp:auto-confirm yes; set net:max-retries 2; set net:timeout 20; set cmd:fail-exit yes"
+          OPT="set sftp:auto-confirm yes; set net:max-retries 2; set net:timeout 20"
           L=(lftp -u "$B" --env-password "sftp://$S")
-          echo "Inhalt des Startordners:"; timeout 90 "${L[@]}" -e "$OPT; cls -1; bye"
-          ZIEL="${ZIELORDNER%/}"
-          if [ -z "$ZIEL" ]; then
-            if timeout 60 "${L[@]}" -e "$OPT; cd public_html; bye" >/dev/null 2>&1; then ZIEL="public_html/bd"; else ZIEL="bd"; fi
+          # Ordner bd/ wurde beim ersten Lauf versehentlich angelegt; nur entfernen, wenn er genau unsere Dateien enthält
+          INHALT="$(timeout 60 "${L[@]}" -e "$OPT; cls -1 bd; bye" 2>/dev/null | sort | tr '\n' ' ')"
+          echo "bd/ enthält: $INHALT"
+          if [ "$INHALT" = "bd/fonts/ bd/index.html bd/koerperberechnung.html " ]; then
+            timeout 60 "${L[@]}" -e "$OPT; rm -r bd; bye" && echo "bd/ entfernt"
           fi
-          echo "Zielordner: $ZIEL"
-          echo "Bisheriger Inhalt von $ZIEL:"; timeout 60 "${L[@]}" -e "set cmd:fail-exit no; $OPT; cls -1 $ZIEL; bye" || true
-          timeout 300 "${L[@]}" -e "$OPT; mkdir -p -f $ZIEL; put -O $ZIEL index.html; put -O $ZIEL koerperberechnung.html; mirror --reverse --no-perms --verbose=1 fonts $ZIEL/fonts; bye"
-          echo "Hochgeladen nach $S:$ZIEL"
-
-      - name: Prüfen, ob die Seite online aktuell ist
-        if: steps.pruefen.outputs.ok == 'ja'
-        run: |
-          soll="$(sha256sum index.html | cut -d' ' -f1)"
-          for versuch in 1 2 3; do
-            ist="$(curl -4 -s -L --max-time 30 -H 'Cache-Control: no-cache' "https://gnw-projekte.de/bd/?pruefung=$RANDOM" | sha256sum | cut -d' ' -f1)"
-            [ "$ist" = "$soll" ] && { echo "AKTUELL: https://gnw-projekte.de/bd/"; exit 0; }
-            sleep 15
+          timeout 60 "${L[@]}" -e "$OPT; get kreis-und-koerper/index.html -o /tmp/server.html; get index.html -o /tmp/start.html; bye"
+          echo "Server kreis-und-koerper/index.html: $(sha256sum < /tmp/server.html | cut -c1-12)  Repo index.html: $(sha256sum < index.html | cut -c1-12)  Video St.2 enthalten: $(grep -c v7K5dki8P7I /tmp/server.html)"
+          for u in https://gnw-projekte.de/bd/ https://gnw-projekte.de/bd/kreis-und-koerper/ https://mathe-koenner.de/kreis-und-koerper/; do
+            echo "$u -> $(curl -4 -s -L --max-time 30 "$u?x=$RANDOM" | sha256sum | cut -c1-12)"
           done
-          echo "::warning title=Online nicht bestätigt::https://gnw-projekte.de/bd/ zeigt nicht die hochgeladene index.html. Liegt /bd in einem anderen Ordner? Dann das Secret GNW_SFTP_ZIELORDNER setzen."
+          echo "Startseite Server: $(sha256sum < /tmp/start.html | cut -c1-12)"
