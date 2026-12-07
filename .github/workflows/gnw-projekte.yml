@@ -1,0 +1,75 @@
+# Lädt die App per SFTP nach gnw-projekte.de/bd hoch.
+# Läuft bei jeder Änderung auf main und auf Knopfdruck:
+# Actions → „Nach gnw-projekte.de hochladen“ → „Run workflow“.
+#
+# Secrets (Settings → Secrets and variables → Actions → New repository secret):
+#   GNW_SFTP_SERVER      z. B. www784.your-server.de
+#   GNW_SFTP_BENUTZER    SFTP-Benutzername
+#   GNW_SFTP_PASSWORT    SFTP-Passwort
+#   GNW_SFTP_ZIELORDNER  optional; ohne Angabe /public_html/bd (falls es public_html gibt), sonst /bd
+name: Nach gnw-projekte.de hochladen
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: gnw-projekte
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  hochladen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SERVER: ${{ secrets.GNW_SFTP_SERVER }}
+      BENUTZER: ${{ secrets.GNW_SFTP_BENUTZER }}
+      LFTP_PASSWORD: ${{ secrets.GNW_SFTP_PASSWORT }}
+      ZIELORDNER: ${{ secrets.GNW_SFTP_ZIELORDNER }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Secrets prüfen
+        id: pruefen
+        run: |
+          for v in SERVER BENUTZER LFTP_PASSWORD; do
+            if [ -z "${!v}" ]; then echo "::warning::Secrets für gnw-projekte.de fehlen noch (GNW_SFTP_SERVER, GNW_SFTP_BENUTZER, GNW_SFTP_PASSWORT). Upload übersprungen."; echo "ok=nein" >> "$GITHUB_OUTPUT"; exit 0; fi
+          done
+          echo "ok=ja" >> "$GITHUB_OUTPUT"
+
+      - name: lftp installieren
+        if: steps.pruefen.outputs.ok == 'ja'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Hochladen
+        if: steps.pruefen.outputs.ok == 'ja'
+        run: |
+          set -euo pipefail
+          S="$(printf '%s' "$SERVER" | tr -d '[:space:]')"; S="${S#sftp://}"; S="${S%%/*}"
+          B="$(printf '%s' "$BENUTZER" | tr -d '[:space:]')"
+          OPT="set sftp:auto-confirm yes; set net:max-retries 2; set net:timeout 20; set cmd:fail-exit yes"
+          L=(lftp -u "$B" --env-password "sftp://$S")
+          echo "Inhalt des Startordners:"; timeout 90 "${L[@]}" -e "$OPT; cls -1; bye"
+          ZIEL="${ZIELORDNER%/}"
+          if [ -z "$ZIEL" ]; then
+            if timeout 60 "${L[@]}" -e "$OPT; cd public_html; bye" >/dev/null 2>&1; then ZIEL="public_html/bd"; else ZIEL="bd"; fi
+          fi
+          echo "Zielordner: $ZIEL"
+          echo "Bisheriger Inhalt von $ZIEL:"; timeout 60 "${L[@]}" -e "set cmd:fail-exit no; $OPT; cls -1 $ZIEL; bye" || true
+          timeout 300 "${L[@]}" -e "$OPT; mkdir -p -f $ZIEL; put -O $ZIEL index.html; put -O $ZIEL koerperberechnung.html; mirror --reverse --no-perms --verbose=1 fonts $ZIEL/fonts; bye"
+          echo "Hochgeladen nach $S:$ZIEL"
+
+      - name: Prüfen, ob die Seite online aktuell ist
+        if: steps.pruefen.outputs.ok == 'ja'
+        run: |
+          soll="$(sha256sum index.html | cut -d' ' -f1)"
+          for versuch in 1 2 3; do
+            ist="$(curl -4 -s -L --max-time 30 -H 'Cache-Control: no-cache' "https://gnw-projekte.de/bd/?pruefung=$RANDOM" | sha256sum | cut -d' ' -f1)"
+            [ "$ist" = "$soll" ] && { echo "AKTUELL: https://gnw-projekte.de/bd/"; exit 0; }
+            sleep 15
+          done
+          echo "::warning title=Online nicht bestätigt::https://gnw-projekte.de/bd/ zeigt nicht die hochgeladene index.html. Liegt /bd in einem anderen Ordner? Dann das Secret GNW_SFTP_ZIELORDNER setzen."
